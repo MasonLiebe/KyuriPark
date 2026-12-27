@@ -1,9 +1,10 @@
 ---
-// Archive on Home's columns: three standing pictures, then two lying wide, in turn, each kind the latest
-// first. A picture is whole and large here, so none opens larger; the three that have a page of their own go
-// straight to it. The year is small and raised at the name's end; at the line's far end one sign at most: an
-// arrow for a page of its own, or Midjourney's mark for a picture made with it. The cells touch, so the pointer goes from one piece's mark straight to the next, on
-// a scroll too; where there is no pointer the mark stands by the name.
+// Archive in Home's Work's cells: three standing pictures, then two lying wide, in turn, every one of Work's
+// height, with Work's gaps and Work's two lines under it. Each kind is in the order of archive.json. A
+// picture is whole and large here, so none opens larger; the three that have a page of their own go straight
+// to it (the arrow after the name). The second line is the year, and Midjourney's mark if it was made with it.
+// The cells touch, so the pointer goes from one piece's mark straight to the next, on a scroll too; where
+// there is no pointer the mark stands by the name.
 import Midjourney from '@/components/Midjourney.astro';
 import Pic from '@/components/Pic.astro';
 import Base from '@/layouts/Base.astro';
@@ -56,7 +57,7 @@ while (standing.length || lying.length) {
                       sizes={item.wide ? '(min-width: 768px) 49vw, 97vw' : '(min-width: 768px) 32vw, 97vw'}
                       widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
                       quality={70}
-                      loading={t === 0 ? 'eager' : 'lazy'}
+                      loading={t < 2 ? 'eager' : 'lazy'}
                       fetchpriority={t === 0 ? 'high' : undefined}
                     />
                   </span>
@@ -66,13 +67,15 @@ while (standing.length || lying.length) {
                         <path d={item.mark.d} />
                       </svg>
                     )}
-                    <span class="archive-name">
-                      {item.caption}<time class="archive-year" datetime={item.date}><span aria-hidden="true">’{item.date.slice(-2)}</span><span class="visually-hidden">, {item.date}</span></time>
-                      {item.link && <span class="visually-hidden">: {item.link.label}{away && ' (opens in a new tab)'}</span>}
-                    </span>
-                    <span class="archive-sign">
-                      {item.link && <span class={away ? 'link-end' : 'link-on'} aria-hidden="true" />}
-                      {item.credit === 'Midjourney' ? <Midjourney /> : item.credit}
+                    <span class="work-caption">
+                      <span class="work-name">
+                        <span class={item.link && (away ? 'link-end' : 'link-on')}>{item.caption}</span>
+                        {item.link && <span class="visually-hidden">: {item.link.label}{away && ' (opens in a new tab)'}</span>}
+                      </span>
+                      <span class="work-kind">
+                        <time datetime={item.date}>{item.date}</time>
+                        {item.credit === 'Midjourney' ? <Midjourney /> : item.credit}
+                      </span>
                     </span>
                   </span>
                 </Cell>

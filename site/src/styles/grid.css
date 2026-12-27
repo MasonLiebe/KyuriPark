@@ -388,11 +388,13 @@
   object-position: var(--focus, 50% 50%);
 }
 
-/* Archive, on Home's columns: thirds (3:4) and halves (4:3) in turn, only the name under a picture, in
-   Home's size. A gap is padding inside the links: no bare ground between two pieces, for the pointer.
-   The first row is a gap clear of the header, where the header's Work brings Home's (#work in hero.css). */
+/* Archive, in Home's Work's cells: its height, its two lines, and its gaps, the same between all rows. A
+   gap is padding inside the cells: no bare ground between two pieces, for the
+   pointer. The first row is a gap clear of the header, where the header's Work brings Home's (#work). */
 .archive-tiers {
-  padding: var(--gap) calc(var(--gap) / 2) calc(var(--air) - 32px);
+  --row: calc(1.6 * var(--gap));
+  container-type: inline-size;
+  padding: var(--gap) calc(var(--gap) / 2) 0;
 }
 
 .archive-tier {
@@ -401,7 +403,11 @@
 
 .page-archive .archive-tile {
   height: 100%;
-  padding: 0 calc(var(--gap) / 2) 32px;
+  padding: 0 calc(var(--gap) / 2) var(--row);
+}
+
+.archive-tier:last-child .archive-tile {
+  padding-bottom: var(--air);
 }
 
 .page-archive .archive-media :is(picture, img) {
@@ -414,18 +420,25 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-top: 12px;
 }
 
-.page-archive .archive-name {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 400;
-  line-height: 1.2;
+.archive-label .work-caption {
+  min-width: 0;
+}
+
+.archive-label .work-name {
+  white-space: normal;
+}
+
+.archive-label .work-kind {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
 }
 
 .archive-mark {
   flex: none;
+  margin-top: 10px;
 }
 
 /* With a mouse the mark is the pointer, and only that. */
@@ -435,34 +448,22 @@
   }
 }
 
-/* The year: small and raised at the name's end, so it is never read with the name beside it. */
-.archive-year {
-  margin-left: 0.4em;
-  color: var(--color-subtle);
-  font-family: var(--font);
-  font-size: max(0.55em, 12px);
-  line-height: 1;
-  vertical-align: 0.55em;
+.archive-label .link-on::after {
+  width: 0.7em;
+  height: 0.7em;
 }
 
-/* One sign at most, at the picture's far edge: the way to its page, or Midjourney's mark. */
-.archive-sign {
-  display: flex;
-  flex: none;
-  align-items: center;
-  margin-left: auto;
-  font-size: 1.375rem;
-  line-height: 1;
-}
-
-.archive-sign :is(.link-end, .link-on)::after {
-  display: block;
-  margin: 0;
-}
-
+/* Said, not shown: smaller than the year and well back from it (the user's ask, 2026-12-27). */
 .midjourney {
-  width: 1.2em;
-  height: 1.2em;
+  width: 1em;
+  height: 1em;
+  opacity: 0.45;
+}
+
+@media (max-width: 767px) {
+  .archive-tiers {
+    --row: var(--step-4);
+  }
 }
 
 @media (min-width: 768px) {
@@ -475,28 +476,12 @@
   }
 
   .page-archive .archive-media {
-    aspect-ratio: 3 / 4;
+    height: calc((100cqw - var(--gap)) / 3 / (var(--tile-ratio)));
   }
 
-  .is-wide .archive-media {
-    aspect-ratio: 4 / 3;
-  }
-
-  /* The square one (the pavilion, on black) whole, its sides melting into a black of its own. */
+  /* The square one (the pavilion) on black, for the hair its cell is wider. */
   .is-wide .is-square .archive-media {
     background: #050403;
-  }
-
-  .is-wide .is-square picture {
-    width: 75%;
-    margin: 0 auto;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-
-  .page-archive .archive-name,
-  .archive-sign {
-    font-size: clamp(1.125rem, 1.65vw, 1.6875rem);
   }
 }
 
