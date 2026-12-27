@@ -1,72 +1,88 @@
 ---
-// Archive, by year, the latest first: the year on the left, its pictures whole in the two columns beside it
-// (under it on a phone), each on its row's foot with its name under it. A year's only picture, where it lies
-// wide, goes across both. Each opens in the lightbox, where the rest is.
+// Archive on Home's columns: three standing pictures, then two lying wide, in turn, each kind the latest
+// first. Nothing needs a click to be seen; the whole cell is the link, with no bare ground between cells, so
+// the pointer goes from one piece's mark straight to the next, on a scroll too. Where there is no pointer the
+// mark stands by the name. The year, the credit and the link are in the lightbox.
 import Lightbox from '@/components/Lightbox.astro';
 import Pic from '@/components/Pic.astro';
 import Base from '@/layouts/Base.astro';
 import { getArchive } from '@/lib/content';
 import { img } from '@/lib/media';
+import drawings from '../../../../assets/logo/pixel-marks.json';
+
+const DOT = 10 / 3; // px between a mark's dots, as the pointer's own
+const markOf = (id: string) => {
+  const rows = (drawings as Record<string, unknown>)[`a${id}`] as string[] | undefined;
+  if (!rows) return undefined;
+  const dots = rows.flatMap((row, y) => [...row].flatMap((dot, x) => (dot === '#' ? [`M${x + 0.06} ${y + 0.5}a.44 .44 0 1 0 .88 0a.44 .44 0 1 0-.88 0Z`] : [])));
+  const [width, height] = [rows[0]!.length, rows.length];
+  return { d: dots.join(''), box: `0 0 ${width} ${height}`, width: width * DOT, height: height * DOT };
+};
 
 const archive = await getArchive();
 const items = await Promise.all(
-  archive.map(async (item, i) => {
+  archive.map(async (item) => {
     const picture = await img(`archive/${item.src}`);
-    return { ...item, first: i < 3, picture, meta: [item.date, item.credit].filter(Boolean).join(', ') };
+    const ratio = picture.width / picture.height;
+    return { ...item, picture, wide: ratio > 0.95, square: Math.abs(ratio - 1) < 0.05, mark: markOf(item.id), meta: [item.date, item.credit].filter(Boolean).join(', ') };
   }),
 );
-const years = [...new Set(items.map((item) => item.date))].sort((a, b) => Number(b) - Number(a)).map((year) => {
-  const pieces = items.filter((item) => item.date === year);
-  const only = pieces.length === 1 && pieces[0]!.picture.width > pieces[0]!.picture.height;
-  return { year, pieces: pieces.map((piece) => ({ ...piece, across: only })) };
-});
+const standing = items.filter((item) => !item.wide);
+const lying = items.filter((item) => item.wide);
+const tiers: (typeof items)[] = [];
+while (standing.length || lying.length) {
+  if (standing.length) tiers.push(standing.splice(0, 3));
+  if (lying.length) tiers.push(lying.splice(0, 2));
+}
 ---
 
 <Base title="Archive" page="archive" mainClass="page-archive">
   <h1 class="visually-hidden">Archive</h1>
-  <ol class="archive-years">
+  <div class="archive-tiers">
     {
-      years.map(({ year, pieces }) => (
-        <li class="archive-year">
-          <h2>{year}</h2>
-          <ul>
-            {pieces.map((item) => (
-              <li class:list={[{ 'is-across': item.across }]}>
-                <a class="archive-tile" href={item.picture.src} data-mark={`a${item.id}`} data-item data-astro-reload aria-haspopup="dialog">
-                  <span class="archive-media">
-                    <Pic
-                      src={`archive/${item.src}`}
-                      alt={item.alt}
-                      sizes={item.across ? '(min-width: 768px) 65vw, 97vw' : '(min-width: 768px) 32vw, 48vw'}
-                      widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
-                      quality={70}
-                      loading={item.first ? 'eager' : 'lazy'}
-                      fetchpriority={item.first ? 'high' : undefined}
-                    />
-                  </span>
-                  <span class="visually-hidden">Open: {item.caption}</span>
-                </a>
-                <p class="archive-text">
+      tiers.map((tier, t) => (
+        <ul class:list={['archive-tier', { 'is-wide': tier[0]!.wide }]}>
+          {tier.map((item) => (
+            <li>
+              <a class:list={['archive-tile', { 'is-square': item.square }]} href={item.picture.src} data-mark={`a${item.id}`} data-item data-astro-reload aria-haspopup="dialog">
+                <span class="archive-media">
+                  <Pic
+                    src={`archive/${item.src}`}
+                    alt={item.alt}
+                    sizes={item.wide ? '(min-width: 768px) 49vw, 97vw' : '(min-width: 768px) 32vw, 97vw'}
+                    widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
+                    quality={70}
+                    loading={t === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={t === 0 ? 'high' : undefined}
+                  />
+                </span>
+                <span class="archive-label">
+                  {item.mark && (
+                    <svg class="archive-mark" viewBox={item.mark.box} width={item.mark.width} height={item.mark.height} fill="currentColor" aria-hidden="true" focusable="false">
+                      <path d={item.mark.d} />
+                    </svg>
+                  )}
+                  <span class="visually-hidden">Open: </span>
                   <span class="archive-name" data-lightbox-name>{item.caption}</span>
-                  <span class="archive-date" data-lightbox-meta>
-                    {item.meta}
-                    {item.link && (
-                      <Fragment>
-                        {', '}
-                        <a href={item.link.url} target="_blank" rel="noopener">
-                          {item.link.label.replace(/ \S+$/, ' ')}<span class="link-end">{item.link.label.split(' ').at(-1)}</span>
-                          <span class="visually-hidden"> (opens in a new tab)</span>
-                        </a>
-                      </Fragment>
-                    )}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </li>
+                </span>
+              </a>
+              <p class="archive-date" data-lightbox-meta>
+                {item.meta}
+                {item.link && (
+                  <Fragment>
+                    {', '}
+                    <a href={item.link.url} target="_blank" rel="noopener">
+                      {item.link.label.replace(/ \S+$/, ' ')}<span class="link-end">{item.link.label.split(' ').at(-1)}</span>
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </Fragment>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
       ))
     }
-  </ol>
+  </div>
   <Lightbox slot="after" />
 </Base>

@@ -388,87 +388,99 @@
   object-position: var(--focus, 50% 50%);
 }
 
-/* Archive, by year: the year in the first of three columns, staying while its pictures go by in the other
-   two; on a phone over them. Every picture whole, on its row's foot, and under it its name alone; the credit
-   and the link are in the lightbox. */
-.archive-years {
-  padding: 0 var(--gap) var(--air);
+/* Archive, on Home's columns: thirds (3:4) and halves (4:3) in turn, only the name under a picture, in
+   Home's size. A gap is padding inside the links: no bare ground between two pieces, for the pointer. */
+.archive-tiers {
+  padding: 0 calc(var(--gap) / 2) calc(var(--air) - 32px);
 }
 
-.archive-year {
+.archive-tier {
   display: grid;
-  gap: var(--gap);
-  padding-block: var(--gap) var(--air);
 }
 
-.archive-year h2 {
-  font-family: var(--font-display);
-  font-size: var(--size-year);
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+.page-archive .archive-tile {
+  height: 100%;
+  padding: 0 calc(var(--gap) / 2) 32px;
 }
 
-.archive-year ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: calc(2.5 * var(--gap)) var(--gap);
-}
-
-.archive-year li.is-across {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 768px) {
-  .archive-year {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .archive-year h2 {
-    position: sticky;
-    top: calc(var(--header-h) + var(--gap));
-    align-self: start;
-  }
-
-  .archive-year ul {
-    grid-column: span 2;
-  }
-}
-
-.page-archive .archive-media {
-  height: auto;
-  background: none;
-}
-
-.page-archive .archive-media img {
-  height: auto;
-}
-
-.page-archive .archive-text {
+.page-archive .archive-media :is(picture, img) {
   display: block;
-  padding: 10px 0 0;
-  border: 0;
-  font-size: var(--label);
-  font-weight: 400;
-  line-height: 1.25;
+  width: 100%;
+  height: 100%;
+}
+
+.archive-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
 }
 
 .page-archive .archive-name {
-  font: inherit;
-  font-family: var(--font-display-small);
-  font-size: 1.12em;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.archive-mark {
+  flex: none;
+}
+
+/* With a mouse the mark is the pointer, and only that. */
+@media (hover: hover) and (pointer: fine) {
+  .archive-mark {
+    display: none;
+  }
+}
+
+.page-archive .archive-date {
+  padding: 0 calc(var(--gap) / 2) 32px;
 }
 
 .js .page-archive .archive-date {
   display: none;
 }
 
+@media (min-width: 768px) {
+  .archive-tier {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .archive-tier.is-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-archive .archive-media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .is-wide .archive-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* The square one (the pavilion, on black) whole, its sides melting into a black of its own. */
+  .is-wide .is-square .archive-media {
+    background: #050403;
+  }
+
+  .is-wide .is-square picture {
+    width: 75%;
+    margin: 0 auto;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .page-archive .archive-name {
+    font-size: clamp(1.125rem, 1.65vw, 1.6875rem);
+  }
+}
+
 body[data-page="archive"]::after {
   z-index: 0;
 }
 
-body[data-page="archive"] .archive-years {
+body[data-page="archive"] .archive-tiers {
   position: relative;
   z-index: 1;
 }
