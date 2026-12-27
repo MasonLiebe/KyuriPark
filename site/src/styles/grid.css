@@ -435,12 +435,34 @@
   }
 }
 
-.page-archive .archive-date {
-  padding: 0 calc(var(--gap) / 2) 32px;
+/* The year: small and raised at the name's end, so it is never read with the name beside it. */
+.archive-year {
+  margin-left: 0.4em;
+  color: var(--color-subtle);
+  font-family: var(--font);
+  font-size: max(0.55em, 12px);
+  line-height: 1;
+  vertical-align: 0.55em;
 }
 
-.js .page-archive .archive-date {
-  display: none;
+/* One sign at most, at the picture's far edge: the way to its page, or Midjourney's mark. */
+.archive-sign {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.archive-sign :is(.link-end, .link-on)::after {
+  display: block;
+  margin: 0;
+}
+
+.midjourney {
+  width: 1.2em;
+  height: 1.2em;
 }
 
 @media (min-width: 768px) {
@@ -472,7 +494,8 @@
     mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
 
-  .page-archive .archive-name {
+  .page-archive .archive-name,
+  .archive-sign {
     font-size: clamp(1.125rem, 1.65vw, 1.6875rem);
   }
 }

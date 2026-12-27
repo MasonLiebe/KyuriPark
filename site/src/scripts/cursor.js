@@ -20,7 +20,7 @@
 import { arrived } from "./transitions";
 
 const LINKS = "a[href], button, [role='button'], summary, label, select, input, textarea, .day-line, "
-  + ".ring-object, .chapter-open, .play-pick, .qa-q, .film-play, .sound-toggle";
+  + ".ring-object, .chapter-open, .play-pick, .qa-q, .film-play, .sound-toggle, .archive-tile";
 
 const start = () => {
   const root = document.documentElement;

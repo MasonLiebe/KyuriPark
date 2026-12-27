@@ -1,9 +1,10 @@
 ---
 // Archive on Home's columns: three standing pictures, then two lying wide, in turn, each kind the latest
-// first. Nothing needs a click to be seen; the whole cell is the link, with no bare ground between cells, so
-// the pointer goes from one piece's mark straight to the next, on a scroll too. Where there is no pointer the
-// mark stands by the name. The year, the credit and the link are in the lightbox.
-import Lightbox from '@/components/Lightbox.astro';
+// first. A picture is whole and large here, so none opens larger; the three that have a page of their own go
+// straight to it. The year is small and raised at the name's end; at the line's far end one sign at most: an
+// arrow for a page of its own, or Midjourney's mark for a picture made with it. The cells touch, so the pointer goes from one piece's mark straight to the next, on
+// a scroll too; where there is no pointer the mark stands by the name.
+import Midjourney from '@/components/Midjourney.astro';
 import Pic from '@/components/Pic.astro';
 import Base from '@/layouts/Base.astro';
 import { getArchive } from '@/lib/content';
@@ -24,7 +25,7 @@ const items = await Promise.all(
   archive.map(async (item) => {
     const picture = await img(`archive/${item.src}`);
     const ratio = picture.width / picture.height;
-    return { ...item, picture, wide: ratio > 0.95, square: Math.abs(ratio - 1) < 0.05, mark: markOf(item.id), meta: [item.date, item.credit].filter(Boolean).join(', ') };
+    return { ...item, picture, wide: ratio > 0.95, square: Math.abs(ratio - 1) < 0.05, mark: markOf(item.id) };
   }),
 );
 const standing = items.filter((item) => !item.wide);
@@ -42,47 +43,44 @@ while (standing.length || lying.length) {
     {
       tiers.map((tier, t) => (
         <ul class:list={['archive-tier', { 'is-wide': tier[0]!.wide }]}>
-          {tier.map((item) => (
-            <li>
-              <a class:list={['archive-tile', { 'is-square': item.square }]} href={item.picture.src} data-mark={`a${item.id}`} data-item data-astro-reload aria-haspopup="dialog">
-                <span class="archive-media">
-                  <Pic
-                    src={`archive/${item.src}`}
-                    alt={item.alt}
-                    sizes={item.wide ? '(min-width: 768px) 49vw, 97vw' : '(min-width: 768px) 32vw, 97vw'}
-                    widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
-                    quality={70}
-                    loading={t === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={t === 0 ? 'high' : undefined}
-                  />
-                </span>
-                <span class="archive-label">
-                  {item.mark && (
-                    <svg class="archive-mark" viewBox={item.mark.box} width={item.mark.width} height={item.mark.height} fill="currentColor" aria-hidden="true" focusable="false">
-                      <path d={item.mark.d} />
-                    </svg>
-                  )}
-                  <span class="visually-hidden">Open: </span>
-                  <span class="archive-name" data-lightbox-name>{item.caption}</span>
-                </span>
-              </a>
-              <p class="archive-date" data-lightbox-meta>
-                {item.meta}
-                {item.link && (
-                  <Fragment>
-                    {', '}
-                    <a href={item.link.url} target="_blank" rel="noopener">
-                      {item.link.label.replace(/ \S+$/, ' ')}<span class="link-end">{item.link.label.split(' ').at(-1)}</span>
-                      <span class="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </Fragment>
-                )}
-              </p>
-            </li>
-          ))}
+          {tier.map((item) => {
+            const Cell = item.link ? 'a' : 'div';
+            const away = item.link && !item.link.url.startsWith('/');
+            return (
+              <li>
+                <Cell class:list={['archive-tile', { 'is-square': item.square }]} data-mark={`a${item.id}`} href={item.link?.url} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}>
+                  <span class="archive-media">
+                    <Pic
+                      src={`archive/${item.src}`}
+                      alt={item.alt}
+                      sizes={item.wide ? '(min-width: 768px) 49vw, 97vw' : '(min-width: 768px) 32vw, 97vw'}
+                      widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
+                      quality={70}
+                      loading={t === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={t === 0 ? 'high' : undefined}
+                    />
+                  </span>
+                  <span class="archive-label">
+                    {item.mark && (
+                      <svg class="archive-mark" viewBox={item.mark.box} width={item.mark.width} height={item.mark.height} fill="currentColor" aria-hidden="true" focusable="false">
+                        <path d={item.mark.d} />
+                      </svg>
+                    )}
+                    <span class="archive-name">
+                      {item.caption}<time class="archive-year" datetime={item.date}><span aria-hidden="true">’{item.date.slice(-2)}</span><span class="visually-hidden">, {item.date}</span></time>
+                      {item.link && <span class="visually-hidden">: {item.link.label}{away && ' (opens in a new tab)'}</span>}
+                    </span>
+                    <span class="archive-sign">
+                      {item.link && <span class={away ? 'link-end' : 'link-on'} aria-hidden="true" />}
+                      {item.credit === 'Midjourney' ? <Midjourney /> : item.credit}
+                    </span>
+                  </span>
+                </Cell>
+              </li>
+            );
+          })}
         </ul>
       ))
     }
   </div>
-  <Lightbox slot="after" />
 </Base>

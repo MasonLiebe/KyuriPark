@@ -149,7 +149,8 @@ def main():
                   rule([".lightbox", ".lightbox-close"], "close"),
                   rule([".lightbox .lightbox-arrow", ".lightbox a"], "link"),
                   rule(LINK, "link"),
-                  *[rule([f'a[data-mark="{mark}"]'], name(mark)) for mark in [*WORKS, *ARCHIVE]],
+                  *[rule([f'a[data-mark="{mark}"]'], name(mark)) for mark in WORKS],
+                  *[rule([f'.archive-tile[data-mark="{mark}"]'], name(mark)) for mark in ARCHIVE],  # a link or not
                   *[rule(sels, name(mark)) for mark, sels in DOES.items()],
                   rule(REST, "default"), rule(TEXT, "text", important=True)]
     head = ("/* The site's pointer, the site's own marks in the logo's dots: written by tools/cursor/make.py,\n"
