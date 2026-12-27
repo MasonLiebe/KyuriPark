@@ -19,6 +19,8 @@ const facts = [
   ['Role', 'Concept, interaction, visuals and sound'],
   ['Build', 'With Claude Code'],
 ];
+/** Where it is installed from; the project's own link is its web version. */
+const store = 'https://chromewebstore.google.com/detail/clack/ndkbllcgfkmgkjkbilcnkodligkhmohk';
 const playable = `${assetUrl('assets/prototypes/clack')}/index.html?agent=panel`;
 /** One stroke across three of the ten materials (tools/clack/waves.mjs), and Clack's own words for one wait. */
 const waves = [
@@ -41,12 +43,10 @@ const waves = [
     <h2 class="visually-hidden">What</h2>
     <dl class="tlab-facts">
       {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
-      {link && (
-        <div>
-          <dt>Live</dt>
-          <dd><a href={link.url} target="_blank" rel="noopener"><span class="link-end">{link.label}</span><span class="visually-hidden"> (opens in a new tab)</span></a></dd>
-        </div>
-      )}
+      <div>
+        <dt>Live</dt>
+        <dd><a href={store} target="_blank" rel="noopener"><span class="link-end">Chrome Web Store</span><span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+      </div>
     </dl>
     <div class="tlab-text">
       <p class="tlab-say">A browser extension for the wait while AI writes. Every move of your cursor clicks, pops or squishes.</p>

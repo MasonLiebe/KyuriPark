@@ -2,11 +2,11 @@
   "name": "Kyuri Park",
   "role": "Designer",
   "title": "Kyuri Park, Designer",
-  "description": "Kyuri Park designs digital, living and brand experiences. Open to new roles in any city.",
+  "description": "Kyuri Park designs products and brands that look after the small moments of someone’s day. Open to new roles in any city.",
   "siteUrl": "",
   "ogImage": {
     "src": "assets/images/og.png",
-    "alt": "I'm Kyuri. I design digital, living and brand experiences, and I love connecting them."
+    "alt": "A machine magpie over the words: I’m Kyuri Park. Let’s make your next product."
   },
 
   "email": "kyuripark9@gmail.com",
@@ -16,14 +16,13 @@
   "copyright": "",
 
   "home": {
-    "statement": [
-      { "say": "I'm Kyuri", "move": "smile", "image": "about/word-kyuri.png", "high": 1.2, "alt": "Kyuri, smiling, drawn in pixels", "then": "." },
-      { "say": "I design" },
-      { "say": "digital", "move": "clack", "image": "about/word-clack.png", "high": 0.82, "alt": "Clack", "works": ["typelab", "light-life", "clack"], "then": "," },
-      { "say": "living", "move": "lamp", "image": "about/word-light-life-base.png", "high": 0.98, "alt": "Light Life", "works": ["light-life", "nbcuniversal"] },
-      { "say": "and" },
-      { "say": "brand", "move": "posters", "image": "pieces/editorial-2.webp", "high": 0.98, "alt": "Editorial Collection", "works": ["editorial", "nbcuniversal"] },
-      { "say": "experiences, *and I\u00a0love connecting them.*" }
+    "line": "I’m Kyuri Park.\nLet’s make your next product.",
+    "things": [
+      { "thing": "bird", "alt": "A magpie, good luck where I grew up" },
+      { "thing": "letter", "alt": "A font tool" },
+      { "thing": "light", "alt": "A lamp that brings the rhythm of sunlight indoors" },
+      { "thing": "key", "alt": "A browser extension for the wait while AI writes" },
+      { "thing": "book", "alt": "Posters, books and brands" }
     ],
     "lead": "I'm Kyuri, a designer working where digital meets everyday life.",
     "snowName": "Kyuri",
@@ -42,10 +41,10 @@
 
   "about": {
     "words": [
-      "I studied industrial design in Korea and designed UX at KTM Technology. Then came product concepts at [NBCUniversal](/work/nbcuniversal/) and the rebrand of Clayco.",
-      "I'm finishing an M.S. in Human-Computer Interaction at DePaul, in March 2027. As a research assistant there, I run user research and usability tests.",
-      "I use AI to make real things sooner. I designed and built [TypeLab](/work/typelab/) in one month with Claude Code, then tested it until broken designs fell from 149 to 1.",
-      "*I'm looking for a design role where digital meets real lives and real spaces, and I'd move to any city for it.*"
+      "That’s still what I make: [Light Life](/work/light-life/) for dark winters, [Clack](/work/clack/) for the wait while AI writes, [TypeLab](/work/typelab/) for the font you can’t see yet.",
+      "I studied industrial design in Korea and designed UX at KTM Technology for almost three years, where I cut checkout time by 42%. Then came product concepts at [NBCUniversal](/work/nbcuniversal/) and the rebrand of Clayco.",
+      "I’m finishing an M.S. in Human-Computer Interaction at DePaul, in March 2027, and I run user research and usability tests there. I use AI to build what I design.",
+      "*I’m looking for a design role where digital meets real lives and real spaces, and I’d move to any city for it.*"
     ],
     "headline": ["*Design*", "was the dream."],
     "portrait": "assets/images/about/kyuri-photo.jpg",
@@ -59,7 +58,7 @@
       {
         "figure": "persimmon",
         "lead": "Every fall, we left the last persimmons on the tree for them.",
-        "text": "Something sweet, saved for someone else. That's how I design."
+        "text": "Something sweet, saved for someone else. That’s how I design."
       }
     ],
     "qa": [

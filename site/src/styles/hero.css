@@ -1,152 +1,130 @@
-/* Home's first words (components/Hero.astro): Kyuri in one sentence, pictures among its words, over the works. */
+/* Home's first screen (components/Hero.astro): one thing turning, a large line and the marks; the works' tops show under it. */
 
 .hero {
-  padding: calc(var(--header-h) * 0.5 + 24px) var(--gap) clamp(32px, 4vw, 64px);
+  display: grid;
+  grid-template: "thing thing" minmax(0, 1fr) "say marks" auto / minmax(0, 1fr) auto;
+  height: calc(91svh - var(--header-h));
+  min-height: 340px;
+  margin-bottom: var(--gap);
+  overflow: hidden;
+  background: var(--paper);
 }
 
-.hero-say {
-  max-width: 17.3em;
-  font-family: var(--font-display);
-  font-size: var(--size-say);
-  font-weight: var(--weight-display);
-  line-height: 1.16;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-/* A word, its picture and the mark after it never part at a line's end. */
-.hero-word {
-  white-space: nowrap;
-  transition: opacity 180ms ease-out;
-}
-
-/* Cut out, it stands on the line; what is taller than the letters does not push the lines apart. */
-.hero-pic {
-  display: inline-block;
-  height: var(--high);
-  margin: -0.5em 0.03em 0;
-  vertical-align: -0.03em;
-}
-
-.hero-pic.is-face {
-  margin-right: 0.02em;
-  vertical-align: 0;
-}
-
-.hero-stand {
+/* The film is on white: multiplied, only the thing is on the paper (the screen's own, as the page is a layer by itself
+   while it comes out of the opening). */
+.hero-thing {
+  grid-area: thing;
+  container-type: size;
   position: relative;
-  display: block;
-  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  mix-blend-mode: multiply;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hero-pic picture {
-  display: block;
-  height: 100%;
+/* Larger than its place: each frame has room round the thing in it. */
+.hero-turn {
+  --side: calc(min(100cqh, 78cqw) * 1.2);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--side);
+  height: var(--side);
+  margin: calc(var(--side) / -2) 0 0 calc(var(--side) / -2);
 }
 
-.hero-pic img {
+.hero-turn > * {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: auto;
+  width: 100%;
   max-width: none;
   height: 100%;
 }
 
-/* A picture's other states, laid over it. */
-.hero-layer {
-  position: absolute;
-  inset: 0;
+/* The frame left behind, fading over the one jumped to. */
+.hero-turn canvas {
   opacity: 0;
 }
 
-.hero-layer.is-on {
+/* In the logo's dots, at the right margin on the line's foot. The space round each is part of its button. */
+.hero-marks {
+  --room: calc((28px - 3 * var(--logo-dot)) / 2);
+  grid-area: marks;
+  align-self: end;
+  display: flex;
+  padding: 0 calc(var(--gap) - var(--room)) calc(var(--gap) + 0.168 * var(--size-say) - 11px) 0;
+}
+
+html:not(.js) .hero-marks {
+  visibility: hidden;
+}
+
+.hero-marks button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.hero-marks svg {
+  width: calc(3 * var(--logo-dot));
+  max-width: none;
+  height: calc(3 * var(--logo-dot));
+  overflow: visible;
+  fill: currentcolor;
+  opacity: 0.26;
+  transition: opacity 180ms ease-out;
+}
+
+.hero-marks button:hover svg {
+  opacity: 0.6;
+}
+
+.hero-marks button[aria-current] svg {
   opacity: 1;
 }
 
-/* The lamp's head turns on its lower right corner, whose round stays on the base. */
-.hero-layer[data-part="head"] {
-  transform-origin: 83.7% 61.3%;
-}
-
-/* The laptop's screen, in its picture's own measures. */
-.hero-layer.is-screen {
-  inset: 3% 10.4% 14.2% 10.5%;
-  overflow: hidden;
-  border-radius: 0.006em;
-}
-
-.hero-layer.is-screen video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-}
-
-/* A word that stands for works is a button (scripts/home/order.ts makes it one). */
-.hero-word[role="button"] {
-  cursor: pointer;
-}
-
-.hero-word[role="button"] .hero-name {
-  text-decoration-line: underline;
-  text-decoration-color: rgb(22 22 22 / 0.28);
-  text-decoration-thickness: 0.045em;
-  text-underline-offset: 0.13em;
-  transition: text-decoration-color 180ms ease-out;
-}
-
-.hero-word[role="button"]:is(:hover, :focus-visible, [aria-pressed="true"]) .hero-name {
-  text-decoration-color: currentcolor;
-}
-
-.hero-word[role="button"]:focus-visible {
+:is(.hero-thing, .hero-marks button):focus-visible {
   outline: 2px solid var(--color-text);
-  outline-offset: 0.04em;
+  outline-offset: -4px;
 }
 
-/* The word pointed at stays, the others step back. */
-.hero-word.is-back {
-  opacity: 0.3;
+.hero-say {
+  grid-area: say;
+  padding: clamp(10px, 2.4svh, 28px) var(--gap) var(--gap);
+  font-family: var(--font-display);
+  font-size: var(--size-say);
+  font-weight: var(--weight-display);
+  line-height: 1.02;
 }
 
-/* As the page comes the three underlines darken in turn, once, each as its picture moves (scripts/home/pictures.ts,
-   TURN): these words answer. */
-@media (prefers-reduced-motion: no-preference) {
-  .opening-done .hero-word[role="button"] .hero-name {
-    animation: 900ms ease-in-out calc((var(--turn, 0) + 1) * 900ms) hero-name-here;
+/* A phone: the marks between the thing and the line, which needs the whole width. */
+@media (max-width: 767px) {
+  .hero {
+    grid-template: "thing" minmax(0, 1fr) "marks" auto "say" auto / minmax(0, 1fr);
+  }
+
+  .hero-marks {
+    justify-self: center;
+    padding: 0;
+  }
+
+  .hero-say {
+    font-size: 11.4vw;
   }
 }
 
-@keyframes hero-name-here {
-  40%,
-  60% {
-    text-decoration-color: currentcolor;
-  }
+/* Where the header's Work comes to (scripts/home/places.ts): the first row clear of the header. */
+#work {
+  scroll-margin-top: calc(var(--header-h) + var(--gap));
 }
 
-/* The works in their old order fade into the new one; nothing travels, and the rest of the page is untouched. */
-[data-nav="sort"] .work-grid {
-  view-transition-name: works;
-}
-
-[data-nav="sort"]::view-transition-old(root) {
-  display: none;
-}
-
-[data-nav="sort"]::view-transition-new(root) {
-  animation: none;
-}
-
-::view-transition-group(works),
-::view-transition-old(works),
-::view-transition-new(works) {
-  animation-duration: 320ms;
-}
-
-/* In a third TypeLab's computer is whole. */
-@media (min-width: 768px) {
-  .is-third .work-card[data-mark="typelab"] .tile-wide {
-    inset: 0 -26%;
-    transform: scale(0.74);
-    mask-image: linear-gradient(#0000, #000 12% 86%, #0000);
-  }
+#work:focus {
+  outline: none;
 }

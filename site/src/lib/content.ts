@@ -47,7 +47,7 @@ export interface Project {
   kind: string;
   roles: string[];
   team: string[];
-  /** As written: "2023 to 2026", "2025, Seoul". Editorial: its year, "2020–2022". */
+  /** As written: "2023–2026", "2025, Seoul". Editorial: its year, "2020–2022". */
   timeline: string;
   statement?: string;
   /** The intro paragraph, where the content has one as plain text. */

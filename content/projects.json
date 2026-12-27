@@ -8,13 +8,13 @@
     "title": "TypeLab",
     "oneLiner": "Font design tool",
     "type": "Font design tool",
-    "kind": "Font tool",
+    "kind": "Font design tool",
     "roles": [
       "Personal project: concept and design by me, web build with Claude Code"
     ],
     "team": "Personal project",
     "timeline": "2026",
-    "statement": "Don't edit numbers. Design letters.",
+    "statement": "Don’t edit numbers. Design letters.",
     "outcome": "Designed and built in one month. In testing, broken designs fell from 149 to 1.",
     "ground": "dark",
     "plate": {
@@ -122,7 +122,7 @@
     },
     "meta": {
       "link": {
-        "label": "kyuripark9.github.io/Keyboard",
+        "label": "Web version",
         "url": "https://kyuripark9.github.io/Keyboard/"
       }
     },
@@ -245,7 +245,8 @@
     "slug": "nbcuniversal",
     "title": "NBCUniversal",
     "oneLiner": "IP product concepts",
-    "type": "Product design internship",
+    "type": "Product concepts",
+    "statement": "Turning trend research into product concepts for Universal’s characters.",
     "kind": "Product concepts",
     "roles": [
       "Trend research",
@@ -304,7 +305,7 @@
       "Allison Chu, CEO",
       "Jun Ho Hong, COO"
     ],
-    "timeline": "2023 to 2026",
+    "timeline": "2023–2026",
     "scale": "Object → Screen",
     "milestones": [
       {"year": 2023, "note": "Lamp · business competition win, Temple University"},
@@ -447,7 +448,8 @@
     "category": ["brand"],
     "grade": "grain",
     "title": "Editorial Collection",
-    "type": "Editorial design",
+    "type": "Graphic design",
+    "statement": "I start with a feeling, then find the type, pattern or mark that shows it.",
     "kind": "Graphic design",
     "year": "2020–2025",
     "page": "editorial",

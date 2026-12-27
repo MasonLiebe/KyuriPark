@@ -235,23 +235,10 @@ const site = defineCollection({
     resume: text,
     copyright: z.string(),
     home: z.strictObject({
-      /** Home's sentence (components/Hero.astro). */
-      statement: z
-        .array(
-          z.strictObject({
-            say: text,
-            /** The picture after the words, by how it moves (scripts/home/pictures.ts). */
-            move: z.enum(['smile', 'lamp', 'posters', 'clack']).optional(),
-            image: text.optional(),
-            /** The picture's height, in the sentence's own ems. */
-            high: z.number().positive().optional(),
-            alt: text.optional(),
-            /** The works the word stands for, in their order in the first row (scripts/home/order.ts). */
-            works: z.array(text).min(2).max(3).optional(),
-            then: text.optional(),
-          }),
-        )
-        .min(1),
+      /** Home's large line (components/Hero.astro); \n breaks it. */
+      line: text,
+      /** What turns over it, one at a time, in this order (scripts/home/things.ts; tools/home/turns). */
+      things: z.array(z.strictObject({ thing: z.enum(['bird', 'letter', 'light', 'key', 'book']), alt: text })).min(2),
       lead: text,
       snowName: text,
       snow: z.array(text),

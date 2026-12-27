@@ -1,5 +1,5 @@
 ---
-// Home is Work: the opening, Kyuri's sentence, then the five works in panels --gap apart: two wide, then three, all of one
+// Home is Work: the opening, the first screen (Hero.astro), then the five works in panels --gap apart: two wide, then three, all of one
 // height (a phone: the first across, then two by two). The first two stand in pictures made for a
 // wide cell, their objects as tall as each other on one foot line (grid.css); on a phone only the
 // first is wide, so the second has both.
@@ -15,7 +15,7 @@ const projects = await getProjects();
 <Base page="work" mainClass="page-work">
   <Opening />
   <Hero />
-  <section class="work-panel" id="work-panel" aria-label="Work">
+  <section class="work-panel" id="work" aria-label="Work" tabindex="-1">
     <ol class="work-grid">
       {
         projects.map((project, n) => (

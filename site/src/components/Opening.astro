@@ -36,6 +36,12 @@ const tall = video('opening/opening-tall.mp4'); // for phones: framed for a tall
     const root = document.documentElement;
     const cover = document.querySelector('.opening');
     if (!cover) return;
+    // To the works (the header's Work, or a link to them): no opening before them, and it is still to come.
+    if (location.hash === '#work') {
+      cover.remove();
+      root.classList.add('opening-done');
+      return;
+    }
     let seen = true;
     try {
       seen = sessionStorage.getItem('opening-seen') === '1';

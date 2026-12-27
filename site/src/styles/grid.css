@@ -389,9 +389,10 @@
 }
 
 /* Archive, on Home's columns: thirds (3:4) and halves (4:3) in turn, only the name under a picture, in
-   Home's size. A gap is padding inside the links: no bare ground between two pieces, for the pointer. */
+   Home's size. A gap is padding inside the links: no bare ground between two pieces, for the pointer.
+   The first row is a gap clear of the header, where the header's Work brings Home's (#work in hero.css). */
 .archive-tiers {
-  padding: 0 calc(var(--gap) / 2) calc(var(--air) - 32px);
+  padding: var(--gap) calc(var(--gap) / 2) calc(var(--air) - 32px);
 }
 
 .archive-tier {

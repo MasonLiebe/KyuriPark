@@ -1,0 +1,42 @@
+{
+  "seconds": 18.2,
+  "large": "/turns/film-1120.a1c56451.mp4",
+  "small": "/turns/film-720.f360d309.mp4",
+  "chapters": [
+    {
+      "thing": "bird",
+      "rest": 0,
+      "change": 1.2,
+      "next": 1.69,
+      "still": "/turns/bird.522b2678.webp"
+    },
+    {
+      "thing": "letter",
+      "rest": 2.2,
+      "change": 5.2,
+      "next": 5.69,
+      "still": "/turns/letter.37df923b.webp"
+    },
+    {
+      "thing": "light",
+      "rest": 6.2,
+      "change": 9.2,
+      "next": 9.69,
+      "still": "/turns/light.30e215e1.webp"
+    },
+    {
+      "thing": "key",
+      "rest": 10.2,
+      "change": 13.2,
+      "next": 13.69,
+      "still": "/turns/key.827662ad.webp"
+    },
+    {
+      "thing": "book",
+      "rest": 14.2,
+      "change": 17.2,
+      "next": 17.689999999999998,
+      "still": "/turns/book.05123f26.webp"
+    }
+  ]
+}

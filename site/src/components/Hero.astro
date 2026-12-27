@@ -1,61 +1,37 @@
 ---
-// Home's first words: Kyuri in one sentence, with their face and three works standing on its line as words do.
-// The pictures move once as the page comes (scripts/home/pictures.ts); three of the words bring
-// their works into the first row under them (scripts/home/order.ts).
-import Film from '@/components/Film.astro';
-import Pic from '@/components/Pic.astro';
+// Home's first screen: one machine turning, five marks for the five there are, and one large line (the
+// user's choice, 2026-12-27: redesign/home-hero-words, A). No small words: the works' names are on their
+// tiles, right under it. It is one film (tools/home/turns), which
+// scripts/home/things.ts plays; without it the magpie stands still.
+import turns from '@/data/turns.json';
 import { getSite } from '@/lib/content';
-import { rich } from '@/lib/rich';
 
 const { home } = await getSite();
-const pic = { sizes: '(min-width: 768px) 8vw, 60px', widths: [120, 240, 360] };
-/** What lies over each one's own picture: its other states, unseen (or seen, on) until it moves. */
-const layers = {
-  smile: [{ src: 'about/word-kyuri-smile.png', part: 'smile' }],
-  lamp: [
-    { src: 'about/word-light-life-amber.png', part: 'amber' },
-    { src: 'about/word-light-life-lit.png', part: 'lit', on: true },
-    { src: 'about/word-light-life-head.png', part: 'head', on: true },
-  ],
-  posters: [
-    { src: 'pieces/editorial-1.webp', part: 'second' },
-    { src: 'pieces/editorial-3.webp', part: 'third' },
-  ],
-  clack: [],
-} satisfies Record<string, { src: string; part: string; on?: boolean }[]>;
-const turns = home.statement.filter(({ works }) => works);
+const dots = [0, 1, 2].flatMap((y) => [0, 1, 2].map((x) => [x + 0.5, y + 0.5]));
 ---
 
-<section class="hero">
-  <h1 class="hero-say">
+<section class="hero" aria-label="Introduction">
+  <button class="hero-thing" type="button" aria-label="Show the next object">
+    <span class="hero-turn">
+      <video poster={turns.chapters[0]?.still} width="1120" height="1120" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <canvas aria-hidden="true"></canvas>
+    </span>
+  </button>
+  <h1 class="hero-say">{home.line.split('\n').map((line, n) => <>{n > 0 && <br />}{line.replace(/ (\S+)$/, '\u00a0$1')}</>)}</h1>
+  <div class="hero-marks" role="group" aria-label="Five objects, one at a time">
     {
-      home.statement.map((part) => {
-        const { say, move, image, high, alt = '', works, then } = part;
-        // its last two words stay on one line: Safari has no text-wrap: pretty
-        if (!move || !image) return <Fragment><Fragment set:html={rich(say.replace(/ (\S+)$/, '\u00a0$1'))} />{' '}</Fragment>;
-        return (
-          <Fragment>
-            <span class="hero-word" data-works={works?.join(' ')} style={works && `--turn: ${turns.indexOf(part)}`}>
-              <span class="hero-name">{say}</span>{'\u00a0'}<span class:list={['hero-pic', !works && 'is-face']} style={`--high: ${high ?? 0.9}em`} data-move={move}>
-                <span class="hero-stand">
-                  <Pic src={image} alt={alt} {...pic} />
-                  {layers[move].map(({ src, part: name, ...rest }) => (
-                    <span class:list={['hero-layer', 'on' in rest && 'is-on']} data-part={name}><Pic src={src} alt="" {...pic} /></span>
-                  ))}
-                  {move === 'clack' && (
-                    <span class="hero-layer is-screen" data-part="screen"><Film src="about/word-clack.mp4" mode="still" /></span>
-                  )}
-                </span>
-              </span>{then}
-            </span>{' '}
-          </Fragment>
-        );
-      })
+      home.things.map(({ thing, alt }, n) => (
+        <button type="button" data-thing={thing} aria-label={alt} aria-current={n === 0 ? 'true' : undefined}>
+          <svg viewBox="0 0 3 3" aria-hidden="true" focusable="false">
+            {dots.map(([x, y]) => <circle cx={x} cy={y} r="0.44" />)}
+          </svg>
+        </button>
+      ))
     }
-  </h1>
+  </div>
 </section>
 
 <script>
-  import '@/scripts/home/pictures';
-  import '@/scripts/home/order';
+  import '@/scripts/home/places';
+  import '@/scripts/home/things';
 </script>

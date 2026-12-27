@@ -23,6 +23,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The turning things on Home, a hash of the content in each name too (tools/home/turns/film.mjs).
+[[headers]]
+  for = "/turns/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Fonts keep their names, so they get a month, not a year.
 [[headers]]
   for = "/fonts/*"
