@@ -1,8 +1,10 @@
 ---
+import Pic from '../Pic.astro';
 // The self-checkout's kiosk, the prototype the team tested drawn again: every screen here was in it. Need help?
 // is always there, apart from the icons; the error says what to do; a call gives a place in line, counted down,
 // with a visit to rate and a coupon for it; Cancel warns first; and staff can be told it is not solved.
-// The screen takes the color of the light over it. scripts/bespoke/kiosk.ts; styles/self-checkout.css.
+// The screen takes the color of the light over it. The kiosk is a render whose screen and light are white
+// (tools/self-checkout/front.py); these are multiplied over them, so that the window's shadow falls on them. scripts/bespoke/kiosk.ts; styles/self-checkout.css.
 const cart = [
   ['Milk', '1 gal', '$3.49'],
   ['Oranges', '4', '$3.20'],
@@ -14,6 +16,9 @@ const waiting = 'third second coming';
 ---
 
 <div class="kiosk" role="group" data-kiosk data-step="cart" aria-label="Try the kiosk">
+  <div class="kiosk-set">
+  <Pic class="is-wide" src="checkout/front.jpg" alt="" quality={88} sizes="(min-width: 640px) 100vw, 1px" />
+  <Pic class="is-tall" src="checkout/front-tall.jpg" alt="" quality={88} sizes="(min-width: 640px) 1px, 130vw" />
   <div class="kiosk-lamp" aria-hidden="true"><b data-kiosk-lamp></b></div>
   <div class="kiosk-screen">
     <div class="kiosk-bar">
@@ -63,6 +68,7 @@ const waiting = 'third second coming';
         </div>
       </div>
     </div>
+  </div>
   </div>
 </div>
 

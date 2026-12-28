@@ -1,0 +1,11 @@
+---
+// One paper of the self-checkout's research, on the drawings' pale ground, or bare when it fills its cell; air: room round one that has none.
+// styles/self-checkout.css.
+import Pic from '@/components/Pic.astro';
+interface Props { src: string; alt: string; bare?: boolean; air?: boolean }
+const { src, alt, bare = false, air = false } = Astro.props;
+---
+
+<div class:list={['sco-paper', { 'is-bare': bare, 'has-air': air }]}>
+  <Pic src={`checkout/${src}`} alt={alt} sizes="(min-width: 640px) 50vw, 100vw" />
+</div>

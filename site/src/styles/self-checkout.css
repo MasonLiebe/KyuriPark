@@ -37,24 +37,51 @@
   }
 }
 
-/* On a very wide window the whole kiosk, so that the title keeps off its screen. */
-@media (min-aspect-ratio: 2/1) {
-  .sco-cover .is-wide {
-    object-fit: contain;
+/* On a window wider than the picture the whole kiosk, its sides gone into the dark; the words keep off it. */
+@media (min-aspect-ratio: 1630/1000) {
+  .sco-cover img.is-wide,
+  .sco-cover .is-wide img {
+    left: 40%;
+    width: auto;
+    aspect-ratio: 1.6;
+    translate: -40% 0;
+    mask-image: linear-gradient(to right, transparent, #000 24%, #000 88%, transparent);
   }
 }
 
-/* The kiosk: its light on a post, then the screen, all of it in the light's color while a call waits, so
-   that it is seen from across the store. Its sizes are in --u, a hundredth of the screen's width. */
+/* The kiosk: a picture of it at the counter, and over its white screen and light the live ones, multiplied, so
+   that the sun and the window's shadow fall on them. Screen and light are in the light's color while a call
+   waits, to be seen from across the store. Their places are front.py's; sizes in --u, a hundredth of the
+   screen's width. */
 .kiosk {
   --light: var(--free);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  justify-items: center;
+  position: relative;
+  isolation: isolate;
   height: min(var(--room), 56vw);
-  padding: clamp(28px, 4vw, 76px) var(--gap);
-  background: #000;
+  overflow: hidden;
+  background: #a8a194;
   color: var(--ink);
+}
+
+.kiosk-set {
+  container-type: size;
+  position: absolute;
+  top: -8.5%; /* near, its foot just whole */
+  left: 50%;
+  height: 112%;
+  aspect-ratio: 2.2;
+  translate: -50% 0;
+}
+
+.kiosk-set img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kiosk-set .is-tall {
+  display: none;
 }
 
 .kiosk:is([data-step="third"], [data-step="second"], [data-step="coming"]) {
@@ -65,15 +92,23 @@
   display: none !important;
 }
 
+.kiosk-lamp,
+.kiosk-screen {
+  position: absolute;
+  mix-blend-mode: multiply;
+}
+
 .kiosk-lamp {
-  position: relative;
+  top: 13.689%;
+  left: 47.281%;
   display: grid;
   place-items: center;
-  width: clamp(48px, 4.6vw, 84px);
-  aspect-ratio: 4 / 5;
-  margin-bottom: clamp(18px, 1.8vw, 34px);
+  width: 5.439%;
+  height: 14.957%;
+  border-radius: 0.4cqh;
   background: var(--light);
-  font-size: clamp(1.75rem, 3vw, 3.25rem);
+  font-size: 11cqh;
+  letter-spacing: -0.05em;
   transition: background-color var(--fade);
 }
 
@@ -81,35 +116,24 @@
   font-weight: 500;
 }
 
-.kiosk-lamp::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  width: 6px;
-  height: clamp(18px, 1.8vw, 34px);
-  background: #3a3a3d;
-}
-
 .kiosk-screen {
   container-type: size;
-  position: relative;
+  top: 34.733%;
+  left: 36.482%;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
-  aspect-ratio: 1.4;
-  max-width: 100%;
-  outline: 1px solid #4a4a4e; /* its edge in the dark, as the covers' */
-  border: clamp(6px, 0.8vw, 12px) solid var(--ink);
-  border-radius: clamp(12px, 1.4vw, 22px);
+  width: 27.036%;
+  height: 42.484%;
   overflow: hidden;
+  border-radius: 0.8cqh;
   background: var(--ink);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .kiosk-screen > * {
   --u: 1cqw;
   min-width: 0;
-  font-size: calc(2.9 * var(--u));
+  font-size: calc(3.3 * var(--u));
   line-height: 1.2;
 }
 
@@ -147,7 +171,7 @@
   display: flex;
   align-items: center;
   gap: calc(2.8 * var(--u));
-  height: calc(9.6 * var(--u));
+  height: calc(10.8 * var(--u));
   padding-left: calc(4 * var(--u));
   color: #fbf9f4;
 }
@@ -186,7 +210,7 @@
 
 .kiosk-cart li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5.4em 4em;
+  grid-template-columns: minmax(0, 1fr) 4.8em 4em;
   align-items: center;
   padding: 0 calc(4 * var(--u));
 }
@@ -365,151 +389,412 @@
   margin-top: calc(5 * var(--u));
 }
 
-/* One line under a picture. */
-.sco-cap {
-  margin: 0;
-  padding-top: clamp(14px, 1.4vw, 26px);
-  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-/* A step: its name and what was done at the left; at the right what it told us, and under it, near, what backs it. */
-.sco-step > div:first-child p {
-  max-width: 24em;
-  margin: 0.4em 0 0;
-  color: var(--color-subtle);
-  font-size: var(--label);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.tlab-words + .sco-step {
+/* The survey: a row to an answer, a square to a shopper; the one that decided the project is in black. */
+.sco-research {
   padding-top: 0;
 }
 
-.sco-step .tlab-say + * {
-  margin: clamp(28px, 2.8vw, 52px) 0 0;
-}
-
-/* The survey: a row to an answer, a dot to a shopper; the one that decided the project is in black. */
 .sco-found {
   display: grid;
-  gap: clamp(20px, 1.9vw, 36px);
+  gap: clamp(24px, 2.4vw, 44px);
+  margin: clamp(28px, 2.8vw, 52px) 0 0;
   padding: 0;
   list-style: none;
-}
-
-.sco-found p {
-  display: flex;
-  margin: 0 0 0.55em;
-  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-}
-
-.sco-found b {
-  flex: 0 0 1.6em;
-  font-weight: 500;
 }
 
 .sco-found div {
   display: grid;
   grid-template-columns: repeat(20, minmax(0, 1fr));
-  gap: clamp(3px, 0.4vw, 8px);
+  gap: clamp(3px, 0.37vw, 7px);
 }
 
 .sco-found i {
-  height: clamp(8px, 0.7vw, 13px);
-  background: rgb(22 22 22 / 0.1);
+  aspect-ratio: 1;
+  background: rgb(22 22 22 / 0.13);
 }
 
 .sco-found .is-in {
-  background: rgb(22 22 22 / 0.36);
+  background: rgb(22 22 22 / 0.4);
 }
 
 .sco-found li:last-child .is-in {
   background: var(--ink);
 }
 
-/* Who, and what they told us; what nobody could see, and what to show. */
-.sco-pairs > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--gap);
-  padding-block: clamp(12px, 1.1vw, 20px);
-  border-top: 1px solid var(--thin);
-  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+.sco-found p {
+  display: flex;
+  gap: 0.35em;
+  margin: 0.55em 0 0;
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
 }
 
-.sco-pairs dt {
+.sco-found b {
+  font-weight: inherit;
+}
+
+/* What is under these words is theirs: nearer than a picture would be. */
+.sco-near {
+  padding-top: 0;
+  padding-bottom: calc(var(--air) * 0.5);
+}
+
+/* The four interviews, by side: the staff's on the left, the customers' on the right. */
+.sco-voices {
+  display: grid;
+  gap: 40px var(--gap);
+}
+
+.sco-voices section {
+  display: grid;
+  align-content: start;
+  gap: 0 var(--gap);
+  border-top: 1px solid var(--ink);
+}
+
+.sco-voices h3 {
+  margin: 0;
+  padding-top: 1.1em;
+  font-family: inherit;
+  font-size: var(--label);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.sco-voices ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sco-voices li {
+  padding: clamp(12px, 1.1vw, 20px) 0 clamp(22px, 2.2vw, 40px);
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.sco-voices li + li {
+  border-top: 1px solid var(--thin);
+}
+
+.sco-voices b {
+  display: block;
+}
+
+/* In what is said, the part that matters is in ink and the rest steps back. */
+.sco :is(.tlab-say, .sco-voices li) {
   color: var(--color-subtle);
 }
 
-.sco-pairs dd {
+.sco :is(.tlab-say, .sco-voices li) b {
+  color: var(--ink);
+  font-weight: inherit;
+}
+
+/* The team's papers of 2025 (Paper.astro), side by side: a row's columns say which is the one to read. */
+.sco-row {
+  display: grid;
+  gap: var(--gap);
+}
+
+.sco-paper {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+
+.sco-paper picture {
+  display: contents;
+}
+
+.sco-paper source {
+  display: none;
+}
+
+.sco-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sco-paper.has-air img {
+  width: 82%;
+  margin-block: 9%;
+}
+
+.sco-paper.is-bare img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The interview's own notes, two of them under the marker. */
+.sco .sco-raw {
+  container-type: inline-size;
+  justify-items: start;
+}
+
+.sco-raw ul {
+  display: grid;
+  gap: 0.75em;
   margin: 0;
+  padding: 1.6em;
+  list-style: none;
+  color: var(--color-subtle);
+  font-size: clamp(1.125rem, 4.7cqw, 2.75rem);
+  line-height: 1.34;
+  letter-spacing: -0.025em;
+}
+
+.sco-raw mark {
+  padding: 0.04em 0.18em 0.08em;
+  margin-left: -0.18em;
+  background: var(--call);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Notes on the wall: yellow is what led to the answer. */
+.sco-stick {
+  container-type: inline-size;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 1.4%;
+  margin: 0;
+  padding: 5%;
+  list-style: none;
+}
+
+.sco-stick li {
+  align-self: stretch;
+  justify-self: stretch;
+  aspect-ratio: 3 / 2;
+  padding: 7% 8%;
+  background: #fff;
+  color: var(--color-subtle);
+  font-size: 3.7cqw;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.sco-stick .is-on {
+  background: var(--call);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sco-stick.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.is-four li {
+  aspect-ratio: 1;
+  font-size: 2.9cqw;
+}
+
+/* The prototype's screens, drawn again in type and lines, so sharp at any size: its grays, its words. */
+.sco-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--page, #fcfcfc);
+}
+
+.sco-screens.is-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sco-screens > div {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  background: #a3a29f;
+}
+
+.sco-screens > div > div {
+  --u: 1cqw;
+  display: grid;
+  gap: calc(1.3 * var(--u));
+  width: calc(58 * var(--u));
+  padding: calc(3.4 * var(--u));
+  border-radius: calc(1.8 * var(--u));
+  background: #fff;
+  color: var(--ink);
+  font-size: calc(3.3 * var(--u));
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.sco-screens strong {
+  margin-block: 0.45em 0.5em;
+  font-size: 1.4em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-/* Kyuri's keyword notes: the five in the final design, then the rest, quiet. */
-.sco-notes {
+.sco-screens .is-big {
+  margin-bottom: 0;
+  font-size: 2.6em;
+  letter-spacing: -0.05em;
+}
+
+.sco-screens span {
+  margin-bottom: 1.2em;
+}
+
+.sco-screens i {
+  padding: 0.55em;
+  border-radius: calc(0.9 * var(--u));
+  background: #ebeae7;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.sco-screens i.is-main {
+  background: #5d5c59;
+  color: #fff;
+}
+
+.sco-screens.is-one > div > div {
+  width: calc(52 * var(--u));
+}
+
+@media (max-width: 639px) {
+  .sco-screens:not(.is-one) > div {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sco-screens:not(.is-one) > div > div {
+    --u: 1.5cqw;
+  }
+}
+
+/* The top bar, before and after the test: the first steps back, the second is what stayed. */
+.sco-bars {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.sco-bars > div {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em 0.45em;
-  padding: 0;
-  list-style: none;
-  color: var(--color-subtle);
-  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  gap: 1cqw;
+  height: 12cqw;
+  padding-right: 5cqw;
+  color: #fff;
 }
 
-.sco-step .sco-notes + .sco-notes {
-  margin: 0.5em 0 0 -0.4em;
+.sco-bars > .is-after {
+  margin-top: 9cqw;
 }
 
-.sco-notes li {
-  padding: 0.1em 0.4em;
-}
-
-.sco-notes .is-kept {
-  background: var(--call);
-  color: var(--ink);
-}
-
-/* Both sides of the one design, each from side to side: what the customer sees, then what staff see. */
-.sco-sides {
-  display: grid;
-  gap: clamp(40px, 4vw, 76px);
-}
-
-.sco-sides figure {
-  min-width: 0;
+.sco-bars p {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5cqw;
   margin: 0;
+  padding-right: 4.4cqw;
+  border-radius: 0 1.4cqw 1.4cqw 0;
+  background: #8b8a87;
 }
 
-/* The screens before this one, on the counter with the yogurts. */
-.sco-before {
+.sco-bars > :not(.is-after) p {
+  background: #bdbcb8;
+}
+
+.sco-bars b {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  padding-inline: 5cqw;
+  border-radius: 1.4cqw;
+  background: var(--help);
+  font-size: 4.4cqw;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.sco-bars svg {
+  width: 5.2cqw;
+  height: 5.2cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The kiosk to press, and the same moment at the counter. */
+.sco-try {
   display: grid;
-  gap: 32px var(--gap);
+  gap: var(--gap);
 }
 
-.sco-before img {
+.sco-try > picture {
+  display: block; /* else its sources each take a cell */
+  min-height: 0;
+}
+
+.sco-try img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-notes {
+  margin-top: clamp(40px, 5vw, 96px);
+}
+
+/* The storyboard, one picture: six drawings a row, three on a phone. */
+.sco-story {
+  background: var(--paper);
+}
+
+.sco-story img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 @media (min-width: 640px) {
-  .sco-before {
+  .sco-story .is-tall {
+    display: none;
+  }
+
+  .is-half {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .is-ideas {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .is-made {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
 
+@media (max-width: 639px) {
+  .sco-story .is-wide {
+    display: none;
+  }
+}
+
+/* What staff see. */
 .sco-floor {
+  margin-bottom: var(--air);
   position: relative;
   overflow: hidden;
   background: #000;
@@ -531,42 +816,12 @@
   }
 }
 
-/* What was found and what it led to. */
-.sco-changes {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: left;
-}
-
-.sco-changes :is(th, td) {
-  padding: clamp(12px, 1.1vw, 20px) var(--gap) clamp(12px, 1.1vw, 20px) 0;
-  border-top: 1px solid var(--thin);
-  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  vertical-align: top;
-}
-
-.sco-changes th {
-  padding-top: 0;
-  border: 0;
-  color: var(--color-subtle);
-  font-size: var(--label);
-  letter-spacing: 0;
-}
-
-.sco-changes td:first-child {
-  color: var(--color-subtle);
-}
-
 /* The light of number 1, dark for half a beat: the next one blinks. */
 .sco-floor .is-dim {
   position: absolute;
-  top: 17.520%;
-  left: 27.535%;
-  width: 2.569%;
+  top: 18.056%;
+  left: 52.083%;
+  width: 3.958%;
   opacity: 0;
   animation: sco-dim 1.6s steps(1) infinite;
 }
@@ -577,115 +832,41 @@
   }
 }
 
-/* The one call from both sides: a column to a moment, the customer over the staff. */
-.sco-scenes {
-  display: grid;
-  gap: 40px var(--gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.kiosk[data-step="coming"] .kiosk-lamp {
+  animation: sco-blink 1.1s steps(1) infinite;
 }
 
-.sco-scenes li {
-  display: grid;
-  gap: clamp(20px, 2vw, 38px) var(--gap);
-}
-
-.sco-scenes h3 {
-  margin: 0;
-  font: 400 clamp(1.5rem, 2.25vw, 2.75rem) / 1.22 var(--font);
-  letter-spacing: -0.03em;
-}
-
-.sco-scenes figure {
-  margin: 0;
-}
-
-.sco-scenes img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.sco-scenes figcaption {
-  margin-top: 0.7em;
-  color: var(--color-subtle);
-  font-size: var(--label);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.sco-scenes b {
-  display: block;
-  color: var(--color-text, var(--ink));
-  font-weight: 400;
-}
-
-/* Sketch, sketch, prototype: on one paper and at one height, the last twice as wide. */
-.sco-steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px var(--gap);
-}
-
-.sco-steps figure {
-  margin: 0;
-}
-
-.sco-steps figure > div {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  height: 62vw;
-  padding: 5%;
-  background: var(--paper);
-}
-
-.sco-steps picture {
-  display: contents;
-}
-
-.sco-steps source {
-  display: none;
-}
-
-.sco-steps img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-
-.sco-steps figure:last-child {
-  grid-column: span 2;
+@keyframes sco-blink {
+  50% {
+    background: #fff3c4;
+  }
 }
 
 @media (min-width: 640px) {
-  .sco-scenes,
-  .sco-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .sco-steps figure > div {
-    height: 32vw;
-    padding: 6.5%;
-  }
-
-  .sco-steps figure:last-child > div {
-    padding: 3.4%;
-  }
-}
-
-@media (max-width: 639px) {
-  .sco-scenes li {
+  .sco-voices {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sco-scenes h3 {
-    grid-column: span 2;
+  .sco-voices section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   }
 
-  .sco-steps figure:last-child > div {
+  .sco-try {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: min(var(--room), 45vw);
+  }
+
+  .sco-try > .kiosk {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .sco-try {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 64vw 64vw;
     height: auto;
   }
 }
@@ -703,13 +884,36 @@
 @media (max-width: 639px) {
   .kiosk {
     height: auto;
-    grid-template-rows: auto auto;
+    aspect-ratio: 0.55;
+  }
+
+  .kiosk-set {
+    top: 0;
+    height: 100%;
+    aspect-ratio: 32 / 45;
+  }
+
+  .kiosk-set .is-tall {
+    display: block;
+  }
+
+  .kiosk-set .is-wide {
+    display: none;
+  }
+
+  .kiosk-lamp {
+    top: 5.586%;
+    left: 42.703%;
+    width: 14.595%;
+    height: 12.973%;
+    font-size: 9.5cqh;
   }
 
   .kiosk-screen {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
+    top: 23.784%;
+    left: 18.328%;
+    width: 63.345%;
+    height: 59.459%;
   }
 
   .kiosk-screen > * {

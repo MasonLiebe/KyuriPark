@@ -1,4 +1,4 @@
-// The page's own kiosk (Kiosk.astro) at every step the pictures need, without the visit to rate, and the lights over
+// The page's own kiosk (Kiosk.astro) at every step the pictures need, the lights over
 // it: node screen.mjs folder (the dev server on 4322). Then README.md's renders.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(new URL('../../site/', import.meta.url))('playwright-core');
@@ -6,7 +6,7 @@ const out = process.argv[2];
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 const p = await b.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
 await p.goto(process.argv[3] ?? 'http://localhost:4322/archive/self-checkout/');
-const css = '.kiosk-screen{position:fixed!important;inset:0 auto auto 0;z-index:99999;width:970px!important;height:694px!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}.kiosk-rate{display:none!important}.kiosk[data-step="cart"] .is-stuck{background:none!important;font-weight:400!important}.is-stuck small{display:none!important}';
+const css = '.kiosk-screen{position:fixed!important;inset:0 auto auto 0;z-index:99999;width:970px!important;height:694px!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}.kiosk[data-step="cart"] .is-stuck{background:none!important;font-weight:400!important}.is-stuck small{display:none!important}';
 const shoot = async (name) => {
   const style = await p.addStyleTag({ content: css });
   await p.waitForTimeout(800);

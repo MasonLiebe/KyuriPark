@@ -1,58 +1,40 @@
 ---
-// The self-checkout's research (2026-12-24, every step of it in one frame since 2026-12-27) on TypeLab's system: at
-// the left the step and what was done, at the right what it told us, in one large line, and what backs it. The large
-// lines alone tell the whole story. The facts are the team's own reports and the survey's raw answers (DePaul, HCI 440,
-// fall 2025); the screens are the final prototype's flow, drawn again. The longer page:
-// redesign/self-checkout-work/long. Styles: styles/self-checkout.css. The kiosk: Kiosk.astro.
+// The self-checkout's research in the order it was done (2026-12-27): what the team made in 2025 is its own papers,
+// cut from its reports (tools/self-checkout/originals.py) and staged: yellow only on what led to the answer (staged.py).
+// In the words, what matters is in ink and the rest in gray. What was drawn again in 2026 comes after, under its own year. The facts are the reports' and the survey's raw answers (DePaul,
+// HCI 440, fall 2025). The longer page: redesign/self-checkout-work/long. styles/self-checkout.css; Kiosk.astro.
 import Kiosk from '@/components/bespoke/Kiosk.astro';
+import Paper from '@/components/bespoke/Paper.astro';
 import Pic from '@/components/Pic.astro';
 import '@/styles/self-checkout.css';
 
+const bell = '<svg viewBox="0 0 36 40"><path d="M6 29V17a12 12 0 0 1 24 0v12l3 3H3zM14 37h8" /></svg>';
 const facts = [
   ['Project', 'Team of four, DePaul University, 2025'],
   ['Role', 'Interviews, user research, kiosk design'],
-  ['Methods', 'Survey, interviews, storyboards, prototype, usability tests'],
-  ['With', 'Yoonyoung Kim, Rameet Anand D’Souza, Shreyas S Vasisht'],
+  ['Team', 'Yoonyoung Kim, Rameet Anand D’Souza, Shreyas S Vasisht'],
 ];
 /** The survey's raw answers, the team's own two left out: 20 shoppers. The last is the one that decided the project. */
 const ASKED = 20;
 const found: [number, string][] = [
-  [17, 'found the kiosk easy to use'],
-  [11, 'had run into a problem at checkout'],
-  [19, 'wait for staff when something goes wrong'],
-  [18, 'would first fix how to call staff, or how long it takes'],
+  [17, 'found self-checkout easy'],
+  [18, 'would first fix calling staff, or the wait'],
 ];
-/** The four interviews, by who they were with; no names. */
+/** The four interviews (project 1's personas and raw notes), by side, in our words, so without quotation marks; no
+    names. First what matters, then the rest. */
 const heard = [
-  ['Store employee', 'Several kiosks call at once, and nothing shows who was first.'],
-  ['Store manager', 'Staff look after the kiosks on top of their other work.'],
-  ['Couple in their 50s', 'Self-checkout is fast, until an ID check needs staff.'],
-  ['Shopper, 62', 'He doesn’t like asking for help, but sometimes has to.'],
-];
-/** What nobody could see, and what the system must do about it (the team's requirements, project 2). */
-const needs = [
-  ['Is help coming?', 'Show the customer a place in line, and keep it up to date.'],
-  ['Who called first?', 'Show the same number on the light over the kiosk.'],
-  ['Who is next?', 'Yellow for waiting, blinking for next, green when it is solved.'],
-];
-/** The storyboards, as the team drew them (cleaned: tools/self-checkout/drawings.py): four moments, and at each what
-    the customer sees over what staff see. */
-const moments: [string, [number, string], [number, string]][] = [
-  ['Call', [2, 'Calls, and the light turns yellow'], [8, 'Sees who is calling, from afar']],
-  ['Wait', [3, 'Sees a place in line'], [11, 'Sees the next light blink']],
-  ['Help', [4, 'Knows that staff is coming'], [9, 'Goes to the blinking one']],
-  ['Solved', [5, 'Can go on to pay'], [10, 'Turns the light green again']],
-];
-/** Kyuri's keyword notes (their own concepts, project 2), those in the final design first. */
-const kept = ['Status alert', 'Real-time response', 'Color and number coded', 'Staff call, with a cancel', 'Staff call button by default'];
-const left = ['Empathetic UI', 'Predictive to get help', 'Waiting lane guidance', 'Confidence in using the kiosk', 'Category at a glance', 'Physical color labels', 'Step by step flow', 'Fewer buttons on a screen'];
-/** What the tests and the team's own review found, and what it led to. */
-const changes = [
-  ['Fifth or sixth in line, the shopper would rather leave.', 'You can cancel at any point.'],
-  ['The shopper asked for a bell icon alone.', 'We kept the words, so help is easy to find.'],
-  ['The help button came up only after an error.', 'It is on every screen.'],
-  ['From across a store, the numbers are hard to read.', 'A tablet for staff comes next.'],
-];
+  ['Staff', [
+    ['Can’t get to everyone', 'when several kiosks fail at once.'],
+    ['Kiosks come on top', 'of their other work.'],
+  ]],
+  ['Customers', [
+    ['Fast, until an ID check', 'needs staff.'],
+    ['Would rather not ask', 'for help, but sometimes has to.'],
+  ]],
+] as const;
+/** The team's notes, set again in the page's own type; 1: it led to the answer. */
+const empathy: [string, 0 | 1][] = [['Avoid talking', 0], ['Avoid long lines', 0], ['Staff call', 1], ['Simplify', 0], ['Errors', 1], ['Improve barcode', 0], ['Estimated wait', 1], ['Ease of use', 0], ['< 10 items', 0]];
+const keywords: [string, 0 | 1][] = [['Empathized UI', 0], ['Predictive to get help', 0], ['Waiting lane guidance', 1], ['Confidence in using kiosk', 0], ['Real-time response', 1], ['Category at a glance', 0], ['Color coded, number coded', 1], ['Physical color labeling', 0], ['Step by step flow', 0], ['Limited buttons on a screen', 0], ['Staff call cancel option', 1], ['Default staff call button', 1]];
 ---
 
 <article class="tlab sco">
@@ -69,134 +51,148 @@ const changes = [
       {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
     </dl>
     <div class="tlab-text">
-      <p class="tlab-say">Self-checkout was easy. Waiting for help was not. So we redesigned the wait.</p>
+      <p class="tlab-say">Stuck at self-checkout, you never know if help is coming. <b>Now you do.</b></p>
     </div>
   </section>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Survey</h2><p>20 shoppers, in three Chicago grocery stores</p></div>
+  <section class="tlab-words sco-research">
+    <h2>Survey</h2>
     <div class="tlab-text">
-      <p class="tlab-say">The kiosk was easy, until people needed help.</p>
+      <p class="tlab-say">We surveyed <b>20 shoppers in three stores.</b></p>
       <ul class="sco-found">
         {found.map(([n, what]) => (
           <li>
-            <p><b>{n}</b><span><span class="visually-hidden">of {ASKED} </span>{what}</span></p>
             <div aria-hidden="true">{Array.from({ length: ASKED }, (_, i) => <i class:list={{ 'is-in': i < n }} />)}</div>
+            <p><b>{n}</b><span><span class="visually-hidden">of {ASKED} </span>{what}</span></p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Interviews</h2><p>Two with customers, two with store staff</p></div>
+  <section class="tlab-words sco-near">
+    <h2>Interviews</h2>
     <div class="tlab-text">
-      <p class="tlab-say">The wait was hard on both sides.</p>
-      <dl class="sco-pairs">{heard.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
+      <p class="tlab-say">In four interviews, <b>the wait was hard on both sides.</b></p>
     </div>
   </section>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Insight</h2><p>What nobody could see, and what the kiosk must show</p></div>
-    <div class="tlab-text">
-      <p class="tlab-say">After the call, nobody knew who was next.</p>
-      <dl class="sco-pairs">{needs.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
-    </div>
-  </section>
-
-  <section class="tlab-words sco-step">
-    <div><h2>Storyboards</h2><p>One call for help, from both sides</p></div>
-    <div class="tlab-text">
-      <p class="tlab-say">A number and a light tell both of them who is next.</p>
-    </div>
-  </section>
-
-  <ol class="sco-scenes">
-    {moments.map(([when, ...sides]) => (
-      <li>
-        <h3>{when}</h3>
-        {sides.map(([n, what], side) => (
-          <figure>
-            <Pic src={`checkout/board-${String(n).padStart(2, '0')}.png`} alt="" sizes="(min-width: 640px) 25vw, 46vw" widths={[480, 800, 1200]} />
-            <figcaption><b>{side ? 'Staff' : 'Customer'}</b> {what}</figcaption>
-          </figure>
-        ))}
-      </li>
+  <div class="sco-voices">
+    {heard.map(([side, said]) => (
+      <section>
+        <h3>{side}</h3>
+        <ul>{said.map(([what, rest]) => <li><b>{what}</b> {rest}</li>)}</ul>
+      </section>
     ))}
-  </ol>
-
-  <section class="tlab-words sco-step">
-    <div><h2>Ideas</h2><p>My notes, one idea to a note</p></div>
-    <div class="tlab-text">
-      <p class="tlab-say">Five of my thirteen ideas answered the wait.</p>
-      <ul class="sco-notes">
-        {kept.map((note) => <li class="is-kept">{note}<span class="visually-hidden"> (kept)</span></li>)}
-      </ul>
-      <ul class="sco-notes">
-        {left.map((note) => <li>{note}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="tlab-words sco-step">
-    <div><h2>Sketches</h2><p>Yoonyoung and I took the line for help, Rameet and Shreyas the ID check</p></div>
-    <div class="tlab-text">
-      <p class="tlab-say">We drew the screens and the light, and I built the prototype.</p>
-    </div>
-  </section>
-
-  <div class="sco-steps">
-    <figure><div><Pic src="checkout/sketch.png" alt="Pencil sketches of kiosk screens: occupied, need help with a blinking bell, a staff call button by default, and a chance to cancel the call" sizes="(min-width: 640px) 25vw, 50vw" /></div><figcaption class="sco-cap">Screens</figcaption></figure>
-    <figure><div><Pic src="checkout/lights.png" alt="Drawings of the light over a kiosk: green for normal, yellow with a number for waiting, a blinking outline for being helped, red for an error, and how each changes into the next" sizes="(min-width: 640px) 25vw, 50vw" /></div><figcaption class="sco-cap">The light, state by state</figcaption></figure>
-    <figure><div><Pic src="checkout/wireframe.png" alt="The prototype we tested: 2nd in line, a progress bar, and a Cancel button" sizes="(min-width: 640px) 50vw, 100vw" /></div><figcaption class="sco-cap">The prototype we tested</figcaption></figure>
   </div>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Design</h2><p>Redrawn in 2026, with the waiting time added</p></div>
+  <div class="sco-row is-half is-notes">
+    <div class="sco-paper sco-raw">
+      <ul>
+        <li>The search is very helpful and clear</li>
+        <li><mark>The major issue: ID verification takes time for the staff to come and help</mark></li>
+        <li><mark>The staff take time depending on the rush: the “one and only concern”</mark></li>
+      </ul>
+    </div>
+    <ul class="sco-paper sco-stick">{empathy.map(([note, on]) => <li class:list={{ 'is-on': on }}>{note}</li>)}</ul>
+  </div>
+
+  <section class="tlab-words">
+    <h2>Ideas</h2>
     <div class="tlab-text">
-      <p class="tlab-say">Now both sides see the line. Press Need help? to try it.</p>
+      <p class="tlab-say">After the call, nobody knew who was next. <b>So every call gets a light and a number.</b></p>
     </div>
   </section>
 
-  <div class="sco-sides">
-    <figure>
-      <Kiosk />
-      <figcaption class="sco-cap">Customers see their place in line.</figcaption>
-    </figure>
-    <figure>
-      <div class="sco-floor">
-        <Pic src="checkout/floor.jpg" alt="An aisle of eight self-checkouts in the dark, as staff see it: the lights over three of them are yellow and numbered 1, 2 and 3, the others green" quality={85} sizes="100vw" />
-        <Pic class="is-dim" src="checkout/floor-dim.jpg" alt="" sizes="3vw" widths={[74]} />
-      </div>
-      <figcaption class="sco-cap">Staff see who called first.</figcaption>
-    </figure>
-    <div class="sco-before">
-      <figure>
-        <Pic src="archive/030-window.jpg" alt="An earlier screen, on a counter by a window with three yogurt cups, one on the scanner: the cart with the yogurt marked in yellow, and beside it, on black, 2nd in line, staff will check your yogurt in about 2 min" quality={85} sizes="(min-width: 640px) 50vw, 100vw" />
-        <figcaption class="sco-cap">Before: the cart and the line on one screen.</figcaption>
-      </figure>
-      <figure>
-        <Pic src="archive/030-stone.jpg" alt="The same counter and yogurt cups with a simpler screen: a yellow half with a bell and the word Yogurt, and a black half with 2nd in line over a red progress bar" quality={85} sizes="(min-width: 640px) 50vw, 100vw" />
-        <figcaption class="sco-cap">Then: only the item and the place in line.</figcaption>
-      </figure>
+  <div class="sco-row is-ideas">
+    <ul class="sco-paper sco-stick is-four">{keywords.map(([note, on]) => <li class:list={{ 'is-on': on }}>{note}</li>)}</ul>
+    <Paper src="sketch.png" alt="Hand sketches of a light over the kiosk and a button to call staff" air />
+    <Paper src="lights.png" alt="Hand sketches of the light: green, yellow with a number, blinking, and back to green" air />
+  </div>
+
+  <section class="tlab-words">
+    <h2>Flow</h2>
+    <div class="tlab-text">
+      <p class="tlab-say"><b>One call, from both sides:</b> the customer’s, then the staff’s.</p>
+    </div>
+  </section>
+
+  <div class="sco-story">
+    <Pic class="is-wide" src="checkout/story.png" alt="Twelve drawings. The customer calls for help, sees a place in line, staff comes, solved. The staff see many lights, go to the blinking one first, then to the next, until all are green" sizes="(min-width: 640px) 100vw, 1px" />
+    <Pic class="is-tall" src="checkout/story-tall.png" alt="Twelve drawings. The customer calls for help, sees a place in line, staff comes, solved. The staff see many lights, go to the blinking one first, then to the next, until all are green" sizes="(min-width: 640px) 1px, 100vw" />
+  </div>
+
+  <section class="tlab-words">
+    <h2>Prototype</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">I designed 15 screens. <b>These four are the wait.</b></p>
+    </div>
+  </section>
+
+  <div class="sco-row is-made">
+    <div class="sco-screens" role="img" aria-label="Four screens of the prototype: Do you require staff assistance? What issue are you facing? 2nd in line. Please wait, staff is on the way">
+      <div aria-hidden="true"><div><strong>Do you require staff assistance?</strong><i class="is-main">Yes</i><i>No</i></div></div>
+      <div aria-hidden="true"><div><strong>What issue are you facing?</strong><i class="is-main">Barcode error</i><i>Screen frozen</i><i>Age verification</i><i>Other</i></div></div>
+      <div aria-hidden="true"><div><strong class="is-big">2nd in line</strong><span>Staff is on the way to help you</span><i>Cancel</i></div></div>
+      <div aria-hidden="true"><div><strong class="is-big">Please wait!</strong><span>Staff is on the way to help you</span></div></div>
+    </div>
+    <Paper src="three-states.jpg" alt="Three kiosks with a light on a pole: green to start, yellow with a 2 for second in line, yellow with a 1 for staff is coming" bare />
+  </div>
+
+  <section class="tlab-words">
+    <h2>Testing</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">With lights alone, a Trader Joe’s employee found it hard to choose who was first. With numbers: <b>“I don’t have to think.”</b></p>
+    </div>
+  </section>
+
+  <div class="sco-row is-half">
+    <Paper src="eight-lights.jpg" alt="The staff’s test, first part: eight kiosks, three of them with a yellow light" />
+    <Paper src="eight-numbers.jpg" alt="The staff’s test, second part: the same eight kiosks, the three yellow lights now numbered 1, 2 and 3" />
+  </div>
+
+  <section class="tlab-words">
+    <h2>Changes</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">A shopper tested the screens. After it, <b>help stands apart, and a call can be canceled.</b></p>
+    </div>
+  </section>
+
+  <div class="sco-row is-half">
+    <div class="sco-bars" role="img" aria-label="Before, a bell among the icons of the top bar. After, a red Need help? button apart from them">
+      {[false, true].map((after) => (
+        <div class:list={{ 'is-after': after }} aria-hidden="true">
+          <p><svg viewBox="0 0 50 44"><path d="M4 16v12h9l12 10V6L13 16zM34 14a11 11 0 0 1 0 16M41 7a21 21 0 0 1 0 30" /></svg><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" /><path d="M4 23h38M23 4c12 11 12 27 0 38M23 4c-12 11-12 27 0 38" /></svg>{!after && <Fragment set:html={bell} />}</p>
+          {after && <b><Fragment set:html={bell} />Need help?</b>}
+        </div>
+      ))}
+    </div>
+    <div class="sco-screens is-one" role="img" aria-label="Are you going to cancel? You may have to wait again. Leave, or Stay">
+      <div aria-hidden="true"><div><strong>Are you going to cancel?</strong><span>You may have to wait again</span><i>Leave</i><i class="is-main">Stay</i></div></div>
     </div>
   </div>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Testing</h2><p>A shopper on the prototype, and a Trader Joe’s employee looking after eight kiosks</p></div>
+  <section class="tlab-words">
+    <h2>2026</h2>
     <div class="tlab-text">
-      <p class="tlab-say">“I don’t have to think,” the store employee said.</p>
-      <table class="sco-changes">
-        <thead><tr><th scope="col">What we found</th><th scope="col">What it led to</th></tr></thead>
-        <tbody>{changes.map(([saw, did]) => <tr><td>{saw}</td><td>{did}</td></tr>)}</tbody>
-      </table>
+      <p class="tlab-say">I redrew it: one color for light and screen, and the minutes left. <b>Press Need help?</b></p>
     </div>
   </section>
 
-  <section class="tlab-words sco-step">
-    <div><h2>Next</h2><p>Two people tested it, one from each side</p></div>
+  <div class="sco-try">
+    <Kiosk />
+    <Pic src="checkout/yogurt.jpg" alt="The kiosk on a counter in the sun: the yogurt on its scanner didn’t scan, two more wait at the side" quality={85} sizes="(min-width: 640px) 33vw, 100vw" />
+  </div>
+
+  <section class="tlab-words">
+    <h2>Next</h2>
     <div class="tlab-text">
-      <p class="tlab-say">I would test it in a store at a busy hour, and measure how long help takes to come.</p>
+      <p class="tlab-say"><b>A tablet for staff,</b> and a test in a store at a busy hour.</p>
     </div>
   </section>
+
+  <div class="sco-floor">
+    <Pic src="checkout/line.jpg" alt="A line of eight self-checkouts going back into the dark: three are lit yellow, numbered 1, 2 and 3, the others show only a green light" quality={85} sizes="100vw" />
+    <Pic class="is-dim" src="checkout/line-dim.jpg" alt="" sizes="4vw" widths={[114]} />
+  </div>
 </article>
