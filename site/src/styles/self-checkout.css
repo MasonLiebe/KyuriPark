@@ -10,8 +10,16 @@
   --thin: rgb(22 22 22 / 0.18);
 }
 
-.sco-cover {
-  background: #000;
+.sco > .sco-cover {
+  background: #c5ccd3; /* the wall in the shade */
+  color: var(--ink);
+}
+
+/* A bright cover, as Light Life's: the header clear over it, in black, until the page moves. */
+.js body:has(.tlab.sco > .sco-cover) .site-header:not(.is-past) {
+  --ink: #161616;
+  --ink-hover: rgb(22 22 22 / 0.62);
+  background: none;
 }
 
 .sco-cover img {
@@ -20,11 +28,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 0;
+  object-position: 60% 50%;
 }
 
 .sco .sco-cover::after {
-  content: none; /* the picture is dark where the words are */
+  content: none; /* no black header over it */
 }
 
 .sco-cover > :is(h1, p) {
@@ -34,18 +42,6 @@
 @media (min-aspect-ratio: 1001/1000) {
   .sco-cover .is-tall {
     display: none;
-  }
-}
-
-/* On a window wider than the picture the whole kiosk, its sides gone into the dark; the words keep off it. */
-@media (min-aspect-ratio: 1630/1000) {
-  .sco-cover img.is-wide,
-  .sco-cover .is-wide img {
-    left: 40%;
-    width: auto;
-    aspect-ratio: 1.6;
-    translate: -40% 0;
-    mask-image: linear-gradient(to right, transparent, #000 24%, #000 88%, transparent);
   }
 }
 
@@ -877,11 +873,16 @@
   }
 
   .sco-cover .is-tall {
-    object-position: 50% 35%;
+    object-position: 50% 30%;
+    mask-image: linear-gradient(#000 var(--post, 86%), transparent calc(var(--post, 86%) + 8%)); /* its post ends before the words */
   }
 }
 
 @media (max-width: 639px) {
+  .sco-cover {
+    --post: 71%;
+  }
+
   .kiosk {
     height: auto;
     aspect-ratio: 0.55;

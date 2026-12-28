@@ -4,9 +4,10 @@ The screens in the pictures are the page's own kiosk, so change the kiosk and ma
 
 1. `node screen.mjs DIR` with the dev server on: the kiosk at each step, and the lights over it.
 2. One at a time (`../archive-restage/common.py` waits its turn), `python` being one with Blender's `bpy` 5.3:
-   - cover: `python cover.py shot=DIR/ui.png light=DIR/light.png n=110 stand=.62 gap=.16 emit=1.25 turn=-32 edge=1.8 floor=.28 shine=.17
-     glow=2.6 warm=1,.53,.18 wallat=.6,2.2,2.6 wallto=.8,7,2.7 wall=1600 at=-1.5,-16,1.9 w=2880 h=1800 lens=59 to=-1.6,0,1.98 out=DIR/a.png`,
-     the tall one (`tile.jpg`) the same but `w=1440 h=2800 tall=1 lens=41 to=0,0,1.3`; both finished with .12 .012
+   - cover: `node ../archive-restage/kiosk-screen.mjs DIR day`, then `python cover-day.py dir=DIR cx=5.4 cy=12 cz=-1.9 tz=.22 tx=.05 f=2.8
+     glare=260 gl=-7,-13,5.5 gs=9 key=0 wall=#e2e6e8 gap=3 sky=.9 air=#e4ebef sun=1.7 soft=.9 dir_=-1,1,-.45 win=4.6,2.8,3,.1 winat=-1.5,0,.6
+     n=80 lens=43.6 shift=-.151 w=3168 h=1440 out=DIR/a.png` (`cover-day.jpg`), and `lens=68 shift=0 w=1080 h=2041` (`cover-day-tall.jpg`),
+     both finished with .02 .012. The dark one before it, from `cover.py`, is in `redesign/self-checkout-work/cover-dark/`
    - the kiosk to press: `python front.py w=3520 h=1600 n=80 out=DIR/f.png` (`front.jpg`) and `tall=1 w=1280 h=1800` (`front-tall.jpg`),
      finished with .02 .008; it prints where the screen and the light are, for self-checkout.css
    - what staff see: `python cover.py scene=row dir=DIR w=2880 h=1296 n=80 stand=.62 gap=.16 rest=.025 floor=.16 lens=38 from=3.7,-5,0
@@ -15,7 +16,7 @@ The screens in the pictures are the page's own kiosk, so change the kiosk and ma
    - the yogurt at the counter: `python counter.py shot=DIR/stuck.png w=1600 h=2400 n=110 red=.6 emit=.2 sky=.85 air=#e6e1da wall=#d6d2cc
      at=4.3,-8.4,5.9 to=.62,-.95,1.25 lens=45 f=1.8 focus=0,-.4,2 win=2.3,1.9,3,.09 winat=.1,-.6,1.5 crinkle=.5 out=DIR/c.png`
      (`yogurt.jpg`, finished with .05 .010); `stuck.png` is the page's own kiosk at rest, 970 by 694, twice as large
-3. `python ../archive-restage/finish.py DIR/a.png assets/images/checkout/cover.jpg .10 .008`, and so on.
+3. `python ../archive-restage/finish.py DIR/a.png assets/images/checkout/cover-day.jpg .02 .012`, and so on.
 
 `python3 drawings.py ../../redesign/self-checkout-work/drawings ../../assets/images/checkout` puts the team's
 drawings, as cut from the reports, on one paper in the page's colors.
