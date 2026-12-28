@@ -7,7 +7,8 @@ ink, or in white where white stands out more (html.cursor-dark, which cursor.js 
   text     an I, 9 dots tall, over words (over a letter's own box only, .cursor-text, cursor.js)
   close    an x, 7 dots across, over the lightbox's paper
   a work   its own mark, over every link to it (data-mark="<name>"): the five works' on Home and at
-           a work's end, and the Archive's sixteen
+           a work's end, and the Archive's sixteen; an Archive piece that is a link has a small arrow
+           beside its mark (GO), as only those open something
   a doing  a link's corners round what a press does (DOES): view, before, next, drag, unlock.
            Not over the mail: it hid the big letters, and the sign beside them says it already
 
@@ -87,6 +88,22 @@ DOES = {  # what a press does there: a link's corners round a sign of it -> wher
     "c-lock": ["button.lock-open:not(:disabled)"],
 }
 STATES.update({name(mark): MARKS[mark] for mark in [*WORKS, *ARCHIVE, *DOES]})
+ARROWS = {"on": ["..#..", "...#.", "#####", "...#.", "..#.."],  # to a page of the site, and out of it
+          "out": ["..###", "...##", "..#.#", ".#...", "#...."]}
+
+
+def beside(rows, arrow):  # a mark with the arrow two dots to its right, at its middle
+    w, top = max(len(r) for r in rows), (len(rows) - len(arrow)) // 2
+    return [r.ljust(w, ".") + ".." + (arrow[y - top] if 0 <= y - top < len(arrow) else "." * len(arrow[0]))
+            for y, r in enumerate(rows)]
+
+
+GO = {}  # an Archive piece with a link -> its state; it points with the mark's middle, not the pair's
+for item in json.load(open(os.path.join(ROOT, "content", "archive.json"))):
+    mark = f"a{item['id']}"
+    if item.get("link") and mark in MARKS:
+        GO[mark] = f"{mark}go"
+        STATES[GO[mark]] = beside(MARKS[mark], ARROWS["on" if item["link"]["url"].startswith("/") else "out"])
 
 
 def hotspot(rows):  # the middle dot's middle, CSS px, to the nearest (a hotspot is whole)
@@ -109,7 +126,7 @@ def render(name, rows, color):
 
 
 def value(state, tone):
-    x, y = hotspot(STATES[state])
+    x, y = hotspot(STATES[state.removesuffix("go")])
     u = f"/assets/cursors/{state}-{tone}"
     fallback = "text" if state == "text" else "auto" if state in ("default", "close") else "pointer"
     return (f'cursor: url("{u}.png") {x} {y}, {fallback};\n'
@@ -151,6 +168,7 @@ def main():
                   rule(LINK, "link"),
                   *[rule([f'a[data-mark="{mark}"]'], name(mark)) for mark in WORKS],
                   *[rule([f'.archive-tile[data-mark="{mark}"]'], name(mark)) for mark in ARCHIVE],  # a link or not
+                  *[rule([f'a.archive-tile[data-mark="{mark}"]'], go) for mark, go in GO.items()],
                   *[rule(sels, name(mark)) for mark, sels in DOES.items()],
                   rule(REST, "default"), rule(TEXT, "text", important=True)]
     head = ("/* The site's pointer, the site's own marks in the logo's dots: written by tools/cursor/make.py,\n"

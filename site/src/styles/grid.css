@@ -430,21 +430,74 @@
   white-space: normal;
 }
 
-.archive-label .work-kind {
+.archive-label .midjourney {
+  display: inline-block;
+  margin-left: 0.4em;
+  font-size: var(--label);
+  vertical-align: -0.05em;
+}
+
+.archive-sign {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 0.5em;
+  margin-top: 10px;
 }
 
 .archive-mark {
   flex: none;
-  margin-top: 10px;
 }
 
-/* With a mouse the mark is the pointer, and only that. */
+.archive-year {
+  display: none;
+}
+
+/* Without a mouse every name stands, and only a year's first piece has the year (the others say it to
+   screen readers). */
+@media not all and (hover: hover) and (pointer: fine) {
+  .archive-tile:not(.is-year) time {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* With a mouse a year stands under the first piece of each, and a name comes in that place under the piece
+   pointed at. What goes is gone at once and what comes fades in, so they never overlap. */
 @media (hover: hover) and (pointer: fine) {
-  .archive-mark {
+  .js .archive-label {
+    display: grid;
+    align-items: start;
+  }
+
+  .js .archive-label > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--fade);
+  }
+
+  /* The mark is the pointer, and only that. The second line keeps its room, and is said to screen readers
+     only. */
+  .js .archive-mark {
     display: none;
+  }
+
+  .js .archive-year {
+    display: block;
+    font-family: var(--font-display);
+    font-size: calc(1.5 * var(--label));
+    line-height: 1.15;
+  }
+
+  .js .archive-label .work-kind {
+    opacity: 0;
+  }
+
+  .js .archive-tile:not(.is-named, :focus-visible) .work-caption,
+  .js .archive-tile:is(.is-named, :focus-visible) .archive-sign {
+    opacity: 0;
+    transition: none;
   }
 }
 

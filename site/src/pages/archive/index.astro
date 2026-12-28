@@ -2,9 +2,10 @@
 // Archive in Home's Work's cells: three standing pictures, then two lying wide, in turn, every one of Work's
 // height, with Work's gaps and Work's two lines under it. Each kind is in the order of archive.json. A
 // picture is whole and large here, so none opens larger; the three that have a page of their own go straight
-// to it (the arrow after the name). The second line is the year, and Midjourney's mark if it was made with it.
-// The cells touch, so the pointer goes from one piece's mark straight to the next, on a scroll too; where
-// there is no pointer the mark stands by the name.
+// to it (the arrow after the name). Midjourney's mark follows the name if it was made with it.
+// The cells touch, so the pointer goes from one piece's mark straight to the next, on a scroll too. With a
+// mouse each thing has one part: the year stands under one piece of each year, the name comes under the piece
+// pointed at (scripts/archive-names.ts), and the mark is the pointer; without one, mark and name stand.
 import Midjourney from '@/components/Midjourney.astro';
 import Pic from '@/components/Pic.astro';
 import Base from '@/layouts/Base.astro';
@@ -36,6 +37,19 @@ while (standing.length || lying.length) {
   if (standing.length) tiers.push(standing.splice(0, 3));
   if (lying.length) tiers.push(lying.splice(0, 2));
 }
+// The last two rows change places, so that the years end 2021, 2020.
+tiers.push(...tiers.splice(-2).reverse());
+
+// One piece of each year has it under it, as large as a name, so the years run down the page, newest first: the first of
+// its year, unless a newer year is still to come (a 2023 stands before the first 2024).
+const shown = tiers.flat();
+const years = new Set<string>();
+const opens = new Set<string>();
+shown.forEach((item, i) => {
+  if (years.has(item.date) || shown.slice(i + 1).some(({ date }) => date > item.date && !years.has(date))) return;
+  years.add(item.date);
+  opens.add(item.id);
+});
 ---
 
 <Base title="Archive" page="archive" mainClass="page-archive">
@@ -49,7 +63,7 @@ while (standing.length || lying.length) {
             const away = item.link && !item.link.url.startsWith('/');
             return (
               <li>
-                <Cell class:list={['archive-tile', { 'is-square': item.square }]} data-mark={`a${item.id}`} href={item.link?.url} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}>
+                <Cell class:list={['archive-tile', { 'is-square': item.square, 'is-year': opens.has(item.id) }]} data-mark={`a${item.id}`} href={item.link?.url} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}>
                   <span class="archive-media">
                     <Pic
                       src={`archive/${item.src}`}
@@ -63,18 +77,21 @@ while (standing.length || lying.length) {
                   </span>
                   <span class="archive-label">
                     {item.mark && (
-                      <svg class="archive-mark" viewBox={item.mark.box} width={item.mark.width} height={item.mark.height} fill="currentColor" aria-hidden="true" focusable="false">
-                        <path d={item.mark.d} />
-                      </svg>
+                      <span class="archive-sign" aria-hidden="true">
+                        <svg class="archive-mark" viewBox={item.mark.box} width={item.mark.width} height={item.mark.height} fill="currentColor" focusable="false">
+                          <path d={item.mark.d} />
+                        </svg>
+                        {opens.has(item.id) && <span class="archive-year">{item.date}</span>}
+                      </span>
                     )}
                     <span class="work-caption">
                       <span class="work-name">
                         <span class={item.link && (away ? 'link-end' : 'link-on')}>{item.caption}</span>
                         {item.link && <span class="visually-hidden">: {item.link.label}{away && ' (opens in a new tab)'}</span>}
+                        {item.credit === 'Midjourney' && <Midjourney />}
                       </span>
                       <span class="work-kind">
                         <time datetime={item.date}>{item.date}</time>
-                        {item.credit === 'Midjourney' ? <Midjourney /> : item.credit}
                       </span>
                     </span>
                   </span>
@@ -87,3 +104,7 @@ while (standing.length || lying.length) {
     }
   </div>
 </Base>
+
+<script>
+  import '@/scripts/archive-names';
+</script>

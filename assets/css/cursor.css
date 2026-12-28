@@ -77,100 +77,118 @@ html.site-cursor a[data-mark="nbcuniversal"] {
   cursor: image-set(url("/assets/cursors/nbcuniversal-light.png") 1x, url("/assets/cursors/nbcuniversal-light@2x.png") 2x) 18 18, pointer;
 }
 
-html.site-cursor a[data-mark="a027"] {
+html.site-cursor .archive-tile[data-mark="a027"] {
   cursor: url("/assets/cursors/a027-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a027-light.png") 1x, url("/assets/cursors/a027-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a027-light.png") 1x, url("/assets/cursors/a027-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a029"] {
+html.site-cursor .archive-tile[data-mark="a029"] {
   cursor: url("/assets/cursors/a029-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a029-light.png") 1x, url("/assets/cursors/a029-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a029-light.png") 1x, url("/assets/cursors/a029-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a018"] {
+html.site-cursor .archive-tile[data-mark="a018"] {
   cursor: url("/assets/cursors/a018-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a018-light.png") 1x, url("/assets/cursors/a018-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a018-light.png") 1x, url("/assets/cursors/a018-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a028"] {
+html.site-cursor .archive-tile[data-mark="a028"] {
   cursor: url("/assets/cursors/a028-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a028-light.png") 1x, url("/assets/cursors/a028-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a028-light.png") 1x, url("/assets/cursors/a028-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a006"] {
+html.site-cursor .archive-tile[data-mark="a006"] {
   cursor: url("/assets/cursors/a006-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a006-light.png") 1x, url("/assets/cursors/a006-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a006-light.png") 1x, url("/assets/cursors/a006-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a001"] {
+html.site-cursor .archive-tile[data-mark="a001"] {
   cursor: url("/assets/cursors/a001-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a001-light.png") 1x, url("/assets/cursors/a001-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a001-light.png") 1x, url("/assets/cursors/a001-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a030"] {
+html.site-cursor .archive-tile[data-mark="a030"] {
   cursor: url("/assets/cursors/a030-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a030-light.png") 1x, url("/assets/cursors/a030-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a030-light.png") 1x, url("/assets/cursors/a030-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a015"] {
+html.site-cursor .archive-tile[data-mark="a015"] {
   cursor: url("/assets/cursors/a015-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a015-light.png") 1x, url("/assets/cursors/a015-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a015-light.png") 1x, url("/assets/cursors/a015-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a009"] {
+html.site-cursor .archive-tile[data-mark="a009"] {
   cursor: url("/assets/cursors/a009-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a009-light.png") 1x, url("/assets/cursors/a009-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a009-light.png") 1x, url("/assets/cursors/a009-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a007"] {
+html.site-cursor .archive-tile[data-mark="a007"] {
   cursor: url("/assets/cursors/a007-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a007-light.png") 1x, url("/assets/cursors/a007-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a007-light.png") 1x, url("/assets/cursors/a007-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a034"] {
+html.site-cursor .archive-tile[data-mark="a034"] {
   cursor: url("/assets/cursors/a034-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a034-light.png") 1x, url("/assets/cursors/a034-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a034-light.png") 1x, url("/assets/cursors/a034-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a033"] {
+html.site-cursor .archive-tile[data-mark="a033"] {
   cursor: url("/assets/cursors/a033-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a033-light.png") 1x, url("/assets/cursors/a033-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a033-light.png") 1x, url("/assets/cursors/a033-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a035"] {
+html.site-cursor .archive-tile[data-mark="a035"] {
   cursor: url("/assets/cursors/a035-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a035-light.png") 1x, url("/assets/cursors/a035-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a035-light.png") 1x, url("/assets/cursors/a035-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a002"] {
+html.site-cursor .archive-tile[data-mark="a002"] {
   cursor: url("/assets/cursors/a002-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a002-light.png") 1x, url("/assets/cursors/a002-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a002-light.png") 1x, url("/assets/cursors/a002-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a032"] {
+html.site-cursor .archive-tile[data-mark="a032"] {
   cursor: url("/assets/cursors/a032-light.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a032-light.png") 1x, url("/assets/cursors/a032-light@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a032-light.png") 1x, url("/assets/cursors/a032-light@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor a[data-mark="a036"] {
+html.site-cursor .archive-tile[data-mark="a036"] {
   cursor: url("/assets/cursors/a036-light.png") 15 22, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a036-light.png") 1x, url("/assets/cursors/a036-light@2x.png") 2x) 15 22, pointer;
   cursor: image-set(url("/assets/cursors/a036-light.png") 1x, url("/assets/cursors/a036-light@2x.png") 2x) 15 22, pointer;
+}
+
+html.site-cursor a.archive-tile[data-mark="a030"] {
+  cursor: url("/assets/cursors/a030go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a030go-light.png") 1x, url("/assets/cursors/a030go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a030go-light.png") 1x, url("/assets/cursors/a030go-light@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor a.archive-tile[data-mark="a032"] {
+  cursor: url("/assets/cursors/a032go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a032go-light.png") 1x, url("/assets/cursors/a032go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a032go-light.png") 1x, url("/assets/cursors/a032go-light@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor a.archive-tile[data-mark="a009"] {
+  cursor: url("/assets/cursors/a009go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a009go-light.png") 1x, url("/assets/cursors/a009go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a009go-light.png") 1x, url("/assets/cursors/a009go-light@2x.png") 2x) 15 15, pointer;
 }
 
 html.site-cursor .is-collection a.archive-tile {
@@ -299,100 +317,118 @@ html.site-cursor.cursor-dark a[data-mark="nbcuniversal"] {
   cursor: image-set(url("/assets/cursors/nbcuniversal-dark.png") 1x, url("/assets/cursors/nbcuniversal-dark@2x.png") 2x) 18 18, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a027"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a027"] {
   cursor: url("/assets/cursors/a027-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a027-dark.png") 1x, url("/assets/cursors/a027-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a027-dark.png") 1x, url("/assets/cursors/a027-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a029"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a029"] {
   cursor: url("/assets/cursors/a029-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a029-dark.png") 1x, url("/assets/cursors/a029-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a029-dark.png") 1x, url("/assets/cursors/a029-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a018"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a018"] {
   cursor: url("/assets/cursors/a018-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a018-dark.png") 1x, url("/assets/cursors/a018-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a018-dark.png") 1x, url("/assets/cursors/a018-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a028"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a028"] {
   cursor: url("/assets/cursors/a028-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a028-dark.png") 1x, url("/assets/cursors/a028-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a028-dark.png") 1x, url("/assets/cursors/a028-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a006"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a006"] {
   cursor: url("/assets/cursors/a006-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a006-dark.png") 1x, url("/assets/cursors/a006-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a006-dark.png") 1x, url("/assets/cursors/a006-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a001"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a001"] {
   cursor: url("/assets/cursors/a001-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a001-dark.png") 1x, url("/assets/cursors/a001-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a001-dark.png") 1x, url("/assets/cursors/a001-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a030"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a030"] {
   cursor: url("/assets/cursors/a030-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a030-dark.png") 1x, url("/assets/cursors/a030-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a030-dark.png") 1x, url("/assets/cursors/a030-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a015"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a015"] {
   cursor: url("/assets/cursors/a015-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a015-dark.png") 1x, url("/assets/cursors/a015-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a015-dark.png") 1x, url("/assets/cursors/a015-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a009"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a009"] {
   cursor: url("/assets/cursors/a009-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a009-dark.png") 1x, url("/assets/cursors/a009-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a009-dark.png") 1x, url("/assets/cursors/a009-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a007"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a007"] {
   cursor: url("/assets/cursors/a007-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a007-dark.png") 1x, url("/assets/cursors/a007-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a007-dark.png") 1x, url("/assets/cursors/a007-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a034"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a034"] {
   cursor: url("/assets/cursors/a034-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a034-dark.png") 1x, url("/assets/cursors/a034-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a034-dark.png") 1x, url("/assets/cursors/a034-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a033"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a033"] {
   cursor: url("/assets/cursors/a033-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a033-dark.png") 1x, url("/assets/cursors/a033-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a033-dark.png") 1x, url("/assets/cursors/a033-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a035"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a035"] {
   cursor: url("/assets/cursors/a035-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a035-dark.png") 1x, url("/assets/cursors/a035-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a035-dark.png") 1x, url("/assets/cursors/a035-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a002"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a002"] {
   cursor: url("/assets/cursors/a002-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a002-dark.png") 1x, url("/assets/cursors/a002-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a002-dark.png") 1x, url("/assets/cursors/a002-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a032"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a032"] {
   cursor: url("/assets/cursors/a032-dark.png") 15 15, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a032-dark.png") 1x, url("/assets/cursors/a032-dark@2x.png") 2x) 15 15, pointer;
   cursor: image-set(url("/assets/cursors/a032-dark.png") 1x, url("/assets/cursors/a032-dark@2x.png") 2x) 15 15, pointer;
 }
 
-html.site-cursor.cursor-dark a[data-mark="a036"] {
+html.site-cursor.cursor-dark .archive-tile[data-mark="a036"] {
   cursor: url("/assets/cursors/a036-dark.png") 15 22, pointer;
   cursor: -webkit-image-set(url("/assets/cursors/a036-dark.png") 1x, url("/assets/cursors/a036-dark@2x.png") 2x) 15 22, pointer;
   cursor: image-set(url("/assets/cursors/a036-dark.png") 1x, url("/assets/cursors/a036-dark@2x.png") 2x) 15 22, pointer;
+}
+
+html.site-cursor.cursor-dark a.archive-tile[data-mark="a030"] {
+  cursor: url("/assets/cursors/a030go-dark.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a030go-dark.png") 1x, url("/assets/cursors/a030go-dark@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a030go-dark.png") 1x, url("/assets/cursors/a030go-dark@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor.cursor-dark a.archive-tile[data-mark="a032"] {
+  cursor: url("/assets/cursors/a032go-dark.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a032go-dark.png") 1x, url("/assets/cursors/a032go-dark@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a032go-dark.png") 1x, url("/assets/cursors/a032go-dark@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor.cursor-dark a.archive-tile[data-mark="a009"] {
+  cursor: url("/assets/cursors/a009go-dark.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/assets/cursors/a009go-dark.png") 1x, url("/assets/cursors/a009go-dark@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/assets/cursors/a009go-dark.png") 1x, url("/assets/cursors/a009go-dark@2x.png") 2x) 15 15, pointer;
 }
 
 html.site-cursor.cursor-dark .is-collection a.archive-tile {

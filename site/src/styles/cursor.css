@@ -198,6 +198,27 @@ html.site-cursor .archive-tile[data-mark="a036"] {
   cursor: image-set(url("/cursors/a036-light.png") 1x, url("/cursors/a036-light@2x.png") 2x) 15 22, pointer;
 }
 
+html.site-cursor a.archive-tile[data-mark="a030"] {
+  --mark: a030go 15 15;
+  cursor: url("/cursors/a030go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/cursors/a030go-light.png") 1x, url("/cursors/a030go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/cursors/a030go-light.png") 1x, url("/cursors/a030go-light@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor a.archive-tile[data-mark="a032"] {
+  --mark: a032go 15 15;
+  cursor: url("/cursors/a032go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/cursors/a032go-light.png") 1x, url("/cursors/a032go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/cursors/a032go-light.png") 1x, url("/cursors/a032go-light@2x.png") 2x) 15 15, pointer;
+}
+
+html.site-cursor a.archive-tile[data-mark="a009"] {
+  --mark: a009go 15 15;
+  cursor: url("/cursors/a009go-light.png") 15 15, pointer;
+  cursor: -webkit-image-set(url("/cursors/a009go-light.png") 1x, url("/cursors/a009go-light@2x.png") 2x) 15 15, pointer;
+  cursor: image-set(url("/cursors/a009go-light.png") 1x, url("/cursors/a009go-light@2x.png") 2x) 15 15, pointer;
+}
+
 html.site-cursor .is-collection a.archive-tile {
   --mark: cview 15 15;
   cursor: url("/cursors/cview-light.png") 15 15, pointer;
