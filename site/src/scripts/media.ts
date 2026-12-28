@@ -9,6 +9,7 @@
 //                         visitor paused stays paused
 // With reduced motion or Save-Data nothing starts: loops are stills, players wait for a click.
 import { onPage, reducedMotion, saveData } from './lifecycle';
+import { opened } from './opened';
 import { arrived } from './transitions';
 
 const AV1 = 'video/mp4; codecs="av01.0.08M.08"';
@@ -124,8 +125,13 @@ onPage(() => {
       if (!left) for (const film of films) seen.observe(film);
     });
   };
-  if (document.readyState === 'complete') roll();
-  else addEventListener('load', roll, { once: true });
+  // Under Home's opening nothing else plays: they start in its dark moment, and move as the page comes.
+  let unhold = (): void => {};
+  const wait = (): void => {
+    unhold = opened('opening-ready', roll);
+  };
+  if (document.readyState === 'complete') wait();
+  else addEventListener('load', wait, { once: true });
   watchers.push(near, seen);
 
   const rise = new IntersectionObserver(
@@ -152,7 +158,8 @@ onPage(() => {
   return () => {
     left = true;
     drop();
-    removeEventListener('load', roll);
+    removeEventListener('load', wait);
+    unhold();
     for (const watcher of watchers) watcher.disconnect();
     for (const film of films) film.pause();
   };

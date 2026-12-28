@@ -12,7 +12,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 _file, __file__ = __file__, HERE + '/mech.py'
 exec(open(__file__).read().split('# -- the film')[0]); __file__ = _file
-FPS = 24; BURST += 10 / FPS
+FPS = 60; BURST += 10 / 24   # 60: at 24 (to 2026-12-27) it was seen to judder, most of all at its start, where the bird is close
 
 
 def track(*keys):
@@ -80,7 +80,7 @@ frames = [int(v) for v in A['only'].split(',')] if 'only' in A else range(int((B
 for i in frames:
     f = f"{A['out']}/all-{i:03d}.png"
     if os.path.exists(f): continue
-    a, b = state(max(0, i / FPS - .25 / FPS)), state(i / FPS + .25 / FPS)
+    a, b = state(max(0, i / FPS - .4 / FPS)), state(i / FPS + .4 / FPS)
     for k, o in PARTS.items():
         o.animation_data_clear(); on = k in a and k in b; o.hide_render = not on
         if not on: continue

@@ -23,11 +23,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Larger than its place: each frame has room round the thing in it. */
+/* In the middle between the header and the line's capitals, and a touch lower, for the eye. */
 .hero-turn {
-  --side: calc(min(100cqh, 78cqw) * 1.2);
+  --side: calc(min(100cqh, 78cqw) * 1.043);
   position: absolute;
-  top: 50%;
+  top: calc(50% + 0.1 * var(--size-say) + 2cqh);
   left: 50%;
   width: var(--side);
   height: var(--side);

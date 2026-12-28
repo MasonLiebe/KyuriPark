@@ -9,6 +9,7 @@
 import turns from '@/data/turns.json';
 import { onPage, reducedMotion, saveData } from '../lifecycle';
 import { attach } from '../media';
+import { opened } from '../opened';
 
 const FADE = 260; // ms
 const { chapters } = turns;
@@ -37,12 +38,14 @@ onPage(() => {
       film.poster = chapters[i]?.still ?? '';
       tell(i);
     };
+    show(0); // the poster is the film's first frame, the magpie still spinning
     button.addEventListener('click', () => show(after(told)), { signal });
     marks.forEach((mark, i) => mark.addEventListener('click', () => show(i), { signal }));
     return () => stop.abort();
   }
 
-  film.dataset.src = film.clientWidth * Math.min(2, devicePixelRatio) > 800 ? turns.large : turns.small;
+  const wide = film.clientWidth * Math.min(2, devicePixelRatio); // as many pixels as the screen shows, so it is never enlarged
+  film.dataset.src = wide > 1180 ? turns.large : wide > 760 ? turns.medium : turns.small;
   film.muted = true;
   film.preload = 'auto';
 
@@ -79,7 +82,9 @@ onPage(() => {
   let seen = true;
   let flows = false; // enough of it is in to play on without a stop: till then the magpie stands still
   const play = (): void => {
-    if (flows && seen && !root.classList.contains('opening-on')) film.play().catch(() => {}); // not allowed: the magpie stands still
+    // Under the opening it waits, and is turning already as the page comes out of it.
+    const covered = root.classList.contains('opening-on') && !root.classList.contains('opening-developing');
+    if (flows && seen && !covered) film.play().catch(() => {}); // not allowed: the magpie stands still
     else film.pause();
   };
   const sight = new IntersectionObserver(([entry]) => {
@@ -87,8 +92,8 @@ onPage(() => {
     play();
   });
   sight.observe(hero);
-  const opened = new MutationObserver(play);
-  opened.observe(root, { attributeFilter: ['class'] });
+  const classes = new MutationObserver(play);
+  classes.observe(root, { attributeFilter: ['class'] });
 
   let top = scrollY;
   addEventListener(
@@ -122,13 +127,18 @@ onPage(() => {
     setTimeout(start, 2500); // a phone may fetch nothing before it is asked to play
     attach(film);
   };
-  if (document.readyState === 'complete') fetchIt();
-  else addEventListener('load', fetchIt, { once: true, signal });
+  let drop = (): void => {};
+  const wait = (): void => {
+    drop = opened('opening-loaded', fetchIt); // the opening's film comes first
+  };
+  if (document.readyState === 'complete') wait();
+  else addEventListener('load', wait, { once: true, signal });
 
   return () => {
     stop.abort();
+    drop();
     sight.disconnect();
-    opened.disconnect();
+    classes.disconnect();
     if (frame) film.cancelVideoFrameCallback(frame);
     film.pause();
   };

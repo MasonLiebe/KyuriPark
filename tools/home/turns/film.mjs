@@ -1,6 +1,6 @@
 // Home's film, from the frames film.py draws: node film.mjs DIR (ffmpeg on the PATH, or FFMPEG=its file).
-//   site/public/turns/film-<width>.<hash>.mp4   H.264, 1120 and 720 px; a key frame wherever the page jumps to
-//   site/public/turns/<thing>.<hash>.webp                    each thing at rest: the poster, and all there is with reduced motion
+//   site/public/turns/film-<width>.<hash>.mp4   H.264, 1728, 1120 and 720 px; a key frame wherever the page jumps to
+//   site/public/turns/<thing>.<hash>.webp                    each thing at rest, all there is with reduced motion; first is the film's first frame, its poster
 //   site/src/data/turns.json                                 their names, and when each thing rests, changes and gives way
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -32,12 +32,11 @@ const encode = (width, codec) => {
 };
 // H.264 alone: AV1 came out no smaller, and where it has no decoder of its own it is work for the processor.
 const films = {};
-for (const [size, width, crf] of [['large', 1120, 22], ['small', 720, 24]]) {
+for (const [size, width, crf] of [['large', 1728, 24], ['medium', 1120, 22], ['small', 720, 24]]) {
   films[size] = put(`film-${width}`, 'mp4', encode(width, ['-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', `${crf}`]));
 }
 fs.rmSync(tmp);
-for (const chapter of chapters) {
-  const at = chapter.rest === 0 ? 0 : Math.round(((chapter.rest + chapter.change) / 2) * 60);
-  chapter.still = put(chapter.thing, 'webp', await sharp(`${DIR}/frames/${String(at).padStart(5, '0')}.png`).webp({ quality: 82, effort: 6 }).toBuffer());
-}
-fs.writeFileSync(SITE + 'src/data/turns.json', JSON.stringify({ seconds, ...films, chapters }, null, 2) + '\n');
+const still = async (name, at) => put(name, 'webp', await sharp(`${DIR}/frames/${String(at).padStart(5, '0')}.png`).webp({ quality: 82, effort: 6 }).toBuffer());
+const first = await still('first', 0);
+for (const chapter of chapters) chapter.still = await still(chapter.thing, Math.round((chapter.rest + (chapter.change - chapter.rest) * 0.7) * 60));
+fs.writeFileSync(SITE + 'src/data/turns.json', JSON.stringify({ seconds, ...films, first, chapters }, null, 2) + '\n');

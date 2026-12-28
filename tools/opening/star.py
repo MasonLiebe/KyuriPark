@@ -5,6 +5,7 @@ closes to a point and pops: a four-pointed star of white dots, held, then fillin
 
     python3 -W ignore tools/opening/star.py make FRAMES_DIR       the film and its subtitles' times; frames there are kept
     python3 -W ignore tools/opening/star.py at DIR 1.4,3.6,4.9    some frames
+    python3 -W ignore tools/opening/star.py sixty DIR 0/4         the star for machine/film.py, the first of 4 parts
 Then encode it for the site: site/scripts/encode-video.mjs."""
 import json, math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(HERE + "/../..")
@@ -52,7 +53,12 @@ if __name__ == "__main__":
     os.makedirs(d, exist_ok=True); C.PAPER[:] = [1, 1, 1]
     A.figure = figure; V.figure_dots, F.lit, F.look = A.shown, A.lit, A.look
     F.burn = lambda img, b: A.burn(img, A.ramp(b, 0., 1.))
-    if how == "at":
+    if how == "sixty":                                    # machine/film.py's: 60 a second, each named by that film's own count (10/24 s later than this one's)
+        p, n = (int(v) for v in sys.argv[3].split("/")); first = math.ceil((V.BURST + 10 / 24) * 60); last = round((142 + 10) / 24 * 60)
+        for i in range(first + p, last, n):
+            f = f"{d}/{i:04d}.png"
+            if not os.path.exists(f): F.frame(i / 60 - 10 / 24, i).save(f + ".png"); os.replace(f + ".png", f)
+    elif how == "at":
         for s in sys.argv[3].split(","): F.frame(float(s), int(float(s) * C.FPS)).save(f"{d}/t{float(s):05.2f}.png")
     else:
         p, n = (int(v) for v in sys.argv[3].split("/"))

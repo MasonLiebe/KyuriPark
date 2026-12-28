@@ -5,24 +5,24 @@ const WHITE = 700; // ms, the white layer to black
 const BLUR = [8, 620] as const; // px out of focus at first, ms to come in
 const CLOSE = [1.06, 780] as const; // how close at first, ms to settle
 
-/** What develops: scaled and in focus over its time. */
-export const settleIn = (el: Element): Animation[] => [
+/** What develops: scaled and in focus over its time; `pace` below 1 is quicker. */
+export const settleIn = (el: Element, pace = 1): Animation[] => [
   el.animate([{ transform: `scale(${CLOSE[0]})` }, { transform: 'none' }], {
-    duration: CLOSE[1],
+    duration: CLOSE[1] * pace,
     easing: 'cubic-bezier(.25,.6,.4,1)',
     fill: 'both',
   }),
   el.animate([{ filter: `blur(${BLUR[0]}px)` }, { filter: 'blur(0px)' }], {
-    duration: BLUR[1],
+    duration: BLUR[1] * pace,
     easing: 'cubic-bezier(.45,0,.55,1)',
     fill: 'both',
   }),
 ];
 
 /** The white layer going out. */
-export const whiteOut = (light: Element): Animation =>
+export const whiteOut = (light: Element, pace = 1): Animation =>
   light.animate([{ backgroundColor: getComputedStyle(light).backgroundColor }, { backgroundColor: '#000' }], {
-    duration: WHITE,
+    duration: WHITE * pace,
     easing: 'cubic-bezier(.4,0,.6,1)',
     fill: 'both',
   });

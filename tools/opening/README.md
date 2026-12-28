@@ -12,14 +12,16 @@ The site's film is a 3D one: the magpie and the persimmon as machines. Two cuts,
 
 ```sh
 cd tools/opening/machine; export TIMES=$(cat times.txt)
-python drama.py out=S/fin-wide w=2880 h=1800 n=48      # about 15 minutes
-python drama.py out=S/fin-tall w=1040 h=2250 n=48      # about 7
-# S/star-hi/112.png to 141.png: the star's frames, 3600x2250, from star.py (numbered as it numbers them)
+# 60 frames a second since 2026-12-27 (24 before): 316 frames each. Other renders on this Mac wait for the whole
+# of one: give it some 10 frames at a time (only=0,1,2,...), and frames already there are kept.
+python drama.py out=S/fin-wide w=2880 h=1800 n=48      # about 35 minutes in all
+python drama.py out=S/fin-tall w=1040 h=2250 n=48      # about 20
+python3 -W ignore ../star.py sixty S/star-60 0/1       # the star's frames, 3600x2250; 0/4 to 3/4 at once: 2 minutes
 python film.py S wide ../../../assets/images/opening/opening.mp4
 python film.py S tall ../../../assets/images/opening/opening-tall.mp4
 ```
 
-- **`land.py`**, **`land_pack.py`** (2026-12-25): the magpie by itself, on nothing, for its landing: it comes out of the pop and turns into the header's logo in the browser (`site/src/scripts/home/land.ts`). Render, then pack:
+- **`land.py`**, **`land_pack.py`** (2026-12-25; not on the site since 2026-12-27): the magpie by itself, on nothing, for its landing: it comes out of the pop and turns into the header's logo in the browser (`site/src/scripts/home/land.ts`). Render, then pack:
 
 ```sh
 python land.py out=S/land n=20 w=800 h=800 lens=140    # about a minute

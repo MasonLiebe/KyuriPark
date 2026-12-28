@@ -48,8 +48,10 @@ const SPECIAL = {
   // the first time it needs the picture of a film it has sought in (to read its colors, or for the
   // page's transition). In order, the encoder's temporal filter leaves square blocks on whatever
   // moves fast (the magpies' wings), one frame in four: it is off (enable-tf=0), at the same weight.
-  'opening/opening.mp4': { crf: 27, av1: { maxSide: 2880, crf: 43 } }, // metal: looks its source's equal at this, and it is the first thing to load
-  'opening/opening-tall.mp4': { crf: 27, av1: { maxSide: 2250, crf: 41 } },
+  // 60 a second since 2026-12-27: at 24 its quick, close start was seen to stutter. H.264 is what a machine without
+  // an AV1 chip gets (Opening.astro), so it is as sharp as its screen needs too.
+  'opening/opening.mp4': { maxFps: 60, maxSide: 2560, crf: 28, av1: { maxSide: 2880, crf: 43 } }, // metal: looks its source's equal at this, and it is the first thing to load
+  'opening/opening-tall.mp4': { maxFps: 60, crf: 28, av1: { maxSide: 2250, crf: 41 } },
   // About's is only its story (since 2026-12-25): the greeting before it is Home's sentence, and the pop after
   // it the opening's. cut: the source's frames [first, the one after the last], at 24 a second.
   'about/film.mp4': { cut: [33, 311], crf: 27, av1: { maxSide: 2880, crf: 41, inOrder: true } },
@@ -184,7 +186,7 @@ for (const key of keys) {
     const f = Math.min(1, (special.maxSide ?? MAX_SIDE) / Math.max(sw, sh));
     const w = f < 1 ? even(sw * f) : sw, h = f < 1 ? even(sh * f) : sh;
     const needsScale = f < 1 || w % 2 || h % 2;
-    const needsFps = info.fps > MAX_FPS + 0.5;
+    const needsFps = info.fps > (special.maxFps ?? MAX_FPS) + 0.5;
     const keepAudio = !loop && info.hasAudio;
     const lead = LEAD[key] ? Math.round(LEAD[key] * info.fps) : 0; // in frames
     const turned = lead && `split[a][b];[a]trim=start_frame=${lead},setpts=PTS-STARTPTS[c];[b]trim=end_frame=${lead},setpts=PTS-STARTPTS[d];[c][d]concat=n=2:v=1,fps=${info.fps}`;

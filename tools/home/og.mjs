@@ -13,7 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<style>
   @font-face { font-family: Say; src: url(${data('public/fonts/dm-serif-display-400.woff2', 'font/woff2')}); }
   body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #fff; }
-  video { position: absolute; left: 50%; top: 190px; width: 900px; height: 900px; transform: translate(-50%, -50%); }
+  video { position: absolute; left: 50%; top: 190px; width: 782px; height: 782px; transform: translate(-50%, -50%); }
   p { position: absolute; left: 56px; bottom: 48px; margin: 0; font: 400 84px/1.02 Say; letter-spacing: -0.012em; color: #161616; }
 </style><video muted preload="auto" src="${data(`public${large}`, 'video/mp4')}"></video><p>${home.line.replace('\n', '<br>')}</p>`);
 await page.evaluate(async (t) => {

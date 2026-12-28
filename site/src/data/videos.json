@@ -190,23 +190,23 @@
     "av1Tried": true
   },
   "opening/opening-tall.mp4": {
-    "src": "/v/opening/opening-tall.e62a5e1c.mp4",
-    "av1": "/v/opening/opening-tall.acf53029.av1.mp4",
+    "src": "/v/opening/opening-tall.cfa5ba8f.mp4",
+    "av1": "/v/opening/opening-tall.f31808ac.av1.mp4",
     "width": 888,
     "height": 1920,
     "duration": 6.33,
-    "bytes": 1366939,
-    "av1Bytes": 1138846,
+    "bytes": 1734616,
+    "av1Bytes": 2364032,
     "hasAudio": false
   },
   "opening/opening.mp4": {
-    "src": "/v/opening/opening.7be074cd.mp4",
-    "av1": "/v/opening/opening.5ddd9b53.av1.mp4",
-    "width": 1920,
-    "height": 1200,
+    "src": "/v/opening/opening.2213516b.mp4",
+    "av1": "/v/opening/opening.dff886d3.av1.mp4",
+    "width": 2560,
+    "height": 1600,
     "duration": 6.33,
-    "bytes": 1932243,
-    "av1Bytes": 1829325,
+    "bytes": 3509265,
+    "av1Bytes": 3614614,
     "hasAudio": false
   },
   "pieces/editorial-1-still.mp4": {

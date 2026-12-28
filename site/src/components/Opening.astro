@@ -57,6 +57,20 @@ const tall = video('opening/opening-tall.mp4'); // for phones: framed for a tall
     }
     root.classList.add('opening-on');
     document.body.append(cover); // out of main, which moves as the page develops
+    // Its file, asked for at once: AV1 where the machine has a chip for it, else H.264, which every one has.
+    // (60 frames a second of it by the processor alone would stutter.)
+    const film = cover.querySelector('video');
+    const tall = matchMedia('(max-aspect-ratio: 3/4)').matches; // the window its tall cut is for
+    const { src, av1, size } = tall ? { src: film.dataset.tallSrc, av1: film.dataset.tallAv1, size: [1040, 2250] } : { src: film.dataset.src, av1: film.dataset.av1, size: [2880, 1800] };
+    const take = (file) => {
+      film.src = file;
+    };
+    const ask = av1 && navigator.mediaCapabilities?.decodingInfo({
+      type: 'file',
+      video: { contentType: 'video/mp4; codecs="av01.0.13M.10"', width: size[0], height: size[1], bitrate: 3e6, framerate: 60 },
+    });
+    if (ask) ask.then((can) => take(can.supported && can.powerEfficient ? av1 : src), () => take(src));
+    else take(src);
     // If its script never comes, the page still does.
     setTimeout(() => {
       if (!cover.isConnected || cover.dataset.taken) return;
