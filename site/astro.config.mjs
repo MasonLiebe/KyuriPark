@@ -218,6 +218,10 @@ function kyuri() {
     name: 'kyuri',
     hooks: {
       'astro:server:setup': ({ server }) => {
+        // The words editor, at /words/ (words/server.mjs): in dev only, and read when it is first asked for.
+        server.middlewares.use('/words', (req, res, next) => {
+          import('./words/server.mjs').then(({ words }) => words(req, res, next)).catch(next);
+        });
         server.middlewares.use('/media-src', mediaSrc);
         server.middlewares.use('/_image', keepImages);
       },

@@ -11,6 +11,9 @@ npm run check      # types
 npm run build      # dist/
 ```
 
+- **Words**: `npm run dev`, then http://localhost:4322/words/ lists every text on every page beside the page
+  itself, and writes an edit back to the file it came from (`words/`; in dev only, never in a build). What was
+  changed and ticked there is kept in `.words/`, on this computer only.
 - **Content** is `../content/*.json`, checked by `src/content.config.ts`: a key it does not know fails
   the build. Text still marked `[PLACEHOLDER: ...]` shows in dev and is left out of a build.
 - **Pictures** are `../assets/images`, made into AVIF and WebP at build time (`components/Pic.astro`).

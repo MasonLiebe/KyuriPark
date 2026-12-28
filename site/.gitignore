@@ -4,6 +4,8 @@ dist/
 .dev.log
 .scaffold-ready
 .tools/
+# The words editor's own notes: what was changed, what is ticked.
+.words/
 
 # Copied from ../assets by scripts/sync-assets.mjs (npm run sync; also before dev and build).
 # public/v (the re-encoded videos) is committed: Netlify's build has no ffmpeg.
