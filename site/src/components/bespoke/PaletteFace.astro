@@ -1,0 +1,7 @@
+---
+// One of the three interviewees, as drawn in the user's research PDF (data/palette-faces.json).
+import faces from '@/data/palette-faces.json';
+interface Props { of: number }
+---
+
+<svg class="pal-face" viewBox="-1 -3 122 122" aria-hidden="true"><circle cx="59.5" cy="59.5" r="57" fill="#fff" /><Fragment set:html={faces[Astro.props.of]} /></svg>

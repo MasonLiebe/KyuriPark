@@ -1,0 +1,23 @@
+---
+// Palette's page, a draft (2026-12-27). Nothing links to it: the picture in Archive still opens the PDF until the
+// user has chosen. Not in Work, nor for search engines.
+import Palette from '@/components/bespoke/Palette.astro';
+import Dots from '@/components/Dots.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  title="Palette"
+  description="An app that helps artists find each other and a place to exhibit: market research, three interviews, personas, a journey map and an exhibition, 2024."
+  page="archive-piece"
+  mainClass="page-typelab"
+  noindex
+>
+  <Palette />
+  <nav class="project-ways is-one" aria-label="Back">
+    <a class="way is-prev" href="/archive/">
+      <span class="way-arrow"><Dots mark="left" /><span class="visually-hidden">Back to </span></span>
+      <span class="way-title">Archive</span>
+    </a>
+  </nav>
+</Base>

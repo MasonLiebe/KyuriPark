@@ -1,0 +1,232 @@
+---
+// Palette, sixth draft (2026-12-27): the user's research and capstone of 2024 on the self-checkout's system
+// (SelfCheckout.astro): a small name at the left, from the middle one sentence, gray but for what matters; under it the
+// evidence. Research is on paper, the app on black, and lilac only on what led to the answer. The rows' columns change
+// with what they hold, so that no two steps in a row are alike. Earlier drafts, 2 to 5: redesign/palette-page. Faces,
+// portraits and slider values are the research PDF's (interviews.py), the flows the user's own prototype board
+// (flows.py). No usability test is on record: none claimed.
+import Pic from '@/components/Pic.astro';
+import Face from '@/components/bespoke/PaletteFace.astro';
+import faces from '@/data/palette-faces.json';
+import interviews from '@/data/palette-interviews.json';
+import '@/styles/palette.css';
+
+const facts = [
+  ['Project', 'Capstone, Sejong University, 2024'],
+  ['Role', 'Research, UX and UI, on my own'],
+];
+/** The two markets' curves, off the user's own board: each year in billions of US dollars. */
+const markets: [string, string, number[], [number, number]][] = [
+  ['$26B', 'Online tools for working together', [9.31, 11.4, 14.2, 16.7, 18.8, 20.9, 22.9, 25.63], [2024, 2031]],
+  ['$89B', 'Exhibitions, worldwide', [65.2, 68.5, 71.8, 75.7, 79.2, 83.9, 88.6], [2020, 2026]],
+];
+const area = (v: number[]) => `0,100 ${v.map((n, i) => `${(i / (v.length - 1)) * 100},${100 - (n / 88.6) * 100}`).join(' ')} 100,100`;
+/** What companies that collaborate well gain, in percent: customer satisfaction, quality, development, sales. */
+const effects = [41, 34, 30, 27];
+const apps = [
+  ['behance', 'Behance', 'Shows work,', 'but not who to meet.'],
+  ['slack', 'Slack', 'Joins a team,', 'but finds no one new.'],
+  ['bumble', 'Bumble BFF', 'Meets people fast,', 'but without trust for work.'],
+];
+/** The three people, by what they do; no names. In what they said, the middle part is under the marker. */
+const people = [
+  ['Content creator', 'You don’t know ', 'which brands are interested', ' in collaborating.'],
+  ['Graphic designer', 'I have ', 'no point of contact', ' with artists who are actually working abroad.'],
+  ['Dancer and DJ', '', 'Finding a space', ' and someone to exhibit with is work in itself.'],
+];
+const needs = [
+  ['Few chances to work with brands', 'See which brands want to collaborate'],
+  ['Little contact with artists abroad', 'Meet artists by place and field'],
+  ['No mixing of art fields', 'See skills and goals from the start'],
+  ['Hard to put on an exhibition', 'Find a space that fits'],
+];
+const interests = ['Artists abroad', 'Brands abroad', 'Local artists', 'Local brands', 'Shows abroad', 'Local shows'];
+/** The personas: portrait, who, the need the PDF marks, and the sliders read off the PDF (0 to 100). */
+const personas: [string, string, string, string, number[]][] = [
+  ['tom', 'Tom, 25', 'Motion designer', 'Artists interested in his team project', [67, 30, 88, 50, 12, 67]],
+  ['allison', 'Allison, 26', 'Illustrator', 'Connections with Korean entertainment brands', [67, 88, 29, 12, 29, 88]],
+  ['rita', 'Rita, 21', 'Nail artist', 'A space to hold events abroad too', [88, 30, 50, 13, 88, 67]],
+];
+/** The journey map: the stage, the thought at a pain point, how high the mood is (off the board's own line), whose pain point it is. */
+const journey: [string, string, number, number | null][] = [
+  ['Want to collaborate', '', 92, null],
+  ['Look for partners', 'Where can I find the people I need?', 70, 0],
+  ['Network', '', 84, null],
+  ['Start a project', 'It doesn’t turn into a real project.', 50, 1],
+  ['Want to exhibit', '', 50, null],
+  ['Find a space', 'Partners and a space, both at once?', 12, 2],
+];
+const line = journey.map(([, , y], i) => `${i * 100 + 50},${100 - y}`).join(' ');
+/** The prototype's flows, off the user's own board; the words are what its numbers point at. */
+const flows: [string, string, string[], string][] = [
+  ['explore', 'Match', ['Scroll', 'Swipe', 'Filter'], 'Three screens: a list of artists, one artist or project at a time, and the filters'],
+  ['network', 'Connect', ['Network', 'Filter', 'Project', 'Team'], 'Four screens: saved projects, filters for the level of collaboration and the team’s size, a project, and its team'],
+  ['message', 'Plan together', ['Messages', 'Invitation', 'Schedule'], 'Three screens: messages, a project invitation in a chat, and the team’s schedule'],
+  ['exhibit', 'Exhibit', ['Spaces', 'Filter', 'Floor plan', 'Calendar'], 'Four screens: exhibition spaces, filters, one space with its floor plan, and its calendar'],
+  ['profile', 'Show your work', ['Projects', 'Edit', 'Collections', 'Network'], 'Five screens: a profile with projects, its menu, editing it, collections, and the network in numbers'],
+];
+---
+
+<article class="tlab pal">
+  <header class="tlab-cover pal-cover">
+    <Pic src="palette-page/cover.jpg" alt="A phone on a brown leather sofa in the dark, open at Palette’s calendar of an exhibition space" quality={80} widths={[800, 1200, 1600, 2400, 3600]} sizes="max(100vw, 150vh)" loading="eager" fetchpriority="high" />
+    <h1 class="tlab-title">Palette</h1>
+    <p class="tlab-kind"><span>UX research and app</span><span>2024</span></p>
+  </header>
+
+  <section class="tlab-words is-first">
+    <h2 class="visually-hidden">What</h2>
+    <dl class="tlab-facts">
+      {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <div class="tlab-text">
+      <p class="tlab-say">Big projects are hard to do alone. <b>Palette helps artists find each other, and a place to exhibit.</b></p>
+    </div>
+  </section>
+
+  <section class="tlab-words pal-near">
+    <h2>Market</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Working together was growing, <b>on screens and in galleries.</b></p>
+      <ul class="pal-market">
+        {markets.map(([sum, name, years, [from, to]]) => (
+          <li>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={`From $${years[0]} billion in ${from} to a forecast $${years.at(-1)} billion in ${to}`}><polygon points={area(years)} /></svg>
+            <b>{sum}</b>
+            <p>{name}, {to}</p>
+          </li>
+        ))}
+        <li>
+          <div aria-hidden="true">{effects.map((n) => <i style={`--n:${n}`} />)}</div>
+          <b>+41%</b>
+          <p>Customer satisfaction, when companies collaborate well</p>
+        </li>
+      </ul>
+      <p class="pal-source">Verified Market Research. Dollars are forecasts.</p>
+    </div>
+  </section>
+
+  <section class="tlab-words pal-near">
+    <h2>Other apps</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Each app did half the job. <b>None went from meeting to making.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-apps">
+    {apps.map(([file, name, good, bad]) => (
+      <li>
+        <Pic src={`palette-page/${file}.png`} alt={name} widths={[200, 400]} sizes="96px" />
+        <p><b>{good}</b> {bad}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Interviews</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">In three interviews, artists wanted to work together. <b>They didn’t know who with.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-row is-three">
+    {people.map(([who, before, marked, after], i) => (
+      <li class="pal-paper pal-voice">
+        <Face of={i} />
+        <blockquote>“{before}<mark>{marked}</mark>{after}”</blockquote>
+        <p>{who}</p>
+      </li>
+    ))}
+  </ul>
+  <details class="pal-full">
+    <summary>Read the interviews</summary>
+    {interviews.map((answers, i) => (
+      <details name="palette-interview">
+        <summary>{people[i][0]}</summary>
+        <dl>{answers.map(([n, question, parts]) => <div><dt>{String(n).replace('-', '.')}&ensp;{question}</dt><dd>{(parts as [number, string][]).map(([marked, text]) => marked ? <mark>{text}</mark> : text)}</dd></div>)}</dl>
+      </details>
+    ))}
+  </details>
+
+  <section class="tlab-words">
+    <h2>Needs</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">They came to four problems, <b>and an answer to each.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-needs">
+    {needs.map(([problem, answer]) => <li><p>{problem}</p><p>{answer}</p></li>)}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Personas</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Three artists have the skill. <b>They need the people and the place.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-personas">
+    {personas.map(([file, name, who, need, levels]) => (
+      <li>
+        <Pic src={`palette-page/${file}.jpg`} alt="" quality={88} widths={[394, 531]} sizes="(min-width: 640px) 16vw, 40vw" />
+        <div><h3>{name}</h3><p>{who}</p></div>
+        <p class="pal-need"><mark>{need}</mark></p>
+        <dl>{interests.map((what, i) => <div><dt>{what}</dt><dd style={`--n:${levels[i]}`}><span class="visually-hidden">{levels[i]} of 100</span></dd></div>)}</dl>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Journey map</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">The closer they came to an exhibition, <b>the harder it got.</b></p>
+    </div>
+  </section>
+
+  <div class="pal-paper pal-journey">
+    <div>
+      <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={line} /></svg>
+      <ol>
+        {journey.map(([stage, thought, y, whose]) => (
+          <li class:list={{ 'is-pain': whose !== null }} style={`--at:${(100 - y) / 100}`}>
+            {whose !== null && <Face of={whose} />}
+            <h3>{stage}</h3>
+            {thought && <p>“{thought}”</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <section class="tlab-words">
+    <h2>Testing the idea</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">I asked them before I designed anything. <b>All three liked the idea.</b></p>
+      <div class="pal-liked" aria-hidden="true">{faces.map((_, i) => <Face of={i} />)}</div>
+    </div>
+  </section>
+
+  <section class="tlab-words pal-near">
+    <h2>Prototype</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">One asked what comes after a match. <b>So Palette goes on, all the way to an exhibition.</b></p>
+    </div>
+  </section>
+
+  <div class="pal-flows">
+    {flows.map(([file, name, steps, alt]) => (
+      <figure class={`is-${file}`}>
+        <div class="pal-screens" tabindex="0" role="group" aria-label={`${name}: screens`}><Pic src={`palette-page/screens-${file}.png`} alt={alt} quality={88} widths={[600, 900, 1200, 1700]} sizes="(min-width: 1000px) 48vw, (min-width: 640px) 72vw, 800px" /></div>
+        <figcaption><h3>{name}</h3><ol>{steps.map((step) => <li>{step}</li>)}</ol></figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <section class="tlab-words">
+    <h2>Exhibition</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Visitors picked one of five tasks and tried the app. <b>“It’s an idea that resonates with me as an artist.”</b></p>
+    </div>
+  </section>
+</article>

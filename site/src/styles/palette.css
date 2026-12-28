@@ -1,0 +1,598 @@
+/* Palette (components/bespoke/Palette.astro) on TypeLab's sheet (typelab.css), by the self-checkout's
+   system (self-checkout.css): research on paper, the app on black, lilac on what led to the answer. */
+.pal {
+  --ink: #161616;
+  --paper: #f1f0ed;
+  --thin: rgb(22 22 22 / 0.18);
+  --lilac: #c8b2f5; /* the app's own */
+  --read: clamp(1.125rem, 1.4vw, 1.625rem);
+}
+
+.pal-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 45%;
+}
+
+.pal-cover > :is(h1, p) {
+  z-index: 1;
+}
+
+/* The leather is bright in places: the dark of the picture's own edges, a little further up under the words. */
+.pal-cover picture::after {
+  content: "";
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+}
+
+.pal :where(ul, ol, dl, dd, h3, h4, p:not([class*="tlab"])) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pal :is(b, h3, h4) {
+  font-weight: 400;
+}
+
+.pal picture {
+  display: block;
+}
+
+.pal-cover picture {
+  display: contents;
+}
+
+.pal > :not(.pal-cover) img {
+  display: block;
+  max-width: none;
+}
+
+.pal mark {
+  padding: 0.04em 0.18em;
+  background: var(--lilac);
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.pal-face {
+  display: block;
+  flex: none;
+}
+
+/* What matters is in ink, the rest steps back. */
+.pal :is(.tlab-say, .pal-apps p) {
+  color: var(--color-subtle);
+}
+
+.pal :is(.tlab-say, .pal-apps p) b {
+  color: var(--ink);
+}
+
+/* What is under these words is theirs: nearer than a picture would be. */
+.pal-near {
+  padding-top: 0;
+}
+
+.pal-near:has(+ .pal-apps) {
+  padding-bottom: calc(var(--air) * 0.5);
+}
+
+.pal-row {
+  display: grid;
+  gap: var(--gap);
+}
+
+.pal-paper {
+  background: var(--paper);
+}
+
+/* The market: quiet, under its sentence. */
+.pal-market {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(28px, 2.8vw, 52px) !important;
+}
+
+.pal-market :is(svg, div) {
+  display: block;
+  width: 100%;
+  height: clamp(72px, 8vw, 150px);
+}
+
+.pal-market polygon {
+  fill: rgb(22 22 22 / 0.4);
+}
+
+.pal-market div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(3px, 0.37vw, 7px);
+}
+
+.pal-market i {
+  height: calc(var(--n) / 41 * 100%);
+  background: rgb(22 22 22 / 0.13);
+}
+
+.pal-market i:first-child {
+  background: var(--ink);
+}
+
+.pal-market b {
+  display: block;
+  margin-top: 0.4em;
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.pal-market p,
+.pal-source {
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.pal .pal-source {
+  margin-top: 1.4em;
+}
+
+/* The other apps: a rule over each, as the self-checkout's interviews. */
+.pal-apps {
+  display: grid;
+  gap: 0 var(--gap);
+}
+
+.pal-apps li {
+  display: flex;
+  gap: clamp(14px, 1.4vw, 26px);
+  padding-top: clamp(12px, 1.1vw, 20px);
+  padding-bottom: clamp(18px, 1.1vw, 20px);
+  border-top: 1px solid var(--ink);
+}
+
+.pal-apps img {
+  width: clamp(56px, 4.4vw, 84px);
+  height: auto;
+}
+
+.pal-apps p {
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.pal-apps b {
+  display: block;
+}
+
+/* The interviews: a paper to a person. */
+.pal-voice {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 2.2vw, 42px);
+}
+
+.pal-voice .pal-face {
+  width: 46cqw;
+  margin-bottom: 11cqw;
+}
+
+.pal-voice blockquote {
+  margin: 0;
+  color: var(--color-subtle);
+  font-size: clamp(1.25rem, 7.2cqw, 2.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pal .pal-voice p {
+  margin-top: 2em;
+  font-size: var(--label);
+}
+
+/* The interviews whole, closed until asked for; the marked words can be read alone. */
+.pal-full {
+  margin-top: clamp(20px, 2.2vw, 42px);
+  border-bottom: 1px solid var(--thin);
+}
+
+.pal-full .pal-full,
+.pal-full details {
+  margin: 0;
+}
+
+.pal-full summary {
+  display: flex;
+  justify-content: space-between;
+  padding-block: clamp(12px, 1.1vw, 20px);
+  border-top: 1px solid var(--thin);
+  font-size: var(--read);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pal-full > summary {
+  border-top-color: var(--ink);
+}
+
+.pal-full summary::-webkit-details-marker {
+  display: none;
+}
+
+.pal-full summary::after {
+  content: "+";
+}
+
+.pal-full[open] > summary::after,
+.pal-full [open] > summary::after {
+  content: "\2212";
+}
+
+.pal-full dl {
+  padding-bottom: clamp(28px, 2.8vw, 52px);
+}
+
+.pal-full dl > div {
+  display: grid;
+  gap: 0.4em var(--gap);
+  padding-block: 0.8em;
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.pal-full dt {
+  max-width: 28em;
+}
+
+.pal-full dd {
+  max-width: 42em;
+  color: var(--color-subtle);
+}
+
+/* Needs: a line to each, the problem in gray at the left, its answer in ink from the middle. */
+.pal-needs {
+  border-bottom: 1px solid var(--thin);
+}
+
+.pal-needs li {
+  display: grid;
+  gap: 0.1em var(--gap);
+  padding-block: clamp(14px, 1.5vw, 28px);
+  border-top: 1px solid var(--thin);
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.pal-needs li:first-child {
+  border-top-color: var(--ink);
+}
+
+.pal-needs p:first-child {
+  color: var(--color-subtle);
+}
+
+/* Personas: open on the page, the portrait beside the name. */
+.pal-personas {
+  display: grid;
+  gap: 40px var(--gap);
+}
+
+.pal-personas li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(12px, 1.1vw, 20px);
+  align-content: start;
+  padding-top: clamp(12px, 1.1vw, 20px);
+  border-top: 1px solid var(--ink);
+}
+
+.pal-personas img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.pal-personas h3 {
+  font: 400 var(--read) / 1.35 var(--font);
+  letter-spacing: -0.015em;
+}
+
+.pal-personas div > p {
+  color: var(--color-subtle);
+  font-size: var(--label);
+}
+
+.pal-personas :is(.pal-need, dl) {
+  grid-column: 1 / -1;
+}
+
+.pal .pal-need {
+  min-height: 2.64em;
+  margin-top: 0.7em;
+  font-size: clamp(1.25rem, 1.75vw, 2.125rem);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.pal .pal-personas dl {
+  margin-top: 1em;
+  font-size: var(--label);
+}
+
+.pal-personas dl > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  align-items: center;
+  line-height: 1.75;
+}
+
+.pal-personas dt {
+  color: var(--color-subtle);
+}
+
+.pal-personas dd {
+  position: relative;
+  height: 1px;
+  background: rgb(22 22 22 / 0.3);
+}
+
+.pal-personas dd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--n) * 1%);
+  width: clamp(10px, 0.85vw, 16px);
+  aspect-ratio: 1;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+/* The journey: the user's own line over its six stages, a face where it hurts. */
+.pal-journey {
+  padding: 20px;
+}
+
+.pal-journey > div {
+  position: relative;
+}
+
+.pal-journey > div > svg {
+  display: none;
+}
+
+.pal-journey li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding-block: 7px;
+  color: var(--color-subtle);
+}
+
+.pal-journey li > svg {
+  grid-row: span 2;
+  width: 72px;
+}
+
+.pal-journey li > :is(h3, p) {
+  grid-column: 2;
+}
+
+.pal-journey h3 {
+  font: 400 var(--label) / 1.35 var(--font);
+}
+
+.pal-journey .is-pain h3 {
+  align-self: end;
+}
+
+.pal-journey .is-pain p {
+  align-self: start;
+  color: var(--ink);
+  font-size: var(--read);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.pal-liked {
+  display: flex;
+  gap: var(--gap);
+  margin-top: clamp(28px, 2.8vw, 52px);
+}
+
+.pal-liked .pal-face {
+  width: clamp(84px, 9vw, 170px);
+}
+
+/* The prototype: on black, a flow to a cell, every phone at one size (--phone; in the pictures it is 376 wide). */
+.pal-flows {
+  --phone: 180px;
+  display: grid;
+  gap: clamp(28px, 2.8vw, 52px) var(--gap);
+}
+
+.pal-flows figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.pal-screens {
+  display: flex;
+  align-items: center;
+  padding: 28px 20px;
+  overflow-x: auto;
+  background: #000;
+  scrollbar-width: none;
+}
+
+.pal-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.pal-screens:focus-visible {
+  outline: 2px solid var(--lilac);
+}
+
+.pal-screens img {
+  width: calc(var(--w) / 376 * var(--phone));
+  height: auto;
+}
+
+.is-explore { --w: 1244; }
+.is-network { --w: 1648; }
+.is-message { --w: 1192; }
+.is-exhibit { --w: 1670; }
+.is-profile { --w: 2082; }
+
+.pal-flows figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 1.6em;
+  margin-top: 0.7em;
+}
+
+.pal-flows h3 {
+  font: 400 var(--read) / 1.35 var(--font);
+  letter-spacing: -0.015em;
+}
+
+.pal-flows ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.5;
+  counter-reset: step;
+}
+
+.pal-flows li {
+  counter-increment: step;
+}
+
+.pal-flows li::before {
+  margin-right: 0.45em;
+  color: var(--ink);
+  content: counter(step);
+}
+
+@media (max-width: 639px) {
+  .pal-market {
+    column-gap: 14px;
+  }
+
+  .pal .pal-need {
+    min-height: 0;
+  }
+
+  .pal-personas li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .is-three,
+  .pal-apps,
+  .pal-personas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pal-full dl > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pal-needs li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pal-journey {
+    --high: min(25vw, calc(var(--room) - 17rem));
+    padding: 5.6vw var(--gap) clamp(24px, 2.4vw, 46px);
+  }
+
+  .pal-journey > div > svg {
+    position: absolute;
+    left: calc(var(--gap) / -2);
+    display: block;
+    width: calc(100% + var(--gap));
+    max-width: none;
+    height: var(--high);
+    overflow: visible;
+  }
+
+  .pal-journey polyline {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pal-journey ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 var(--gap);
+  }
+
+  .pal-journey li {
+    position: relative;
+    display: block;
+    padding: calc(var(--high) + 5.4vw) 0 0;
+    text-align: center;
+  }
+
+  .pal-journey li > svg {
+    position: absolute;
+    top: calc(var(--high) * var(--at));
+    left: 50%;
+    width: min(9.4vw, 180px);
+    transform: translate(-50%, -50%);
+  }
+
+  .pal .pal-journey .is-pain p {
+    margin-top: 0.3em;
+    text-wrap: balance;
+  }
+
+  .pal-flows {
+    --phone: 13vw;
+  }
+
+  .pal-screens {
+    justify-content: center;
+    padding: clamp(32px, 4vw, 76px) var(--gap);
+    overflow: visible;
+  }
+}
+
+/* Two flows share a row by their widths; the last has it to itself. */
+@media (min-width: 1000px) {
+  .pal-flows {
+    --phone: min(8.6vw, 170px);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  }
+
+  .is-profile {
+    grid-column: 1 / -1;
+  }
+}
