@@ -16,22 +16,22 @@
  ],
  "lines": [
   {
-   "text": "I grew up in a village full of magpies.",
+   "text": "My hometown is known for its Magpies.",
    "at": 0,
    "to": 2.34
   },
   {
-   "text": "Back home, they bring good luck.",
+   "text": "They are said to bring good luck.",
    "at": 2.57,
    "to": 4.24
   },
   {
-   "text": "Every fall, we left the last persimmons on the tree for them.",
+   "text": "We pick persimmons fresh from the tree, but we save the best for the Magpies.",
    "at": 4.47,
    "to": 7.38
   },
   {
-   "text": "Something sweet, saved for someone else.",
+   "text": "Make the world delightful, and they'll keep coming back.",
    "at": 7.52,
    "to": 9.34
   },
@@ -42,5 +42,5 @@
   }
  ],
  "place": null,
- "story": "I grew up in a village full of magpies. / Back home, they bring good luck. / Every fall, we left the last persimmons on the tree for them. / Something sweet, saved for someone else. That’s how I design."
+ "story": "My hometown is known for its Magpies. / They are said to bring good luck. / We pick persimmons from the trees that line the streets, but we save the best for the Magpies. / Making the world more delightful for others. That’s how I design."
 }

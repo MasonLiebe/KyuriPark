@@ -246,8 +246,8 @@ const site = defineCollection({
     }),
     work: z.strictObject({ statement: text, pop: text, positioning: text }),
     about: z.strictObject({
-      /** Read on as one text (components/about/Me.astro). */
-      words: z.array(text).min(1),
+      /** Each text under its own heading (components/about/Me.astro). */
+      words: z.array(z.object({ title: text, text })).min(1),
       headline: z.array(text).min(1),
       portrait: text,
       portraitAlt: text,

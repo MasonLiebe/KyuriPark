@@ -222,6 +222,18 @@
   background: #161616;
 }
 
+.rs-tasks.is-people div {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.rs-tasks blockquote {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.625rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
 @media (min-width: 640px) {
   .rs-line {
     --size: 15.5vw;

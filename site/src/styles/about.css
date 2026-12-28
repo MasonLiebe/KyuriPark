@@ -1,4 +1,4 @@
-/* About, after its film: Kyuri in one text. Their sentence is on Home (hero.css). */
+/* About, after its film: Kyuri in a few short texts. Their sentence is on Home (hero.css). */
 
 .page-about {
   padding-top: 0;
@@ -31,19 +31,48 @@
   margin-top: 0;
 }
 
-/* One text in the serif, as Home's sentence is, from margin to margin (the user's choice, 2026-12-25:
-   redesign/about-answers, E; four named blocks looked like a table under the film). */
-.me-words {
+/* Each text has its heading in the serif, beside it or over it, and is itself in the sans at a reading
+   size (the user's ask, 2026-12-28; one large text in the serif from margin to margin before). */
+.me-part {
+  display: grid;
+  gap: 16px var(--gap);
+}
+
+.me-part + .me-part {
+  margin-top: clamp(3.5rem, 7vw, 7rem);
+}
+
+.me-title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 3.35vw, 4.25rem);
+  font-size: clamp(1.75rem, 3.35vw, 4.25rem);
   font-weight: var(--weight-display);
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.008em;
+}
+
+.me-text {
+  max-width: 36em;
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.0625rem, 1.4vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
-.me-words a {
+@media (min-width: 768px) {
+  .me-part {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .me-text {
+    margin-top: 0.35em; /* its first line with the heading's */
+  }
+}
+
+.me-text a {
   text-decoration-line: underline; /* in parts: the build would join them, and Safari not read them */
-  text-decoration-thickness: 0.035em;
-  text-underline-offset: 0.13em;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
 }

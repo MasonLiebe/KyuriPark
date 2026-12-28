@@ -1,10 +1,14 @@
 ---
-// Under Clack's Why: a hundred interrupted tasks, and the 27 that took more than two hours to resume (Iqbal and
-// Horvitz, Disruption and Recovery of Computing Tasks, CHI 2007).
+// Under Clack's Why: eleven professional developers at work with AI agents, a square each, and the nine whose
+// typical (median) stretch on one task was under two minutes: 0.21 to 1.82; the other two stayed 40 and 90.
+// Chou et al., Developers as Managers of AI Agents: A Workplace Shadowing Study, 2026 (arXiv 2610.33588), table 3.
+// The switches are between tasks of their work, for several reasons, waiting for the agent among them.
+// The quote is its P8 (findings 5 and 6), on what they do while the agent works, from the middle of a sentence.
 import '@/styles/research.css';
 ---
 
-<section class="rs-find rs-tasks" aria-label="Research">
-  <div role="img" aria-label="27 of 100 squares are filled">{Array.from({ length: 100 }, (_, i) => <i class:list={{ 'is-lit': i < 27 }} />)}</div>
-  <p>27% of interrupted tasks waited over two hours<small>Iqbal and Horvitz, CHI 2007</small></p>
+<section class="rs-find rs-tasks is-people" aria-label="Research">
+  <div role="img" aria-label="9 of 11 squares are filled">{Array.from({ length: 11 }, (_, i) => <i class:list={{ 'is-lit': i < 9 }} />)}</div>
+  <p>9 of 11 developers working with AI typically switched tasks in under two minutes</p>
+  <blockquote>“I end up doing a lot of things more shallowly.”<small>A developer in the study, on the time while the agent works. Chou et al., Developers as Managers of AI Agents, 2026</small></blockquote>
 </section>

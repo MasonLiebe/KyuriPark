@@ -6,9 +6,9 @@
     "grade": "clean",
     "slug": "typelab",
     "title": "TypeLab",
-    "oneLiner": "Font design tool",
-    "type": "Font design tool",
-    "kind": "Font design tool",
+    "oneLiner": "Font Prototyping Tool",
+    "type": "Font Prototyping Tool",
+    "kind": "Font Prototyping Tool",
     "roles": [
       "Personal project: concept and design by me, web build with Claude Code"
     ],
@@ -45,7 +45,7 @@
         "url": "https://typelab.ink"
       }
     },
-    "intro": "A font design tool in the browser. Start from a typeface, reshape its letters, and export a real font.",
+    "intro": "The simplest way to get started from a blank slate.  TypeLab takes care of the hardest part of font design, which is taking the first step.",
     "hero": {
       "type": "stage",
       "scale": 0.95,
@@ -68,7 +68,7 @@
         "items": [
           {
             "label": "Why",
-            "body": "While rebranding Clayco, I realized how inefficient it is to design a font when you can’t see the one in your head."
+            "body": "I ran into the problem during a rebrand at Clayco, when tasked with building the new typography system.   I knew there was a better way to test early font options than building from scratch."
           },
           {
             "label": "How",
@@ -76,7 +76,7 @@
           },
           {
             "label": "Testing",
-            "body": ["I interviewed two people and ran usability tests as I built it."]
+            "body": ["I interviewed other designers throughout the process,  and ran usability tests as I built new features."]
           },
           {
             "label": "Result",
@@ -94,8 +94,8 @@
     "slug": "clack",
     "title": "Clack",
     "oneLiner": "While AI works",
-    "type": "Browser extension",
-    "kind": "Browser extension",
+    "type": "Conceptual Productivity Companion",
+    "kind": "Conceptual Productivity Companion",
     "roles": [
       "Concept",
       "Interaction design",
@@ -245,9 +245,9 @@
     "slug": "nbcuniversal",
     "title": "NBCUniversal",
     "oneLiner": "IP product concepts",
-    "type": "Product concepts",
+    "type": "IP-based Physical Product Collection",
     "statement": "Turning trend research into product concepts for Universal’s characters.",
-    "kind": "Product concepts",
+    "kind": "IP-based Physical Product Collection",
     "roles": [
       "Trend research",
       "IP product concepts",
@@ -294,7 +294,7 @@
     "slug": "light-life",
     "title": "Light Life",
     "oneLiner": "Sleep-rhythm lighting",
-    "type": "Lamp and app",
+    "type": "Adaptive Smart Lamp and Companion App",
     "roles": [
       "Product design",
       "Art direction",
@@ -448,9 +448,9 @@
     "category": ["brand"],
     "grade": "grain",
     "title": "Editorial Collection",
-    "type": "Graphic design",
-    "statement": "I start with a feeling, then find the type, pattern or mark that shows it.",
-    "kind": "Graphic design",
+    "type": "Curated Graphic Design Collection",
+    "statement": "An anthology of editorial work spanning my entire design career.",
+    "kind": "Curated Graphic Design Collection",
     "year": "2020–2025",
     "page": "editorial",
     "ground": "dark",

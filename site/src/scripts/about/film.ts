@@ -8,6 +8,7 @@ const SEEN = 0.5; // it plays while this much of it is in the window
 const TALL = '(max-aspect-ratio: 3/4)'; // the window its tall cut is for
 const FADE = 40; // px under the header over which its words and marks fade out
 const LIFT = 0.15; // of the window: scrolled further than this, it does not lift
+const PACE = 1.1; // times as long as it was made: time to read its words, which go by its clock
 const WAIT = 4000; // ms at most for it to start once seen
 const STALL = 6000; // ms at most for it to load more while playing
 
@@ -199,6 +200,7 @@ onPage(() => {
           else delete video.dataset.av1;
         }
         attach(video);
+        video.defaultPlaybackRate = video.playbackRate = 1 / PACE; // the default too: loading sets the rate back to it
         video.lastElementChild?.addEventListener('error', off, { signal });
         later(WAIT, off);
         play();

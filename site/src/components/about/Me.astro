@@ -1,5 +1,5 @@
 ---
-// Kyuri, in one text that reads on from the film: before, now, with AI, and what's next in italics.
+// Kyuri, after the film: a few short texts, each under its own heading.
 import { getSite } from '@/lib/content';
 import { rich } from '@/lib/rich';
 
@@ -8,6 +8,13 @@ const { about } = await getSite();
 
 <section id="me" class="about-me" aria-labelledby="me-heading">
   <h2 id="me-heading" class="visually-hidden">About me</h2>
-  {/* the last two words stay on one line: Safari has no text-wrap: pretty */}
-  <p class="me-words" set:html={rich(about.words.join(' ').replace(/ (\S+)$/, '\u00a0$1'))} />
+  {
+    about.words.map(({ title, text }) => (
+      <div class="me-part">
+        <h3 class="me-title">{title}</h3>
+        {/* the last two words stay on one line: Safari has no text-wrap: pretty */}
+        <p class="me-text" set:html={rich(text.replace(/ (\S+)$/, '\u00a0$1'))} />
+      </div>
+    ))
+  }
 </section>
