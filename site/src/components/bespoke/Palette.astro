@@ -3,10 +3,11 @@
 // (SelfCheckout.astro): a small name at the left, from the middle one sentence, gray but for what matters; under it the
 // evidence. Research is on paper, the app on black, and lilac only on what led to the answer. The rows' columns change
 // with what they hold, so that no two steps in a row are alike. Earlier drafts, 2 to 5: redesign/palette-page. Faces,
-// portraits and slider values are the research PDF's (interviews.py), the flows the user's own prototype board
+// and slider values are the research PDF's (interviews.py), the flows the user's own prototype board
 // (flows.py). No usability test is on record: none claimed.
 import Pic from '@/components/Pic.astro';
 import Face from '@/components/bespoke/PaletteFace.astro';
+import Persona from '@/components/bespoke/PalettePersona.astro';
 import faces from '@/data/palette-faces.json';
 import interviews from '@/data/palette-interviews.json';
 import '@/styles/palette.css';
@@ -41,11 +42,11 @@ const needs = [
   ['Hard to put on an exhibition', 'Find a space that fits'],
 ];
 const interests = ['Artists abroad', 'Brands abroad', 'Local artists', 'Local brands', 'Shows abroad', 'Local shows'];
-/** The personas: portrait, who, the need the PDF marks, and the sliders read off the PDF (0 to 100). */
-const personas: [string, string, string, string, number[]][] = [
-  ['tom', 'Tom, 25', 'Motion designer', 'Artists interested in his team project', [67, 30, 88, 50, 12, 67]],
-  ['allison', 'Allison, 26', 'Illustrator', 'Connections with Korean entertainment brands', [67, 88, 29, 12, 29, 88]],
-  ['rita', 'Rita, 21', 'Nail artist', 'A space to hold events abroad too', [88, 30, 50, 13, 88, 67]],
+/** The personas: who, the need the PDF marks, and the sliders read off the PDF (0 to 100). */
+const personas: [string, string, string, number[]][] = [
+  ['Tom, 25', 'Motion designer', 'Artists interested in his team project', [67, 30, 88, 50, 12, 67]],
+  ['Allison, 26', 'Illustrator', 'Connections with Korean entertainment brands', [67, 88, 29, 12, 29, 88]],
+  ['Rita, 21', 'Nail artist', 'A space to hold events abroad too', [88, 30, 50, 13, 88, 67]],
 ];
 /** The journey map: the stage, the thought at a pain point, how high the mood is (off the board's own line), whose pain point it is. */
 const journey: [string, string, number, number | null][] = [
@@ -167,12 +168,12 @@ const flows: [string, string, string[], string][] = [
   </section>
 
   <ul class="pal-personas">
-    {personas.map(([file, name, who, need, levels]) => (
+    {personas.map(([name, who, need, levels], i) => (
       <li>
-        <Pic src={`palette-page/${file}.jpg`} alt="" quality={88} widths={[394, 531]} sizes="(min-width: 640px) 16vw, 40vw" />
+        <Persona of={i} />
         <div><h3>{name}</h3><p>{who}</p></div>
         <p class="pal-need"><mark>{need}</mark></p>
-        <dl>{interests.map((what, i) => <div><dt>{what}</dt><dd style={`--n:${levels[i]}`}><span class="visually-hidden">{levels[i]} of 100</span></dd></div>)}</dl>
+        <dl>{interests.map((what, j) => <div><dt>{what}</dt><dd style={`--n:${levels[j]}`}><span class="visually-hidden">{levels[j]} of 100</span></dd></div>)}</dl>
       </li>
     ))}
   </ul>

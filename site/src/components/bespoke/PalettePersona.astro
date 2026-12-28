@@ -1,0 +1,28 @@
+---
+// A persona, drawn in the line of the interviewees' faces (PaletteFace.astro) in place of a stock photo: a square and
+// shoulders where theirs is a circle, as the personas are not those people. Told apart by outline first: a beanie,
+// curls, a bob.
+interface Props { of: number }
+const { of } = Astro.props;
+---
+
+<svg class="pal-persona" viewBox="0 0 120 120" aria-hidden="true" fill="#fff" stroke="#161616" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="120" height="120" fill="#f1f0ed" stroke="none" />
+  {of === 1 && <path fill="#a5623c" d="M60 9C68 5 78 8 81 15C90 14 98 21 97 30C104 35 106 45 101 52C107 59 106 70 99 75C99 84 91 91 82 89H38C29 91 21 84 21 75C14 70 13 59 19 52C14 45 16 35 23 30C22 21 30 14 39 15C42 8 52 5 60 9Z" />}
+  {of === 2 && <path fill="#ff7a4d" d="M60 13C82 13 95 28 95 48V70C95 75 92 78 87 78H33C28 78 25 75 25 70V48C25 28 38 13 60 13Z" />}
+  <path d="M14 124C14 106 25 98 42 97H78C95 98 106 106 106 124Z" fill={['#161616', '#fff', '#fff'][of]} />
+  <path d="M50 80V97C50 103 54 107 60 107S70 103 70 97V80Z" />
+  {of !== 2 && <><path d="M36 54C30 52 28 56 28 60S31 68 37 67" /><path d="M84 54C90 52 92 56 92 60S89 68 83 67" /></>}
+  <path d="M36 44V62C36 77 46 87 60 87S84 77 84 62V44C84 34 74 28 60 28S36 34 36 44Z" />
+  {of === 0 && <>
+    <path fill="#8cc4ff" d="M33 40C33 23 44 12 60 12S87 23 87 40Z" />
+    <rect x="29" y="35" width="62" height="13" rx="4" fill="#8cc4ff" />
+  </>}
+  {of === 1 && <path fill="#a5623c" d="M34 50C32 40 38 29 47 28C52 23 68 23 73 28C82 29 88 40 86 50C81 50 78 46 77 42C72 45 66 43 63 39C59 44 51 45 46 41C44 46 40 50 34 50Z" />}
+  {of === 2 && <>
+    <path fill="#ff7a4d" stroke="none" d="M33 50V36L42 24H78L87 36V50Z" />
+    <path d="M36 50H84" />
+    <circle cx="33" cy="85" r="5" fill="#ffd95e" /><circle cx="87" cy="85" r="5" fill="#ffd95e" />
+  </>}
+  <g fill="#161616" stroke="none"><ellipse cx="49" cy="61" rx="4.6" ry="5.4" /><ellipse cx="71" cy="61" rx="4.6" ry="5.4" /></g>
+</svg>
