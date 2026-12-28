@@ -227,14 +227,6 @@
 }
 
 /* Where the Why's facts are from. */
-.ll-sources {
-  margin: 1.25em 0 0;
-  color: var(--color-subtle);
-  font-size: var(--label);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
 /* The pictures. */
 .lightlife .tlab-cell picture {
   display: contents;

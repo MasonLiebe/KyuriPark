@@ -175,36 +175,80 @@
   letter-spacing: 0;
 }
 
-.rs-days svg {
+/* Light Life: a year of days, drawn as light on the paper, the full width: the shape narrows as winter comes. */
+.rs-sun {
+  display: grid;
+  gap: clamp(40px, 4vw, 72px) var(--gap);
+  margin-top: calc(var(--air) * -0.45);
+  padding-bottom: var(--air);
+}
+
+.rs-sun-say {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.625rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.rs-sun figure {
+  margin: 0;
+}
+
+.rs-year {
+  position: relative;
+  height: clamp(170px, 19vw, 360px);
+}
+
+.rs-year svg {
   display: block;
   width: 100%;
-  height: clamp(80px, 8vw, 150px);
-  overflow: visible;
-  fill: none;
-  stroke: #161616;
-  stroke-width: 2;
+  height: 100%;
+  fill: var(--sun);
 }
 
-.rs-days path {
-  vector-effect: non-scaling-stroke;
+/* The shortest day, sunrise to sunset. */
+.rs-year span {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  padding-left: 0.6em;
+  border-left: 1px solid #161616;
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  translate: 0 -50%;
 }
 
-.rs-days path:first-child {
-  stroke: #a3a3a3;
-  stroke-width: 1.5;
-}
-
-.rs-days ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rs-days li:first-child {
+.rs-months {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
   color: var(--color-subtle);
+  font-size: var(--label);
+}
+
+.rs-sun figcaption {
+  margin-top: clamp(20px, 2vw, 36px);
+  font-size: clamp(1.0625rem, 1.4vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.rs-sun b {
+  display: block;
+  font-size: clamp(3rem, 6vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.rs-sun small {
+  max-width: 46em;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.4;
 }
 
 .rs-tasks div {
@@ -243,6 +287,14 @@
   /* One line through the gaps as well. */
   .rs-line figure:not(:last-child) .rs-sample {
     margin-right: calc(-1 * var(--gap));
+  }
+
+  .rs-sun {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rs-sun > :is(p, small) {
+    grid-column: 2;
   }
 
   .rs-find {

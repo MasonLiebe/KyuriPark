@@ -1,17 +1,24 @@
 ---
-// Under Light Life's Why: a year of daylight in two states, and how many had seasonal affective disorder in each
-// (U.S. community surveys, in Psychiatry, 2005; the latitudes are Sarasota's and Nashua's, Rosen et al., 1990).
+// Under Light Life's Why: a year of daylight in two states, each day as tall as it is long, and how many had
+// seasonal affective disorder in each (U.S. community surveys, in Psychiatry, 2005; the latitudes are Sarasota's and
+// Nashua's, Rosen et al., 1990). That it goes with latitude: Kim et al., J. Affect. Disord., 2025, 24 studies.
+// An older review (Mersch et al., 1999) found the link in North America, and not over all studies.
 import '@/styles/research.css';
 /** Hours from sunrise to sunset, the sun's upper edge at the horizon. */
 const day = (lat: number, n: number) => {
   const r = Math.PI / 180, d = 0.4093 * Math.sin((2 * Math.PI * (n - 80.5)) / 365);
   return (2 / 15 / r) * Math.acos((Math.sin(-0.833 * r) - Math.sin(lat * r) * Math.sin(d)) / (Math.cos(lat * r) * Math.cos(d)));
 };
-/** July to June, so that winter is in the middle. */
-const curve = (lat: number) =>
-  Array.from({ length: 74 }, (_, i) => i * 5).map((n, i) => `${i ? 'L' : 'M'}${((n / 365) * 1000).toFixed(1)} ${(15.4 - day(lat, n + 182)).toFixed(3)}`).join('');
-const least = (lat: number) => {
-  const m = Math.round(day(lat, 355) * 60);
+/** The year from one longest day to the next, June to June, so that winter is in the middle. */
+const FIRST = 172, SHORTEST = 355, TALL = 16;
+/** Sunrise along the top and sunset back along the foot, about noon. */
+const band = (lat: number) => {
+  const days = Array.from({ length: 74 }, (_, i) => i * 5);
+  const edge = (n: number, side: number) => `${((n / 365) * 1000).toFixed(1)} ${(TALL / 2 + (side * day(lat, n + FIRST)) / 2).toFixed(3)}`;
+  return `M${days.map((n) => edge(n, -1)).join('L')}L${days.reverse().map((n) => edge(n, 1)).join('L')}Z`;
+};
+const time = (lat: number, n: number) => {
+  const m = Math.round(day(lat, n) * 60);
   return `${Math.floor(m / 60)} h ${m % 60} min`;
 };
 const places = [
@@ -20,11 +27,19 @@ const places = [
 ];
 ---
 
-<section class="rs-find rs-days" aria-label="Research">
-  <svg viewBox="0 0 1000 6.5" preserveAspectRatio="none" role="img" aria-label="Hours of daylight from July to June: in winter New Hampshire's fall well below Florida's">
-    {places.map(({ lat }) => <path d={curve(lat)} />)}
-  </svg>
-  <ul>
-    {places.map(({ name, lat, sad }) => <li>{sad} had SAD<small>{name}, shortest day {least(lat)}</small></li>)}
-  </ul>
+<section class="rs-sun" aria-label="Research">
+  <p class="rs-sun-say">Where you live decides how much light winter takes. From June to December, New Hampshire’s days shrink by over six hours, and Florida’s by about three and a half. Seasonal affective disorder (SAD) is about seven times as common in New Hampshire.</p>
+  {places.map(({ name, lat, sad }) => (
+    <figure>
+      <div class="rs-year">
+        <svg viewBox={`0 0 1000 ${TALL}`} preserveAspectRatio="none" role="img" aria-label={`Hours of daylight in ${name} over a year: ${time(lat, FIRST)} in June, ${time(lat, SHORTEST)} in December`}>
+          <path d={band(lat)} />
+        </svg>
+        <span aria-hidden="true" style={`left:${(((SHORTEST - FIRST) / 365) * 100).toFixed(1)}%;height:${((day(lat, SHORTEST) / TALL) * 100).toFixed(1)}%`}>{time(lat, SHORTEST)} of daylight</span>
+      </div>
+      <div class="rs-months" aria-hidden="true"><span>June</span><span>December</span><span>June</span></div>
+      <figcaption><b>{sad}</b> had SAD in {name}</figcaption>
+    </figure>
+  ))}
+  <small>Daylight from sunrise to sunset. SAD rates: U.S. community surveys, in Psychiatry, 2005. A review of 24 studies also found SAD more common farther from the equator: Kim et al., Journal of Affective Disorders, 2025.</small>
 </section>
