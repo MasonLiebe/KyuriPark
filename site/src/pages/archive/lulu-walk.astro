@@ -1,0 +1,23 @@
+---
+// Lulu Walk's research, opened from its picture in Archive ("See the research") and from nowhere else: not in Work,
+// and search engines are asked to leave it out, as for the self-checkout and Palette.
+import LuluWalk from '@/components/bespoke/LuluWalk.astro';
+import Dots from '@/components/Dots.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  title="Lulu Walk"
+  description="An app for dogs and the people who walk them: market and app research, four interviews, personas, wireframes, design and a usability test, 2022."
+  page="archive-piece"
+  mainClass="page-typelab"
+  noindex
+>
+  <LuluWalk />
+  <nav class="project-ways is-one" aria-label="Back">
+    <a class="way is-prev" href="/archive/">
+      <span class="way-arrow"><Dots mark="left" /><span class="visually-hidden">Back to </span></span>
+      <span class="way-title">Archive</span>
+    </a>
+  </nav>
+</Base>

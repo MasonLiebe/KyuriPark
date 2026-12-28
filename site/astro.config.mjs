@@ -244,7 +244,7 @@ export default defineConfig({
   integrations: [
     kyuri(),
     ...(SITE_URL
-      ? [sitemap({ filter: (page) => !/^\/(contact|404|archive\/self-checkout|archive\/palette)\//.test(new URL(page).pathname) })]
+      ? [sitemap({ filter: (page) => !/^\/(contact|404|archive\/self-checkout|archive\/palette|archive\/lulu-walk)\//.test(new URL(page).pathname) })]
       : []),
   ],
   vite: {

@@ -1,0 +1,711 @@
+/* Lulu Walk (components/bespoke/LuluWalk.astro) on Palette's sheet (palette.css); here is only what differs. Orange is
+   the app's own: a tint of it under what led to the answer, whole under the answer. */
+.lulu {
+  --lilac: #ffb27f;
+  --orange: #ff5f00;
+  --big: clamp(1.25rem, 1.75vw, 2.125rem);
+  --rule: clamp(12px, 1.1vw, 20px);
+}
+
+.lulu.pal .pal-cover img {
+  object-position: 50% 45%;
+}
+
+/* The ground is bright: darker under the words, and under the header. */
+.lulu .pal-cover picture::after {
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.5), transparent 22%, transparent 52%, rgb(0 0 0 / 0.68));
+}
+
+.lulu.pal .pal-cover::after {
+  content: none;
+}
+
+.lulu .tlab-say i {
+  font-style: italic;
+}
+
+.lulu blockquote {
+  margin: 0;
+}
+
+/* The three problems, each on the same streets. */
+.lulu-maps svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+}
+
+.lulu-maps path {
+  fill: none;
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.lulu-maps .is-street {
+  stroke: #fff;
+  stroke-width: 15;
+}
+
+.lulu-maps .is-old {
+  stroke: #bdb9b2;
+}
+
+.lulu-maps .is-new {
+  stroke: var(--orange);
+}
+
+.lulu-maps .is-crowd {
+  fill: #bdb9b2;
+}
+
+.lulu-maps :is(.is-dog, .is-home) {
+  fill: var(--ink);
+}
+
+.lulu-maps .is-us {
+  fill: var(--orange);
+}
+
+.lulu.pal :is(.lulu-lists, .lulu-wires, .lulu-flows, .lulu-menu) h3 {
+  font: 400 var(--label) / 1.35 var(--font);
+}
+
+.lulu.pal :is(.lulu-maps, .lulu-personas) h3 {
+  font: 400 var(--big) / 1.22 var(--font);
+  letter-spacing: -0.025em;
+}
+
+.lulu.pal .lulu-maps h3 {
+  margin-top: 0.6em;
+}
+
+.lulu.pal .lulu-maps p {
+  max-width: 24em;
+  margin-top: 0.35em;
+  color: var(--color-subtle);
+  font-size: var(--read);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* Tables: a line to a row, the problem in gray, its answer in ink. */
+.lulu-table > div {
+  display: grid;
+  gap: 0.15em var(--gap);
+  padding-block: clamp(14px, 1.5vw, 28px);
+  border-top: 1px solid var(--thin);
+  font-size: var(--big);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.lulu-table > div:first-child {
+  display: none;
+}
+
+.lulu-table > div:last-child {
+  border-bottom: 1px solid var(--thin);
+}
+
+.lulu-table span {
+  color: var(--color-subtle);
+  font-size: var(--label);
+  letter-spacing: 0;
+}
+
+.lulu-table p {
+  text-wrap: balance;
+}
+
+.lulu-table p:not(:last-child) {
+  color: var(--color-subtle);
+}
+
+/* The other apps: small, under their sentence. */
+.lulu.pal .lulu-apps {
+  margin-top: clamp(28px, 2.8vw, 52px);
+}
+
+.lulu-apps > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--gap);
+  padding-block: 0.6em;
+  border-top: 1px solid var(--thin);
+  font-size: var(--read);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.lulu-apps dd {
+  color: var(--color-subtle);
+}
+
+/* The four owners: one thing each said, large. */
+.lulu.pal .lulu-voices li {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(18px, 1.7vw, 32px);
+}
+
+.lulu.pal .lulu-voices img {
+  width: clamp(72px, 34cqw, 150px);
+  height: auto;
+}
+
+.lulu-voices blockquote {
+  margin-block: 1.1em 2em;
+  font-size: clamp(1.375rem, 9.6cqw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.lulu :is(.lulu-voices, .lulu-personas) p {
+  font-size: var(--label);
+  line-height: 1.35;
+}
+
+.lulu :is(.lulu-voices, .lulu-personas) p span {
+  display: block;
+  color: var(--color-subtle);
+}
+
+.lulu .pal-full dd p + p {
+  margin-top: 0.6em;
+}
+
+/* What they shared: who of the four, what was wrong, and in orange what the app does. */
+.lulu-needs li {
+  display: grid;
+  gap: 12px var(--gap);
+  align-items: center;
+  padding-block: clamp(14px, 1.25vw, 24px);
+  border-top: 1px solid var(--thin);
+}
+
+.lulu-needs li:first-child {
+  border-top-color: var(--ink);
+}
+
+.lulu-needs li:last-child {
+  border-bottom: 1px solid var(--thin);
+}
+
+.lulu-needs li > div {
+  display: flex;
+  gap: 6px;
+}
+
+.lulu.pal .lulu-needs img {
+  width: clamp(40px, 3.9vw, 74px);
+  height: auto;
+  opacity: 0.13;
+}
+
+.lulu.pal .lulu-needs img.is-in {
+  opacity: 1;
+}
+
+.lulu-needs p {
+  font-size: var(--big);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.lulu-needs p:has(b) {
+  display: grid;
+  grid-template-columns: 1.1em minmax(0, 1fr);
+  color: var(--color-subtle);
+}
+
+.lulu-needs b {
+  color: var(--ink);
+}
+
+/* Personas: a word and the dog's drawing, not a portrait. */
+.lulu-personas li {
+  display: grid;
+  align-content: start;
+}
+
+.lulu-personas .pal-paper {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(20px, 2.2vw, 42px);
+  aspect-ratio: 1;
+  padding: clamp(14px, 1.25vw, 24px);
+}
+
+.lulu-personas .pal-paper picture {
+  min-height: 0;
+}
+
+.lulu.pal .lulu-personas img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 0 100%;
+}
+
+.lulu.pal .lulu-personas p {
+  margin-top: 0.8em;
+}
+
+.lulu.pal .lulu-personas .lulu-need {
+  min-height: 2.7em;
+  font-size: var(--read);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lulu.pal .lulu-personas dl {
+  margin-top: 0.9em;
+  font-size: var(--label);
+}
+
+.lulu-personas dl > div {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6em;
+  line-height: 1.75;
+}
+
+.lulu-personas dt {
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+.lulu-personas dd {
+  position: relative;
+  height: 1px;
+  background: rgb(22 22 22 / 0.3);
+}
+
+/* Where they stand; the second dog of the same home is hollow. */
+.lulu-personas dd::after,
+.lulu-personas dd i {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--n) * 1%);
+  width: clamp(10px, 0.85vw, 16px);
+  aspect-ratio: 1;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.lulu-personas dd i {
+  border: 1px solid var(--ink);
+  background: #fcfcfc;
+}
+
+.lulu-lists {
+  display: grid;
+  gap: 32px var(--gap);
+  padding-block: var(--rule) clamp(28px, 2.8vw, 52px);
+  border-top: 1px solid var(--thin);
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.lulu-lists blockquote {
+  margin-top: 0.6em;
+}
+
+.lulu-lists h4 {
+  margin-top: 1.2em;
+  color: var(--color-subtle);
+  font-size: var(--label);
+}
+
+.lulu-lists li + li {
+  margin-top: 0.4em;
+}
+
+/* The menu tree. */
+.lulu-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.lulu-menu > li {
+  padding: clamp(14px, 1.25vw, 24px);
+  background: var(--paper);
+}
+
+.lulu-menu > .is-on {
+  background: var(--lilac);
+}
+
+.lulu.pal .lulu-menu h3 {
+  font-size: var(--big);
+  letter-spacing: -0.025em;
+}
+
+.lulu-menu dl {
+  margin-top: clamp(20px, 2.8vw, 54px) !important;
+}
+
+.lulu-menu dl > div + div {
+  margin-top: 0.9em;
+}
+
+.lulu-menu :is(dt, dd) {
+  font-size: var(--label);
+  line-height: 1.35;
+}
+
+.lulu-menu dd {
+  color: var(--color-subtle);
+}
+
+.lulu-menu .is-on dd {
+  color: var(--ink);
+}
+
+/* The logo's three steps, and out in the street. */
+.lulu-logos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lulu-logos > div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 7 / 9;
+  overflow: hidden;
+}
+
+.lulu-logos .is-final {
+  background: var(--orange);
+}
+
+.lulu.pal .lulu-logos img {
+  width: 58%;
+  height: auto;
+  margin: auto;
+}
+
+.lulu.pal .lulu-logos .is-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lulu-logos .is-photo picture {
+  width: 100%;
+  height: 100%;
+}
+
+/* A screen: its own rounded corners in a thin black frame. */
+.lulu.pal .lulu-phone {
+  width: var(--phone);
+  height: auto;
+  border: calc(var(--phone) * 0.03) solid #111;
+  border-radius: calc(var(--phone) * 0.15);
+  background: #111;
+}
+
+.lulu-wires {
+  --phone: 62%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px var(--gap);
+}
+
+.lulu-wires .pal-paper {
+  container-type: inline-size;
+  padding-block: clamp(20px, 2.8vw, 54px);
+}
+
+.lulu.pal .lulu-wires .lulu-phone {
+  --phone: 62cqw;
+  margin-inline: auto;
+}
+
+.lulu.pal :is(.lulu-wires, .lulu-flows) h3 {
+  font-size: var(--read);
+  letter-spacing: -0.015em;
+}
+
+.lulu-wires h3 {
+  margin-top: 0.6em !important;
+}
+
+.lulu-wires ol {
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.5;
+  counter-reset: step;
+}
+
+:is(.lulu-wires, .lulu-flows) ol li {
+  counter-increment: step;
+}
+
+:is(.lulu-wires, .lulu-flows) ol li::before {
+  margin-right: 0.45em;
+  color: var(--ink);
+  content: counter(step);
+}
+
+/* The app: on black, the walk on orange, every phone at one size. */
+.lulu-flows {
+  --phone: 180px;
+  display: grid;
+  gap: clamp(28px, 2.8vw, 52px) var(--gap);
+}
+
+.lulu-flows figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.lulu-screens {
+  display: flex;
+  gap: calc(var(--phone) * 0.13);
+  align-items: center;
+  padding: 28px 20px;
+  overflow-x: auto;
+  background: #000;
+  scrollbar-width: none;
+}
+
+.lulu-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.lulu-screens > * {
+  flex: none;
+}
+
+.lulu-screens .lulu-phone {
+  border-color: #2b2a29 !important;
+}
+
+.is-walk .lulu-screens {
+  background: var(--orange);
+}
+
+.is-walk .lulu-screens .lulu-phone {
+  border-color: #111 !important;
+}
+
+.lulu-screens:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.lulu-flows figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 1.6em;
+  margin-top: 0.7em;
+}
+
+.lulu-flows ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.5;
+  counter-reset: step;
+}
+
+/* The last pictures keep the air the words have. */
+.lulu > .lulu-flows:last-child {
+  margin-bottom: var(--air);
+}
+
+/* The test: the papers as they were handed in, and what they say. */
+.lulu-test {
+  display: grid;
+  gap: 28px var(--gap);
+}
+
+.lulu-test > .pal-paper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  padding: clamp(16px, 2.2vw, 42px);
+}
+
+.lulu.pal .lulu-test img {
+  width: 100%;
+  height: auto;
+}
+
+.lulu-table.is-tested {
+  align-self: center;
+}
+
+.lulu-table.is-tested > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: clamp(10px, 1.05vw, 20px);
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.lulu-table.is-tested > div:first-child {
+  display: grid;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lulu-table.is-tested > div:nth-child(2) {
+  border-top-color: var(--ink);
+}
+
+/* The name that pops up over a menu's icon, as in the user's own board. */
+.lulu-fix {
+  position: relative;
+  width: var(--phone);
+}
+
+.lulu-fix span {
+  position: absolute;
+  bottom: 9.4%;
+  left: 14.4%;
+  padding: 0.25em 0.75em;
+  border-radius: 1em;
+  background: var(--orange);
+  color: #fff;
+  font-size: calc(var(--phone) * 0.052);
+  line-height: 1.2;
+  transform: translateX(-50%);
+}
+
+.lulu-fix span::after {
+  content: "";
+  position: absolute;
+  top: 96%;
+  left: 50%;
+  border: 0.35em solid transparent;
+  border-top-color: var(--orange);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .lulu.pal :is(.lulu-voices, .lulu-personas) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lulu-needs li {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lulu-needs p {
+    grid-column: span 2;
+  }
+
+  .lulu-needs p:last-child {
+    grid-column: 4;
+  }
+
+  .lulu-needs p:has(b) {
+    grid-column: 2 / 4;
+  }
+
+  .lulu-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lulu-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lulu-logos,
+  .lulu-wires {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lulu-flows {
+    --phone: 15vw;
+  }
+
+  .lulu-screens {
+    justify-content: center;
+    padding: clamp(32px, 4vw, 76px) var(--gap);
+  }
+}
+
+@media (min-width: 1000px) {
+  .lulu.pal :is(.lulu-voices, .lulu-personas),
+  .lulu-lists {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lulu-menu {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  /* Three and three share a row, then three and four; the walk has one to itself. */
+  .lulu-flows {
+    --phone: min(10.4vw, 210px);
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+  }
+
+  .lulu-flows > :is(.is-walk, .is-fixes) {
+    --phone: min(14vw, 280px);
+    grid-column: 1 / -1;
+  }
+
+  .lulu-flows > :is(.is-start, .is-meet) {
+    grid-column: span 7;
+  }
+
+  .lulu-flows > .is-health {
+    grid-column: span 6;
+  }
+
+  .lulu-flows > .is-places {
+    grid-column: span 8;
+  }
+
+  .lulu-test {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On a phone the owners and the dogs go two by two, so the four are seen together. */
+@media (max-width: 639.98px) {
+  .lulu.pal :is(.lulu-voices, .lulu-personas) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lulu.pal .lulu-voices li {
+    padding: 14px;
+  }
+
+  .lulu-voices blockquote {
+    margin-block: 0.9em 1.4em;
+    font-size: 1.1875rem;
+  }
+
+  .lulu.pal .lulu-personas {
+    row-gap: 32px;
+  }
+
+  .lulu-personas dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35em;
+    padding-bottom: 0.9em;
+  }
+
+  .lulu.pal .lulu-maps {
+    row-gap: 32px;
+  }
+}

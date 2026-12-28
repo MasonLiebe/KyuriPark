@@ -1,0 +1,387 @@
+---
+// Lulu Walk (2026-12-27): the 92 pages of the user's UX class of 2022, in the order the work was done, on the research
+// pages' system (SelfCheckout.astro, Palette.astro): a small name at the left, from the middle one sentence, gray but
+// for what matters, and the evidence under it. Orange only on what led to the answer; the walk itself, which is the
+// answer, on orange. The words are the PDF's (redesign/research-en/lulu.tr), the screens the user's own XD file with
+// its text in English (tools/lulu-walk/xd.py), the rest out of the PDF (tools/lulu-walk/pictures.py). The personas'
+// portraits were photos of actors: left out, with their names; the dogs' drawings stand for them.
+import Pic from '@/components/Pic.astro';
+import interviews from '@/data/lulu-interviews.json';
+import '@/styles/palette.css';
+import '@/styles/lulu-walk.css';
+
+const facts = [
+  ['Project', 'UX design class, Sejong University, 2022'],
+  ['Role', 'Research, UX and UI, in a team of two'],
+  ['Team', 'Seri Jeon'],
+];
+/** The PDF's own figures (pages 6 and 7): value by year. */
+const markets: [string, string, [number, number][]][] = [
+  ['₩4.2T', 'Korea’s pet market, 2022', [[2015, 1.7], [2017, 2.3], [2019, 3.0], [2022, 4.2]]],
+  ['5.98M', 'Dogs in Korea, 2019', [[2010, 4.61], [2019, 5.98]]],
+  ['$1.7B', 'Pet wearables worldwide, 2024', [[2019, 0.703], [2024, 1.718]]],
+];
+const area = (v: [number, number][]) => {
+  const [a, z] = [v[0][0], v.at(-1)![0]];
+  return `0,100 ${v.map(([year, n]) => `${((year - a) / (z - a)) * 100},${100 - (n / v.at(-1)![1]) * 100}`).join(' ')} 100,100`;
+};
+/** The three walking problems, each on the same streets: drawn in the app's own map language. */
+const problems: [string, string, string][] = [
+  ['around', 'Meeting other dogs', 'A friendly dog blocks the path to say hello. An aggressive one has to be carried.'],
+  ['between', 'Walking with friends', 'No good halfway point, and no day when both can walk.'],
+  ['length', 'A walk for its health', 'Owners don’t always know how to care for a dog that is overweight, old or ill.'],
+];
+const apps = [
+  ['Petpy', 'saved routes, places that allow dogs'],
+  ['Pied Piper Dog', 'dog friends, time and distance'],
+  ['FitBark', 'live location from a wearable'],
+  ['PetDoc', 'health checks and records'],
+];
+/** The four owners, by what they do; no names: one thing each said, and their dogs. */
+const people = [
+  ['Part-time worker, 22', 'I hadn’t thought about the dogs’ stamina.', 'Terrier mix and Maltese, 3 or 4 walks a week'],
+  ['Job seeker, 25', 'I’d like an app that alerts us about the dog coming toward us.', 'Pomeranian, 5 or 6 walks a week'],
+  ['Student on leave, 23', 'They can’t see, so they don’t enjoy walks much; they are scared.', 'Two old Maltese, 2 or 3 outings a week in a stroller'],
+  ['College student, 25', 'I don’t know many different paths.', 'Miniature Poodle, 2 or 3 walks a day'],
+];
+/** What the interviews came to: which of the four, what was wrong, and what the app does about it. */
+const needs: [number[], string, string][] = [
+  [[0, 1, 2, 3], 'have a dog with a health problem', 'Advice that fits the dog'],
+  [[0, 2, 3], 'don’t know many paths', 'New paths to walk'],
+  [[0, 1], 'have a dog that barks at strange dogs', 'A warning before they meet'],
+  [[0, 2], 'don’t know what walk suits their dog', 'A mode for its age and weight'],
+  [[0, 2], 'find a phone hard to use on a walk', 'A smartwatch'],
+];
+const levels = ['Owner’s skill', 'Owner’s involvement', 'Dog’s social skills', 'Dog’s health'];
+/** The personas: the dog, its owner, what the owner says, the need, the sliders read off the PDF (0 to 100; a second
+    value for the second dog), and the PDF's lists. */
+const personas: { word: string; dog: string; who: string; says: string; need: string; at: number[][]; lists: [string, string[]][] }[] = [
+  {
+    word: 'Wild', dog: 'Hobi, 2, Dachshund', who: 'With a student who lives alone', says: 'I’m always on edge because I don’t know how to handle my wild puppy.', need: 'Avoid uncomfortable contact with other dogs', at: [[12], [39], [12], [39]],
+    lists: [
+      ['Dog', ['Ignores bigger dogs, charges at smaller ones', 'Growls when strangers touch him the wrong way', 'Young, healthy, steals food and wrecks the house']],
+      ['Trouble', ['Pulling the leash doesn’t stop him', 'Guesses how much food fits his weight', 'Too soft to scold him']],
+      ['Goals', ['Handle surprises calmly and at once', 'Walk without worrying about other dogs', 'Many places to burn energy']],
+    ],
+  },
+  {
+    word: 'Old and young', dog: 'Mimi, 14, and Yomi, 1', who: 'With a high school student', says: 'It hurts that I can’t do anything for Mimi, who is old, sick and low.', need: 'Care for two very different dogs at once', at: [[34], [21], [57, 21], [14, 44]],
+    lists: [
+      ['Dogs', ['Walked together, Mimi gets tired while Yomi runs wild', 'Mimi’s joints need special care', 'Yomi is timid with every dog but Mimi']],
+      ['Trouble', ['An old large dog and a young small one need opposite things', 'Yomi hides from large dogs and has to be carried', 'Nobody knows how many treats were given']],
+      ['Goals', ['Meals, baths and walks for both together', 'Keep Mimi’s joints from getting worse', 'Widen Yomi’s circle, small dogs first']],
+    ],
+  },
+  {
+    word: 'Busy', dog: 'Olly, 6, Border Collie', who: 'With an office worker', says: 'Olly is active and outgoing, and needs the right kind of walk.', need: 'See friends’ walk times, and a halfway point', at: [[46], [14], [88], [88]],
+    lists: [
+      ['Dog', ['Likes greeting other dogs', 'Bored when left at home for long', 'Needs a lot of exercise']],
+      ['Trouble', ['Too little time, and long walks are hard on weekdays', 'Hard to agree on a time and a place with friends']],
+      ['Goals', ['Walk efficiently in a limited time', 'Wide open places on weekends', 'Walk with friends 3 times a week']],
+    ],
+  },
+  {
+    word: 'Heavy', dog: 'Kongi, 3, Bichon', who: 'With a homemaker', says: 'Kongi really has to lose weight to be healthy.', need: 'The right diet and activity to lose weight', at: [[13], [87], [27], [28]],
+    lists: [
+      ['Dog', ['Loves food, hates moving', 'Mostly at home, so short on social skills']],
+      ['Trouble', ['Doesn’t know the right food and exercise', 'Kongi is wary of strange dogs and people']],
+      ['Goals', ['A normal weight with little stress', 'Get along with new dogs and people', 'Moderate activity every day']],
+    ],
+  },
+];
+/** The menu tree, whole. */
+const menu: [string, [string, string][]][] = [
+  ['Start', [['Splash screen', 'Log in, sign up, find ID, how to use']]],
+  ['Home', [['Profile', 'Edit'], ['Alerts and news', 'Friends’ news, my news'], ['Calendar', 'Notes'], ['Community', 'Friends, chat, profiles']]],
+  ['Walk', [['Go for a walk', 'Look nearby, crowding, dogs coming near, dog info, walking mode, suggested paths'], ['Walk records', 'Walking style by day and week, walk guide']]],
+  ['Health', [['Coaching', 'Status, activity, exercise, diet, cautions'], ['Info', 'Symptoms, common questions, Q&A'], ['Shots and checkups', 'Vaccinations, history'], ['Products', 'Food, supplements, aids']]],
+  ['Places', [['Suggested places', 'Cafés, hot places, shops, parks, hotels'], ['Find a vet', 'Search, reviews, booking']]],
+  ['Settings', [['Notices', 'Updates, events'], ['Settings', 'Notifications, smartwatch, privacy'], ['Support', 'FAQ, contact, guide'], ['My info', 'History']]],
+];
+const wires: [string, string[], string][] = [
+  ['Home', ['What is coming up', 'Dogs and people', 'Walks, activity, social skills'], 'Draft of Home: a reminder of the next walk, Mimi’s profile with four scores, and a calendar'],
+  ['Walk', ['Look nearby', 'How each dog feels', 'A mode to suit them'], 'Draft of Walk: Look nearby, two dogs’ condition, an easy walk suggested'],
+  ['Health', ['Main health issue', 'A dog’s profile', 'Its numbers by date'], 'Draft of Health: Mimi’s weight went up, bars for weight, obesity and energy, and steps'],
+  ['Places', ['Search', 'Places that allow dogs'], 'Draft of Places: a search bar and large buttons for cafés, shops, hotels, hot places and paths'],
+];
+const flows: [string, string, string[], string[]][] = [
+  ['start', 'Start', ['Splash', 'Log in', 'Home'], ['The logo on orange', 'Start a happy walk, lulu lala: Log in, Sign up', 'Home: walk with Mimi and Yomi in 3 hours, and Yomi’s profile']],
+  ['meet', 'Meet friends', ['Who is walking', 'Suggest a walk', 'Chat'], ['A list of friends and their dogs, two of them walking now', 'A friend’s profile: Suggest a walk, Halfway point, Where to meet', 'A chat settling on Friday at 3 in Corner Park']],
+  ['health', 'Look after them', ['Weight and steps', 'Health guide', 'Shots'], ['Yomi’s weight went up 10% this month', 'A health guide made for Yomi: meals, bath, sleep, aging', 'Vaccination in 15 days, checkup in 3']],
+  ['places', 'Go places', ['Places', 'Find a vet', 'Book', 'Booked'], ['Dog cafés, parks and hot places', 'Vets on a map', 'Booking a vet for 10:30', 'Booked for 10:30 tomorrow']],
+];
+const walk: [string, string][] = [
+  ['How they feel', 'Walk: Yomi and Mimi, their mood and 80% and 82% of the day’s activity; an easy walk is suggested'],
+  ['The right mode', 'Your walking mode: place, intensity'],
+  ['The path', 'A map with the path to the park and the number of dogs in each place'],
+  ['A fierce dog', 'A fierce dog is within 10 m. We’ll find you a safer path'],
+  ['Another way', 'We found a safe path. Shall we go? The path now goes around the dog'],
+];
+/** The usability test's six: what was hard (1: could not find Walk), and what they liked. */
+const tested: [string, 0 | 1, string][] = [
+  ['Hard to find: the menus had no names', 1, 'Cute, and fun to use'],
+  ['Didn’t know the Walk tab scrolls down', 0, 'Clean and pretty'],
+  ['Couldn’t choose the place or the vaccination', 0, 'Clear and easy to read'],
+  ['Hard to find which icon was Walk', 1, 'Shows what I missed for each pet'],
+  ['Hard to see how to set the place', 0, 'Finds a new route to avoid fierce dogs'],
+  ['Hard to know how to get into Walk', 1, 'Scores for walks, activity and social skills'],
+];
+const fixes: [string, string, string][] = [
+  ['start-3', 'Names pop up', 'Home, with the name Home over its icon in the menu'],
+  ['help-1', 'Look nearby', 'A coach mark on Walk: See the dogs around you'],
+  ['help-2', 'Walking mode', 'A coach mark: Save this walking mode, or open a saved one'],
+  ['help-3', 'Fierce dogs', 'A coach mark on the map: When a fierce dog appears, it is shown in red'],
+];
+const phone = { widths: [240, 360, 540, 936], sizes: '(min-width: 1000px) 14vw, (min-width: 640px) 22vw, 200px', quality: 88 };
+---
+
+<article class="tlab pal lulu">
+  <header class="tlab-cover pal-cover">
+    <Pic src="lulu-walk/cover.jpg" alt="A phone with Lulu Walk’s orange start screen on sunlit ground, a dog’s paws behind it" quality={80} widths={[800, 1200, 1600, 2400, 3600]} sizes="max(100vw, 150vh)" loading="eager" fetchpriority="high" />
+    <h1 class="tlab-title">Lulu Walk</h1>
+    <p class="tlab-kind"><span>UX research and app</span><span>2022</span></p>
+  </header>
+
+  <section class="tlab-words is-first">
+    <h2 class="visually-hidden">What</h2>
+    <dl class="tlab-facts">
+      {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <div class="tlab-text">
+      <p class="tlab-say">Every dog needs a different walk. <b>Lulu Walk finds the right one, and a way around trouble.</b></p>
+    </div>
+  </section>
+
+  <section class="tlab-words pal-near">
+    <h2>Background</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Pets had become family, <b>and looking after them a business.</b></p>
+      <ul class="pal-market">
+        {markets.map(([sum, name, years]) => (
+          <li>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={years.map(([year, n]) => `${year}: ${n}`).join(', ')}><polygon points={area(years)} /></svg>
+            <b>{sum}</b>
+            <p>{name}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="pal-source">Korea Rural Economic Institute, KPMG, MarketsandMarkets. 2024 is a forecast.</p>
+    </div>
+  </section>
+
+  <section class="tlab-words pal-near">
+    <h2>Question</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">It began with a film, <i>The Secret Life of Pets.</i> <b>What do you do when your dog meets one it doesn’t know?</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-row is-three lulu-maps">
+    {problems.map(([kind, name, line]) => (
+      <li>
+        <svg viewBox="-30 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="is-street" d="M-60 90 160 -130M-60 230 300 -130M-60 370 440 -130M20 430 460 -10M160 430 460 130M300 430 460 270M-60 190 180 430M-60 50 320 430M20 -10 460 430M160 -10 460 290M300 -10 460 150" />
+          {kind === 'around' && <Fragment><path class="is-old" d="M100 210 330 -20" /><path class="is-new" d="M100 210 170 280 310 140 240 70 330 -20" /><circle class="is-crowd" cx="190" cy="120" r="28" /><circle class="is-dog" cx="143" cy="167" r="13" /><circle class="is-us" cx="100" cy="210" r="13" /></Fragment>}
+          {kind === 'between' && <Fragment><path class="is-new" d="M30 140 170 280 310 140" /><path class="is-home" d="M14 124h32v32H14zM294 124h32v32h-32z" /><circle class="is-us" cx="170" cy="280" r="13" /></Fragment>}
+          {kind === 'length' && <Fragment><path class="is-old" d="M170 280 100 210 240 70 310 140Z" /><path class="is-new" d="M170 280 100 210 170 140 240 210Z" /><circle class="is-us" cx="170" cy="280" r="13" /></Fragment>}
+        </svg>
+        <h3>{name}</h3>
+        <p>{line}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Other apps</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Two apps for walks, two for health. <b>We put the best of each in one.</b></p>
+      <dl class="lulu-apps">{apps.map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="tlab-words">
+    <h2>Interviews</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">We asked four owners about their walks, <b>from paths to their dogs’ health.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-row lulu-voices">
+    {people.map(([who, said, dogs], i) => (
+      <li class="pal-paper">
+        <Pic src={`lulu-walk/face-${i + 1}.png`} alt="" widths={[240, 480]} sizes="(min-width: 640px) 9vw, 84px" />
+        <blockquote>“{said}”</blockquote>
+        <p>{who}<span>{dogs}</span></p>
+      </li>
+    ))}
+  </ul>
+  <details class="pal-full">
+    <summary>Read the interviews</summary>
+    {interviews.map((one, i) => (
+      <details name="lulu-interview">
+        <summary>{people[i][0]}</summary>
+        <dl>
+          {one.map(([n, question, said]) => (
+            <div>
+              <dt>{n}.&ensp;{question}</dt>
+              <dd>{(said as [number, string][][]).map((parts) => <p>{parts.map(([marked, text]) => marked ? <mark>{text}</mark> : text)}</p>)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    ))}
+  </details>
+
+  <section class="tlab-words">
+    <h2>Needs</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Their worries overlapped. <b>Each became something the app does.</b></p>
+    </div>
+  </section>
+
+  <ul class="lulu-needs">
+    {needs.map(([who, problem, answer]) => (
+      <li>
+        <div aria-hidden="true">{people.map((_, i) => <Pic class={who.includes(i) ? 'is-in' : undefined} src={`lulu-walk/face-${i + 1}.png`} alt="" widths={[120, 240]} sizes="64px" />)}</div>
+        <p><b>{who.length}</b><span class="visually-hidden"> of 4 </span><span>{problem}</span></p>
+        <p>{answer}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Personas</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Too wild, too old, too busy, too heavy. <b>Four homes, and no two need the same walk.</b></p>
+    </div>
+  </section>
+
+  <ul class="pal-row lulu-personas">
+    {personas.map(({ word, dog, who, need, at }, i) => (
+      <li>
+        <div class="pal-paper"><h3>{word}</h3><Pic src={`lulu-walk/dog-${i + 1}.png`} alt="" widths={[280, 560]} sizes="(min-width: 1000px) 17vw, 40vw" /></div>
+        <p>{dog}<span>{who}</span></p>
+        <p class="lulu-need">{need}</p>
+        <dl>{levels.map((what, n) => <div><dt>{what}</dt><dd style={`--n:${at[n][0]}`}>{at[n].length > 1 && <i style={`--n:${at[n][1]}`} />}<span class="visually-hidden">{at[n].join(' and ')} of 100</span></dd></div>)}</dl>
+      </li>
+    ))}
+  </ul>
+  <details class="pal-full">
+    <summary>Read the personas</summary>
+    <div class="lulu-lists">
+      {personas.map(({ dog, says, lists }) => (
+        <section>
+          <h3>{dog}</h3>
+          <blockquote>“{says}”</blockquote>
+          {lists.map(([name, lines]) => <div><h4>{name}</h4><ul>{lines.map((line) => <li>{line}</li>)}</ul></div>)}
+        </section>
+      ))}
+    </div>
+  </details>
+
+  <section class="tlab-words">
+    <h2>Menu tree</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Everything they needed went under six menus. <b>Walk holds what owners asked for.</b></p>
+    </div>
+  </section>
+
+  <ul class="lulu-menu">
+    {menu.map(([name, groups]) => (
+      <li class:list={{ 'is-on': name === 'Walk' }}>
+        <h3>{name}</h3>
+        <dl>{groups.map(([group, items]) => <div><dt>{group}</dt><dd>{items}</dd></div>)}</dl>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Logo</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">First a happy dog, then the path it walks. <b>The last one has both.</b></p>
+    </div>
+  </section>
+
+  <div class="pal-row lulu-logos">
+    <div class="pal-paper"><Pic src="lulu-walk/logo-dog.png" alt="First draft: a dog in one line, stepping out, over LULU WALK" widths={[400, 800]} sizes="(min-width: 640px) 16vw, 30vw" /></div>
+    <div class="pal-paper"><Pic src="lulu-walk/logo-path.png" alt="Second draft: the name in Korean as a winding path, with paw prints" widths={[400, 800]} sizes="(min-width: 640px) 16vw, 30vw" /></div>
+    <div class="is-final"><Pic src="lulu-walk/logo-final.png" alt="The final logo, white on orange: the dog over its name in Korean, the last stroke running on as a path" widths={[400, 800]} sizes="(min-width: 640px) 16vw, 30vw" /></div>
+    <div class="is-photo"><Pic src="lulu-walk/banner.jpg" alt="A Lulu Walk banner on a street, a white dog with a blue leash in its mouth, a person and a dog walking past" widths={[480, 800, 1200]} sizes="(min-width: 640px) 25vw, 50vw" /></div>
+  </div>
+
+  <section class="tlab-words">
+    <h2>Wireframes</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">We drafted each menu <b>by what an owner has to see first.</b></p>
+    </div>
+  </section>
+
+  <ul class="lulu-wires">
+    {wires.map(([name, notes, alt], i) => (
+      <li>
+        <div class="pal-paper"><Pic class="lulu-phone" src={`lulu-walk/wire-${i + 1}.png`} alt={alt} {...phone} /></div>
+        <h3>{name}</h3>
+        <ol>{notes.map((note) => <li>{note}</li>)}</ol>
+      </li>
+    ))}
+  </ul>
+
+  <section class="tlab-words">
+    <h2>Design</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">The walk begins with how the dogs feel. <b>If a fierce dog comes near, the app finds another way.</b></p>
+    </div>
+  </section>
+
+  <div class="lulu-flows">
+    <figure class="is-walk">
+      <div class="lulu-screens" tabindex="0" role="group" aria-label="Walk: screens">{walk.map(([, alt], i) => <Pic class="lulu-phone" src={`lulu-walk/walk-${i + 1}.png`} alt={alt} {...phone} />)}</div>
+      <figcaption><h3>Walk</h3><ol>{walk.map(([step]) => <li>{step}</li>)}</ol></figcaption>
+    </figure>
+    {flows.map(([file, name, steps, alts]) => (
+      <figure class={`is-${file}`}>
+        <div class="lulu-screens" tabindex="0" role="group" aria-label={`${name}: screens`}>{alts.map((alt, i) => <Pic class="lulu-phone" src={`lulu-walk/${file}-${i + 1}.png`} alt={alt} {...phone} />)}</div>
+        <figcaption><h3>{name}</h3><ol>{steps.map((step) => <li>{step}</li>)}</ol></figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <section class="tlab-words">
+    <h2>Testing</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">Six people tried two tasks: set up a walk, and book a vaccination. <b>Three couldn’t find Walk. Its icon had no name.</b></p>
+    </div>
+  </section>
+
+  <div class="lulu-test">
+    <div class="pal-paper">
+      <Pic src="lulu-walk/sheet-1.png" alt="The answers of testers 1 to 3, handwritten in Korean; one is marked in orange" widths={[400, 800, 1276]} sizes="(min-width: 640px) 22vw, 42vw" />
+      <Pic src="lulu-walk/sheet-2.png" alt="The answers of testers 4 to 6; two are marked in orange" widths={[400, 800, 1248]} sizes="(min-width: 640px) 22vw, 42vw" />
+    </div>
+    <div class="lulu-table is-tested" role="table" aria-label="What six testers found hard, and what they liked">
+      <div role="row"><span role="columnheader">Hard</span><span role="columnheader">Liked</span></div>
+      {tested.map(([hard, on, liked]) => <div role="row"><p role="cell">{on ? <mark>{hard}</mark> : hard}</p><p role="cell">{liked}</p></div>)}
+    </div>
+  </div>
+
+  <section class="tlab-words">
+    <h2>Changes</h2>
+    <div class="tlab-text">
+      <p class="tlab-say">So the menus say their names, <b>and coach marks show the way.</b> We also fixed the buttons that didn’t respond.</p>
+    </div>
+  </section>
+
+  <div class="lulu-flows">
+    <figure class="is-fixes">
+      <div class="lulu-screens" tabindex="0" role="group" aria-label="Changes: screens">
+        {fixes.map(([file, , alt], i) => (
+          <div class="lulu-fix">
+            <Pic class="lulu-phone" src={`lulu-walk/${file}.png`} alt={alt} {...phone} />
+            {i === 0 && <span aria-hidden="true">Home</span>}
+          </div>
+        ))}
+      </div>
+      <figcaption><h3>After the test</h3><ol>{fixes.map(([, step]) => <li>{step}</li>)}</ol></figcaption>
+    </figure>
+  </div>
+</article>
