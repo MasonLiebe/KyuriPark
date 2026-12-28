@@ -1,11 +1,12 @@
 ---
 // Archive in Home's Work's cells: three standing pictures, then two lying wide, in turn, every one of Work's
-// height, with Work's gaps and Work's two lines under it. Each kind is in the order of archive.json. A
+// height, with Work's gaps and Work's two lines under it, newest first, in the order of archive.json. A
 // picture is whole and large here, so none opens larger; the three that have a page of their own go straight
 // to it (the arrow after the name). Midjourney's mark follows the name if it was made with it.
 // The cells touch, so the pointer goes from one piece's mark straight to the next, on a scroll too. With a
 // mouse each thing has one part: the year stands under one piece of each year, the name comes under the piece
 // pointed at (scripts/archive-names.ts), and the mark is the pointer; without one, mark and name stand.
+// The research pages' pieces (a link in this site) say so at all times, in one line as the years: name, "UX", arrow.
 import Midjourney from '@/components/Midjourney.astro';
 import Pic from '@/components/Pic.astro';
 import Base from '@/layouts/Base.astro';
@@ -27,26 +28,26 @@ const items = await Promise.all(
   archive.map(async (item) => {
     const picture = await img(`archive/${item.src}`);
     const ratio = picture.width / picture.height;
-    return { ...item, picture, wide: ratio > 0.95, square: Math.abs(ratio - 1) < 0.05, mark: markOf(item.id) };
+    return { ...item, picture, ratio, square: Math.abs(ratio - 1) < 0.05, mark: markOf(item.id) };
   }),
 );
-const standing = items.filter((item) => !item.wide);
-const lying = items.filter((item) => item.wide);
+// Three standing, then two wide, in turn: the file's order is the page's.
 const tiers: (typeof items)[] = [];
-while (standing.length || lying.length) {
-  if (standing.length) tiers.push(standing.splice(0, 3));
-  if (lying.length) tiers.push(lying.splice(0, 2));
-}
-// The last two rows change places, so that the years end 2021, 2020.
-tiers.push(...tiers.splice(-2).reverse());
+for (let at = 0; at < items.length; at += tiers.at(-1)!.length) tiers.push(items.slice(at, at + (tiers.length % 2 ? 2 : 3)));
 
 // One piece of each year has it under it, as large as a name, so the years run down the page, newest first: the first of
-// its year, unless a newer year is still to come (a 2023 stands before the first 2024).
+// its year that is not a research piece, which has its name there.
+// A picture wider than its cell is drawn as high as the cell and trimmed: it needs a larger file than the cell's width.
+const sizesOf = (ratio: number, wide: boolean) => {
+  const over = Math.max(1, ratio / (wide ? 1.07 : 18 / 25));
+  return `(min-width: 768px) ${Math.ceil((wide ? 49 : 32) * over)}vw, ${Math.ceil(97 * over)}vw`;
+};
+const isResearch = (item: (typeof items)[number]) => item.link?.url.startsWith('/') ?? false;
 const shown = tiers.flat();
 const years = new Set<string>();
 const opens = new Set<string>();
-shown.forEach((item, i) => {
-  if (years.has(item.date) || shown.slice(i + 1).some(({ date }) => date > item.date && !years.has(date))) return;
+shown.forEach((item) => {
+  if (years.has(item.date) || isResearch(item)) return;
   years.add(item.date);
   opens.add(item.id);
 });
@@ -57,18 +58,18 @@ shown.forEach((item, i) => {
   <div class="archive-tiers">
     {
       tiers.map((tier, t) => (
-        <ul class:list={['archive-tier', { 'is-wide': tier[0]!.wide }]}>
+        <ul class:list={['archive-tier', { 'is-wide': t % 2 }]}>
           {tier.map((item) => {
             const Cell = item.link ? 'a' : 'div';
             const away = item.link && !item.link.url.startsWith('/');
             return (
               <li>
-                <Cell class:list={['archive-tile', { 'is-square': item.square, 'is-year': opens.has(item.id) }]} data-mark={`a${item.id}`} href={item.link?.url} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}>
-                  <span class="archive-media">
+                <Cell class:list={['archive-tile', { 'is-square': item.square, 'is-year': opens.has(item.id), 'is-research': isResearch(item) }]} data-mark={`a${item.id}`} href={item.link?.url} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}>
+                  <span class="archive-media" style={item.focus && `--focus: ${item.focus}`}>
                     <Pic
                       src={`archive/${item.src}`}
                       alt={item.alt}
-                      sizes={item.wide ? '(min-width: 768px) 49vw, 97vw' : '(min-width: 768px) 32vw, 97vw'}
+                      sizes={sizesOf(item.ratio, t % 2 === 1)}
                       widths={[360, 480, 640, 860, 1000, 1280, 1600, 2048]}
                       quality={70}
                       loading={t < 2 ? 'eager' : 'lazy'}

@@ -414,6 +414,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  object-position: var(--focus, 50% 50%);
 }
 
 .archive-label {
@@ -494,7 +495,7 @@
     opacity: 0;
   }
 
-  .js .archive-tile:not(.is-named, :focus-visible) .work-caption,
+  .js .archive-tile:not(.is-named, .is-research, :focus-visible) .work-caption,
   .js .archive-tile:is(.is-named, :focus-visible) .archive-sign {
     opacity: 0;
     transition: none;
@@ -513,9 +514,18 @@
   opacity: 0.45;
 }
 
+/* On a phone the same two shapes as on a large screen. */
 @media (max-width: 767px) {
   .archive-tiers {
     --row: var(--step-4);
+  }
+
+  .page-archive .archive-media {
+    aspect-ratio: var(--tile-ratio);
+  }
+
+  .page-archive .is-wide .archive-media {
+    aspect-ratio: 1.07;
   }
 }
 
