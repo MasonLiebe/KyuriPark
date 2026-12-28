@@ -22,10 +22,17 @@ root=bpy.data.objects.new('tab',None);col.objects.link(root);w=3.6;sw=w*.95;sh=s
 rr(w,h,.12,.16,.03,case,root,(0,0,-.08));rr(w-.03,h-.03,.105,.012,.003,glass,root,(0,0,.003))
 me=bpy.data.meshes.new('s');me.from_pydata([(-sw/2,-sh/2,.0105),(sw/2,-sh/2,.0105),(sw/2,sh/2,.0105),(-sw/2,sh/2,.0105)],[],[(0,1,2,3)]);u=me.uv_layers.new()
 for i,v in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=v
-m=bpy.data.materials.new('scr');m.use_nodes=True;n=m.node_tree;p=n.nodes['Principled BSDF'];t=n.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(A['shot']);t.interpolation='Cubic';n.links.new(t.outputs[0],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=float(A.get('emit',.42));n.links.new(t.outputs[0],p.inputs['Base Color']);p.inputs['Specular IOR Level'].default_value=.3;p.inputs['Roughness'].default_value=.12;link('s',me,m).parent=root
+m=bpy.data.materials.new('scr');m.use_nodes=True;n=m.node_tree;p=n.nodes['Principled BSDF'];t=n.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(A['shot']);t.interpolation='Cubic';n.links.new(t.outputs[0],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=float(A.get('emit',.42));lp=n.nodes.new('ShaderNodeLightPath');mx=n.nodes.new('ShaderNodeMapRange');mx.inputs['To Min'].default_value=float(A.get('glow',A.get('emit',.42)));mx.inputs['To Max'].default_value=float(A.get('emit',.42));n.links.new(lp.outputs['Is Camera Ray'],mx.inputs['Value']);n.links.new(mx.outputs[0],p.inputs['Emission Strength']);n.links.new(t.outputs[0],p.inputs['Base Color']);p.inputs['Specular IOR Level'].default_value=.3;p.inputs['Roughness'].default_value=.12;link('s',me,m).parent=root
 root.location=(0,0,.62+h/2);root.rotation_euler=(math.radians(90-12),0,0)
 # its foot: a post and a round plate
 lathe([(.13,.03),(.13,1.6)],case,(0,.42,0));lathe([(0,.075),(.78,.075),(.80,.055),(.80,0)],case,(0,.42,0))
+# the light over it, as in the research: its post, its case, its face (light=light.png)
+if A.get('light'):
+    top=.62+h;lw,lh=.68,.86;ly=float(A.get('lighty',.3));lathe([(.035,top-.3),(.035,top+.34)],case,(0,ly+.07,0))
+    lamp=bpy.data.objects.new('lamp',None);col.objects.link(lamp);lamp.location=(0,ly,top+.3+lh/2);lamp.rotation_euler=(math.radians(90-12),0,0);rr(lw,lh,.05,.14,.015,case,lamp,(0,0,-.075))
+    me=bpy.data.meshes.new('f');a,b_=(lw-.06)/2,(lh-.06)/2;me.from_pydata([(-a,-b_,.002),(a,-b_,.002),(a,b_,.002),(-a,b_,.002)],[],[(0,1,2,3)]);u=me.uv_layers.new()
+    for i,v in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=v
+    m2=m.copy();next(x for x in m2.node_tree.nodes if x.type=='TEX_IMAGE').image=bpy.data.images.load(A['light']);link('f',me,m2).parent=lamp
 # the scanner, let into the counter, its red line
 sx,sy=float(A.get('sx',0)),float(A.get('sy',-1.75))
 rr(2.1,1.35,.10,.05,.012,mat('rim','#2a2a2c',.3,.8),None,(sx,sy,.005));rr(1.94,1.19,.05,.05,.004,glass,None,(sx,sy,.012))
@@ -56,6 +63,9 @@ if A.get('win'):
     card(-B,-W,-B,B);card(W,B,-B,B);card(-W,W,H2,B);card(-W,W,-B,-H2);card(-W,W,-bar,bar)
     for i in range(1,int(nx)):
         x=-W+2*W*i/nx;card(x-bar,x+bar,-H2,H2)
+for q in A.get('areas','').split(';'):
+    if q:
+        v=[float(x) for x in q.split(',')];area(v[0:3],v[3:6],v[6],v[7],tuple(v[8:11]))
 cam(V('at','0,-19,6'),V('to','0,0,1.5'),float(A.get('lens',60)),float(A.get('f',0)),V('focus','0,0,2'))
 sc.render.resolution_x=int(A.get('w',900));sc.render.resolution_y=int(A.get('h',675))
 sc.view_settings.view_transform='Khronos PBR Neutral';sc.view_settings.exposure=float(A.get('ev',0))

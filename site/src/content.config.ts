@@ -215,7 +215,8 @@ const archive = defineCollection({
     focus: text.optional(),
     lead: z.boolean().optional(),
     cycle: z.array(text).optional(),
-    link: link.optional(),
+    /** Where the rest is: another site's address, or a page of this one ("/archive/self-checkout/"). */
+    link: z.strictObject({ label: text, url: z.union([z.url(), z.string().startsWith('/')]) }).optional(),
   }),
 });
 

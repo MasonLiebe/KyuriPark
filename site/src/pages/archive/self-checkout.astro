@@ -1,0 +1,23 @@
+---
+// The self-checkout's research, opened from its picture in Archive ("See the research") and from nowhere else: it is
+// not one of the works, so it is not in Work or in their ways on, and search engines are asked to leave it out.
+import SelfCheckout from '@/components/bespoke/SelfCheckout.astro';
+import Dots from '@/components/Dots.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  title="Self-checkout"
+  description="Research on self-checkout in three Chicago grocery stores: the hard part was waiting for help."
+  page="archive-piece"
+  mainClass="page-typelab"
+  noindex
+>
+  <SelfCheckout />
+  <nav class="project-ways is-one" aria-label="Back">
+    <a class="way is-prev" href="/archive/">
+      <span class="way-arrow"><Dots mark="left" /><span class="visually-hidden">Back to </span></span>
+      <span class="way-title">Archive</span>
+    </a>
+  </nav>
+</Base>

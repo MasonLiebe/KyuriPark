@@ -1,0 +1,750 @@
+/* The self-checkout (components/bespoke/SelfCheckout.astro) on TypeLab's sheet (typelab.css); here is
+   only what differs. Its colors are the project's own lights: green free, yellow calling, red the help. */
+.sco {
+  --cream: #f4eee2;
+  --ink: #141312;
+  --call: #ffd95e;
+  --free: #58a96c;
+  --help: #e8233b;
+  --paper: #f1f0ed; /* the drawings' own ground (tools/self-checkout/drawings.py) */
+  --thin: rgb(22 22 22 / 0.18);
+}
+
+.sco-cover {
+  background: #000;
+}
+
+.sco-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 0;
+}
+
+.sco .sco-cover::after {
+  content: none; /* the picture is dark where the words are */
+}
+
+.sco-cover > :is(h1, p) {
+  z-index: 1;
+}
+
+@media (min-aspect-ratio: 1001/1000) {
+  .sco-cover .is-tall {
+    display: none;
+  }
+}
+
+/* On a very wide window the whole kiosk, so that the title keeps off its screen. */
+@media (min-aspect-ratio: 2/1) {
+  .sco-cover .is-wide {
+    object-fit: contain;
+  }
+}
+
+/* The kiosk: its light on a post, then the screen, all of it in the light's color while a call waits, so
+   that it is seen from across the store. Its sizes are in --u, a hundredth of the screen's width. */
+.kiosk {
+  --light: var(--free);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  height: min(var(--room), 56vw);
+  padding: clamp(28px, 4vw, 76px) var(--gap);
+  background: #000;
+  color: var(--ink);
+}
+
+.kiosk:is([data-step="third"], [data-step="second"], [data-step="coming"]) {
+  --light: var(--call);
+}
+
+.kiosk [hidden] {
+  display: none !important;
+}
+
+.kiosk-lamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.6vw, 84px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: clamp(18px, 1.8vw, 34px);
+  background: var(--light);
+  font-size: clamp(1.75rem, 3vw, 3.25rem);
+  transition: background-color var(--fade);
+}
+
+.kiosk-lamp b {
+  font-weight: 500;
+}
+
+.kiosk-lamp::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 6px;
+  height: clamp(18px, 1.8vw, 34px);
+  background: #3a3a3d;
+}
+
+.kiosk-screen {
+  container-type: size;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  aspect-ratio: 1.4;
+  max-width: 100%;
+  outline: 1px solid #4a4a4e; /* its edge in the dark, as the covers' */
+  border: clamp(6px, 0.8vw, 12px) solid var(--ink);
+  border-radius: clamp(12px, 1.4vw, 22px);
+  overflow: hidden;
+  background: var(--ink);
+  letter-spacing: -0.03em;
+}
+
+.kiosk-screen > * {
+  --u: 1cqw;
+  min-width: 0;
+  font-size: calc(2.9 * var(--u));
+  line-height: 1.2;
+}
+
+.kiosk p {
+  margin: 0;
+}
+
+.kiosk button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kiosk button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+
+.kiosk svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kiosk-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(2.8 * var(--u));
+  height: calc(9.6 * var(--u));
+  padding-left: calc(4 * var(--u));
+  color: #fbf9f4;
+}
+
+.kiosk-bar > span {
+  margin-right: auto;
+}
+
+.kiosk-bar button {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.5em;
+  padding-inline: calc(3.6 * var(--u));
+  background: rgb(255 255 255 / 0.18);
+}
+
+.kiosk-bar .is-help {
+  background: var(--help);
+}
+
+.kiosk-cart {
+  display: flex;
+  flex-direction: column;
+  padding: calc(1.6 * var(--u)) 0 calc(3 * var(--u));
+  background: #fbf9f4;
+}
+
+.kiosk-cart ul {
+  flex: 1;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kiosk-cart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.4em 4em;
+  align-items: center;
+  padding: 0 calc(4 * var(--u));
+}
+
+.kiosk-cart li > :last-child {
+  text-align: right;
+}
+
+.kiosk-cart small {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.86em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.kiosk[data-step="cart"] .is-stuck {
+  padding-block: calc(1.7 * var(--u));
+  background: var(--call);
+  font-weight: 500;
+}
+
+.kiosk-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(1.2 * var(--u)) !important;
+  padding: 0 calc(4 * var(--u));
+  font-size: 2.2em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.kiosk-wait {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(4 * var(--u));
+  background: var(--light);
+  transition: background-color var(--fade);
+}
+
+.kiosk-wait > * {
+  padding-inline: calc(4 * var(--u));
+}
+
+.kiosk-big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.16em;
+  margin-left: -0.05em !important;
+  font-size: calc(25 * var(--u));
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+}
+
+.kiosk-big b {
+  font-weight: inherit;
+}
+
+.kiosk-big span {
+  font-size: 0.42em;
+  letter-spacing: -0.05em;
+}
+
+.kiosk:is([data-step="coming"], [data-step="solved"]) .kiosk-big {
+  min-height: 1.72em;
+  font-size: calc(15 * var(--u));
+}
+
+.kiosk:is([data-step="coming"], [data-step="solved"]) .kiosk-big b {
+  max-width: 5em;
+}
+
+.kiosk [data-kiosk-say] {
+  margin-top: calc(3.2 * var(--u));
+  font-size: 1.2em;
+}
+
+.kiosk-line {
+  margin-top: calc(3.6 * var(--u));
+}
+
+.kiosk-line i {
+  display: block;
+  height: calc(0.9 * var(--u));
+  background: linear-gradient(var(--ink), var(--ink)) 0 / var(--gone, 33%) 100% no-repeat rgb(20 19 18 / 0.18);
+  transition: background-size 700ms ease;
+}
+
+.kiosk[data-step="second"] {
+  --gone: 66%;
+}
+
+.kiosk[data-step="coming"] {
+  --gone: 100%;
+}
+
+.kiosk-rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: auto;
+  padding-block: calc(1.4 * var(--u));
+  background: #fbf9f4;
+}
+
+.kiosk-rate > div {
+  display: flex;
+  margin-right: -0.4em;
+}
+
+.kiosk-rate button {
+  padding: 0.4em;
+  line-height: 0;
+}
+
+.kiosk-rate svg {
+  width: 1.7em;
+  height: 1.7em;
+  stroke-width: 2.4;
+}
+
+.kiosk-rate [aria-pressed="true"] svg {
+  fill: var(--help);
+  stroke: var(--help);
+}
+
+.kiosk-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(1.4 * var(--u));
+}
+
+.kiosk-wait > .kiosk-two {
+  margin-top: auto;
+  padding-bottom: calc(4 * var(--u));
+}
+
+.kiosk-two button {
+  min-height: 44px;
+  padding: 0.9em 0.6em;
+  background: rgb(20 19 18 / 0.14);
+}
+
+.kiosk-two .is-main {
+  background: var(--ink);
+  color: #fbf9f4;
+}
+
+.kiosk-sure {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: rgb(20 19 18 / 0.72);
+}
+
+.kiosk-sure > div {
+  width: min(calc(66 * var(--u)), 88%);
+  padding: calc(4 * var(--u));
+  background: #fbf9f4;
+}
+
+.kiosk-sure-big {
+  margin-bottom: 0.3em !important;
+  font-size: 2.2em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.kiosk-sure .kiosk-two {
+  margin-top: calc(5 * var(--u));
+}
+
+/* One line under a picture. */
+.sco-cap {
+  margin: 0;
+  padding-top: clamp(14px, 1.4vw, 26px);
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* A step: its name and what was done at the left; at the right what it told us, and under it, near, what backs it. */
+.sco-step > div:first-child p {
+  max-width: 24em;
+  margin: 0.4em 0 0;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.tlab-words + .sco-step {
+  padding-top: 0;
+}
+
+.sco-step .tlab-say + * {
+  margin: clamp(28px, 2.8vw, 52px) 0 0;
+}
+
+/* The survey: a row to an answer, a dot to a shopper; the one that decided the project is in black. */
+.sco-found {
+  display: grid;
+  gap: clamp(20px, 1.9vw, 36px);
+  padding: 0;
+  list-style: none;
+}
+
+.sco-found p {
+  display: flex;
+  margin: 0 0 0.55em;
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.sco-found b {
+  flex: 0 0 1.6em;
+  font-weight: 500;
+}
+
+.sco-found div {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(3px, 0.4vw, 8px);
+}
+
+.sco-found i {
+  height: clamp(8px, 0.7vw, 13px);
+  background: rgb(22 22 22 / 0.1);
+}
+
+.sco-found .is-in {
+  background: rgb(22 22 22 / 0.36);
+}
+
+.sco-found li:last-child .is-in {
+  background: var(--ink);
+}
+
+/* Who, and what they told us; what nobody could see, and what to show. */
+.sco-pairs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--gap);
+  padding-block: clamp(12px, 1.1vw, 20px);
+  border-top: 1px solid var(--thin);
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.sco-pairs dt {
+  color: var(--color-subtle);
+}
+
+.sco-pairs dd {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Kyuri's keyword notes: the five in the final design, then the rest, quiet. */
+.sco-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 0.45em;
+  padding: 0;
+  list-style: none;
+  color: var(--color-subtle);
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.sco-step .sco-notes + .sco-notes {
+  margin: 0.5em 0 0 -0.4em;
+}
+
+.sco-notes li {
+  padding: 0.1em 0.4em;
+}
+
+.sco-notes .is-kept {
+  background: var(--call);
+  color: var(--ink);
+}
+
+/* Both sides of the one design, each from side to side: what the customer sees, then what staff see. */
+.sco-sides {
+  display: grid;
+  gap: clamp(40px, 4vw, 76px);
+}
+
+.sco-sides figure {
+  min-width: 0;
+  margin: 0;
+}
+
+/* The screens before this one, on the counter with the yogurts. */
+.sco-before {
+  display: grid;
+  gap: 32px var(--gap);
+}
+
+.sco-before img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .sco-before {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sco-floor {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.sco-floor img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kiosk[data-step="coming"] .kiosk-lamp {
+  animation: sco-blink 1.1s steps(1) infinite;
+}
+
+@keyframes sco-blink {
+  50% {
+    background: #fff3c4;
+  }
+}
+
+/* What was found and what it led to. */
+.sco-changes {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.sco-changes :is(th, td) {
+  padding: clamp(12px, 1.1vw, 20px) var(--gap) clamp(12px, 1.1vw, 20px) 0;
+  border-top: 1px solid var(--thin);
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  vertical-align: top;
+}
+
+.sco-changes th {
+  padding-top: 0;
+  border: 0;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  letter-spacing: 0;
+}
+
+.sco-changes td:first-child {
+  color: var(--color-subtle);
+}
+
+/* The light of number 1, dark for half a beat: the next one blinks. */
+.sco-floor .is-dim {
+  position: absolute;
+  top: 17.520%;
+  left: 27.535%;
+  width: 2.569%;
+  opacity: 0;
+  animation: sco-dim 1.6s steps(1) infinite;
+}
+
+@keyframes sco-dim {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* The one call from both sides: a column to a moment, the customer over the staff. */
+.sco-scenes {
+  display: grid;
+  gap: 40px var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sco-scenes li {
+  display: grid;
+  gap: clamp(20px, 2vw, 38px) var(--gap);
+}
+
+.sco-scenes h3 {
+  margin: 0;
+  font: 400 clamp(1.5rem, 2.25vw, 2.75rem) / 1.22 var(--font);
+  letter-spacing: -0.03em;
+}
+
+.sco-scenes figure {
+  margin: 0;
+}
+
+.sco-scenes img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sco-scenes figcaption {
+  margin-top: 0.7em;
+  color: var(--color-subtle);
+  font-size: var(--label);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.sco-scenes b {
+  display: block;
+  color: var(--color-text, var(--ink));
+  font-weight: 400;
+}
+
+/* Sketch, sketch, prototype: on one paper and at one height, the last twice as wide. */
+.sco-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+
+.sco-steps figure {
+  margin: 0;
+}
+
+.sco-steps figure > div {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: 62vw;
+  padding: 5%;
+  background: var(--paper);
+}
+
+.sco-steps picture {
+  display: contents;
+}
+
+.sco-steps source {
+  display: none;
+}
+
+.sco-steps img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.sco-steps figure:last-child {
+  grid-column: span 2;
+}
+
+@media (min-width: 640px) {
+  .sco-scenes,
+  .sco-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sco-steps figure > div {
+    height: 32vw;
+    padding: 6.5%;
+  }
+
+  .sco-steps figure:last-child > div {
+    padding: 3.4%;
+  }
+}
+
+@media (max-width: 639px) {
+  .sco-scenes li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sco-scenes h3 {
+    grid-column: span 2;
+  }
+
+  .sco-steps figure:last-child > div {
+    height: auto;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sco-cover .is-wide {
+    display: none;
+  }
+
+  .sco-cover .is-tall {
+    object-position: 50% 35%;
+  }
+}
+
+@media (max-width: 639px) {
+  .kiosk {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+
+  .kiosk-screen {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .kiosk-screen > * {
+    --u: 1.45cqw;
+    font-size: max(15px, 4.5cqw);
+  }
+
+  .kiosk-bar {
+    height: 52px;
+  }
+
+  .kiosk-bar button {
+    padding-inline: 14px;
+  }
+
+  .kiosk-big {
+    flex-direction: column;
+    gap: 0.1em;
+  }
+
+  .kiosk-rate {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: 14px 6px;
+  }
+
+  .kiosk-rate > div {
+    margin-left: -0.4em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sco-floor .is-dim,
+  .kiosk .kiosk-lamp {
+    animation: none !important;
+  }
+}

@@ -102,3 +102,19 @@ body:has(.project-ways) main + .site-footer {
   color: var(--on-own, #161616);
   outline-offset: -6px;
 }
+
+/* One way only, back to Archive (pages/archive/self-checkout.astro): a name without a picture. */
+.project-ways.is-one,
+.project-ways.is-one .way {
+  grid-template-rows: auto;
+}
+
+.project-ways.is-one .way {
+  --own: #ffd95e; /* the kiosk's yellow */
+  grid-row: auto;
+  grid-column: 1 / -1;
+}
+
+.project-ways.is-one :is(.way-arrow, .way-title) {
+  grid-row: 1;
+}

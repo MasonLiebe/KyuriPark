@@ -1,0 +1,71 @@
+---
+// The self-checkout's kiosk, the prototype the team tested drawn again: every screen here was in it. Need help?
+// is always there, apart from the icons; the error says what to do; a call gives a place in line, counted down,
+// with a visit to rate and a coupon for it; Cancel warns first; and staff can be told it is not solved.
+// The screen takes the color of the light over it. scripts/bespoke/kiosk.ts; styles/self-checkout.css.
+const cart = [
+  ['Milk', '1 gal', '$3.49'],
+  ['Oranges', '4', '$3.20'],
+  ['Yogurt', '3 packs', '$4.50'],
+  ['Lemons', '3', '$1.80'],
+  ['Bananas', '2 lb', '$1.18'],
+];
+const waiting = 'third second coming';
+---
+
+<div class="kiosk" role="group" data-kiosk data-step="cart" aria-label="Try the kiosk">
+  <div class="kiosk-lamp" aria-hidden="true"><b data-kiosk-lamp></b></div>
+  <div class="kiosk-screen">
+    <div class="kiosk-bar">
+      <span data-kiosk-title>Your cart</span>
+      <svg viewBox="0 0 50 44" aria-hidden="true"><path d="M4 16v12h9l12 10V6L13 16zM34 14a11 11 0 0 1 0 16M41 7a21 21 0 0 1 0 30" /></svg>
+      <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" /><path d="M4 23h38M23 4c12 11 12 27 0 38M23 4c-12 11-12 27 0 38" /></svg>
+      <button type="button" class="is-help" data-kiosk-go="third" data-on="cart paid solved"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M6 29V17a12 12 0 0 1 24 0v12l3 3H3zM14 37h8" /></svg>Need help?</button>
+      <button type="button" data-kiosk-cancel data-on={waiting} hidden>Cancel</button>
+    </div>
+
+    <div class="kiosk-cart" data-on="cart paid">
+      <ul>
+        {cart.map(([name, many, price]) => (
+          <li class:list={{ 'is-stuck': name === 'Yogurt' }}>
+            <span>{name}{name === 'Yogurt' && <small data-on="cart">This didn’t scan. Press Need help?</small>}</span><span>{many}</span><span>{price}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="kiosk-total"><span>Total</span><span>$14.49</span></p>
+    </div>
+
+    <div class="kiosk-wait" data-on={`${waiting} solved`} hidden>
+      <div role="status">
+        <p class="kiosk-big"><b data-kiosk-big></b><span data-kiosk-small></span></p>
+        <p data-kiosk-say></p>
+      </div>
+      <div class="kiosk-line" data-on={waiting} aria-hidden="true"><i></i></div>
+      <div class="kiosk-rate" data-on="third second" hidden>
+        <p data-kiosk-ask>How was your experience?</p>
+        <div data-kiosk-stars>
+          {[1, 2, 3, 4, 5].map((n) => <button type="button" data-kiosk-star={n} aria-label={`${n} of 5`} aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 4 5 11 12 1.300-9 8 2.600 11.700L20 30 9.400 36 12 24.300l-9-8L15 15z" /></svg></button>)}
+        </div>
+      </div>
+      <div class="kiosk-two" data-on="solved" hidden>
+        <button type="button" data-kiosk-go="paid" class="is-main">Done</button>
+        <button type="button" data-kiosk-go="coming">It’s not solved</button>
+      </div>
+    </div>
+
+    <div class="kiosk-sure" role="alertdialog" aria-label="Cancel the call?" data-kiosk-sure hidden>
+      <div>
+        <p class="kiosk-sure-big">Cancel the call?</p>
+        <p>You may have to wait again.</p>
+        <div class="kiosk-two">
+          <button type="button" data-kiosk-stay class="is-main">Stay in line</button>
+          <button type="button" data-kiosk-go="cart">Leave</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/bespoke/kiosk';
+</script>

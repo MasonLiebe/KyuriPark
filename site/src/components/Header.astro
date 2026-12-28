@@ -23,7 +23,7 @@ const here = (is: Page) => (page === is ? 'page' : undefined);
           >Work</a>
       </li>
       <li>
-        <a href="/archive/" aria-current={here('archive')}
+        <a href="/archive/" aria-current={page === 'archive-piece' ? 'true' : here('archive')}
           >Archive</a>
       </li>
     </ul>
