@@ -72,8 +72,8 @@ R=float(A.get('R',1.42));C=(0,1.55);at=[math.radians(-90+float(v)) for v in A.ge
 def wy(t):  # its depth on the way round
     y=-.27
     for a,s in zip(at,(.185,.245,.32)):y+=s*(1/(1+math.exp(-(t-a)/.018)))
-    t0=at[2]+.35;t1=at[0]-.35+2*math.pi
-    if t>t0:y=.48-.75*(lambda u:u*u*(3-2*u))(min(1,(t-t0)/(t1-t0)))
+    t0=at[2]+.35;t1=at[0]-.35+2*math.pi;bk=float(A.get('back',.48))
+    if t>t0:y=.48+(bk-.48)*min(1,(t-t0)/.4)-(bk+.27)*(lambda u:u*u*(3-2*u))(min(1,(t-t0)/(t1-t0))**float(A.get('late',1)))
     return y
 cu=bpy.data.curves.new('wire','CURVE');cu.dimensions='3D';cu.bevel_depth=.024;cu.bevel_resolution=6;s=cu.splines.new('POLY');N=900;s.points.add(N-1);s.use_cyclic_u=True
 t0=at[0]-.35
@@ -89,7 +89,7 @@ def oval(c,rot,par=None):
     o=link('o',cu,chrome);o.location=c;return o
 def hang(o,i,turn,dx=0,dz=-.012):
     a=at[i];o.location=(C[0]+R*math.cos(a)+dx,ys[i],C[1]+R*math.sin(a)+dz);o.rotation_mode='YXZ';o.rotation_euler=(math.radians(90),math.radians(0),0);import mathutils
-    o.rotation_mode='QUATERNION';o.rotation_quaternion=mathutils.Quaternion((0,1,0),math.radians(turn))@mathutils.Quaternion((1,0,0),math.radians(90))
+    o.rotation_mode='QUATERNION';o.rotation_quaternion=mathutils.Quaternion((0,1,0),math.radians(turn))@mathutils.Quaternion((1,0,0),math.radians(90+float(A.get('lean',0))))
 tr=[float(v) for v in A.get('turns','20,82,-6').split(',')]
 hang(dragon,0,tr[0]);hang(name,1,tr[1])
 a=at[2];x,zz=C[0]+R*math.cos(a),C[1]+R*math.sin(a)

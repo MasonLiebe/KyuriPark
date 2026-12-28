@@ -1,0 +1,4 @@
+Archive 034, 2026-12-27: the charms on a thin nylon bag (the user's reference: a pink and gray nylon backpack; only its material is taken).
+In Archive: `A-final.jpg` (= assets/images/archive/034-nylon.jpg). Before it: `A-shiny.jpg` (the cloth's highlights too bright), `A-before-film.jpg` (straight on, no shine on the enamel, not yet a photograph's tone), `leather.jpg`, turned down as dated, and first drafts A, B, C (`sheet.jpg`, `in-row.jpg`; cloth.py), whose cloth was too thick, too pink and like rubber.
+Cloth: `python thin.py DIR/body.npz -5 5 -7 1.7 .04 amp=.13 extra=.03`, `python thin.py DIR/yoke.npz -5 5 1.7 6.5 .04 extra=.015 amp=.07 seed=4 side=.5`.
+Then `python nylon.py dir=CHARMS cloth=DIR hdr=neuer_zollhof_2k.hdr n=112 w=1820 h=2600 out=DIR/a.png` (CHARMS from tools/archive-restage/charms.py; the hdr is Poly Haven's, CC0), and `python3 film.py DIR/a.png OUT.jpg`.
